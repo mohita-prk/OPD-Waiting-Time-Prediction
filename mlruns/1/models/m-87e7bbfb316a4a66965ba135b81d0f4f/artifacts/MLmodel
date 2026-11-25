@@ -1,0 +1,42 @@
+artifact_path: file:///C:/Users/mohit/OPD-Waiting-Time-Prediction/mlruns/1/models/m-87e7bbfb316a4a66965ba135b81d0f4f/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.12.4
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - numpy.dtype
+    - sklearn.tree._tree.Tree
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-87e7bbfb316a4a66965ba135b81d0f4f
+model_size_bytes: 20661434
+model_uuid: m-87e7bbfb316a4a66965ba135b81d0f4f
+prompts: null
+run_id: 31106ebe416e47f7879deb8966c0f95a
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "long", "name": "patients_ahead", "required": true}, {"type":
+    "long", "name": "doctors_on_duty", "required": true}, {"type": "long", "name":
+    "arrival_hour", "required": true}, {"type": "double", "name": "avg_consult_min",
+    "required": true}, {"type": "double", "name": "lab_tests_pending", "required":
+    true}, {"type": "double", "name": "distance_km", "required": true}, {"type": "string",
+    "name": "department", "required": true}, {"type": "string", "name": "wing", "required":
+    true}]'
+  outputs: '[{"type": "double", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-11-21 18:56:37.005021'

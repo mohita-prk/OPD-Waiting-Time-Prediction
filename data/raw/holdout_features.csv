@@ -1,0 +1,251 @@
+record_id,date,patients_ahead,doctors_on_duty,arrival_hour,avg_consult_min,lab_tests_pending,distance_km,department,wing
+R50001,2026-09-01,69,3,10,8.5,35,12.9,General,Old Wing
+R50002,2026-09-01,93,2,13,6.8,24,36.9,General,Annexe
+R50003,2026-09-01,61,7,16,18.9,21,4.6,Orthopaedics,Old Wing
+R50004,2026-09-01,80,6,14,8.7,23,24.8,Orthopaedics,Annexe
+R50005,2026-09-01,40,7,15,12.7,19,11.4,Orthopaedics,New Wing
+R50006,2026-09-01,80,10,10,8.4,20,18.7,Orthopaedics,Annexe
+R50007,2026-09-01,112,7,15,5.7,28,14.1,Orthopaedics,Annexe
+R50008,2026-09-01,108,2,17,15.5,2,20.2,Paediatrics,Old Wing
+R50009,2026-09-01,72,6,12,9.4,11,12.4,Paediatrics,Old Wing
+R50010,2026-09-01,94,4,10,5.9,16,30.9,Orthopaedics,Old Wing
+R50011,2026-09-01,35,10,18,4.3,1,1.7,General,Old Wing
+R50012,2026-09-02,89,1,8,4.8,29,7.2,Orthopaedics,Old Wing
+R50013,2026-09-02,41,9,16,16.4,32,7.9,Orthopaedics,Annexe
+R50014,2026-09-02,87,4,9,16.5,3,13.7,Paediatrics,Old Wing
+R50015,2026-09-02,81,5,16,6.1,32,38.3,Orthopaedics,Old Wing
+R50016,2026-09-02,86,10,11,16.7,10,31.0,Paediatrics,Old Wing
+R50017,2026-09-02,43,7,14,13.0,7,31.5,Paediatrics,Old Wing
+R50018,2026-09-02,93,5,14,10.8,28,39.5,Paediatrics,Annexe
+R50019,2026-09-02,77,4,11,5.7,38,16.8,Orthopaedics,Old Wing
+R50020,2026-09-02,78,10,14,15.7,26,25.2,Orthopaedics,Annexe
+R50021,2026-09-02,59,3,11,16.9,19,11.7,Orthopaedics,Annexe
+R50022,2026-09-03,109,4,16,18.1,3,11.4,Paediatrics,New Wing
+R50023,2026-09-03,80,9,14,13.2,27,30.0,General,Old Wing
+R50024,2026-09-03,53,4,12,19.7,30,6.3,Paediatrics,Annexe
+R50025,2026-09-03,57,4,11,11.9,16,24.1,Orthopaedics,Old Wing
+R50026,2026-09-03,39,3,16,8.9,20,15.3,Orthopaedics,Annexe
+R50027,2026-09-03,83,8,12,8.0,10,16.0,General,New Wing
+R50028,2026-09-03,46,5,16,5.1,5,10.0,General,Annexe
+R50029,2026-09-03,67,2,14,12.4,26,32.6,General,Annexe
+R50030,2026-09-03,39,1,14,14.4,9,29.3,Orthopaedics,Old Wing
+R50031,2026-09-03,54,5,14,8.3,26,24.2,Orthopaedics,Annexe
+R50032,2026-09-03,109,4,12,7.2,24,30.6,Orthopaedics,Annexe
+R50033,2026-09-03,72,10,12,15.6,2,10.1,Paediatrics,Old Wing
+R50034,2026-09-04,54,4,17,19.9,29,8.8,Paediatrics,Annexe
+R50035,2026-09-04,109,7,13,13.6,1,27.9,Orthopaedics,New Wing
+R50036,2026-09-04,84,4,15,10.6,6,31.8,Orthopaedics,Old Wing
+R50037,2026-09-04,81,2,14,7.0,31,37.9,Orthopaedics,Old Wing
+R50038,2026-09-04,69,2,15,14.0,29,5.2,Paediatrics,Old Wing
+R50039,2026-09-04,40,4,17,19.5,35,3.2,General,Old Wing
+R50040,2026-09-05,110,3,15,11.5,23,31.8,Orthopaedics,Old Wing
+R50041,2026-09-05,107,9,17,5.2,35,11.4,Orthopaedics,Old Wing
+R50042,2026-09-05,89,9,9,8.1,36,1.0,Orthopaedics,New Wing
+R50043,2026-09-05,80,5,16,6.2,9,36.9,Paediatrics,Annexe
+R50044,2026-09-06,89,9,13,7.3,30,14.8,Orthopaedics,Annexe
+R50045,2026-09-06,58,3,18,6.8,38,35.8,General,Old Wing
+R50046,2026-09-06,38,4,13,7.5,12,27.5,Paediatrics,New Wing
+R50047,2026-09-06,65,9,17,10.2,21,2.4,Orthopaedics,Old Wing
+R50048,2026-09-06,105,8,18,15.7,6,36.7,Paediatrics,New Wing
+R50049,2026-09-06,38,4,9,7.9,25,18.8,Paediatrics,New Wing
+R50050,2026-09-06,99,4,12,18.3,22,25.5,General,Annexe
+R50051,2026-09-06,113,2,8,13.4,31,3.5,Paediatrics,Annexe
+R50052,2026-09-06,55,8,11,10.5,34,22.9,Orthopaedics,New Wing
+R50053,2026-09-06,39,9,9,13.2,9,17.2,Paediatrics,Old Wing
+R50054,2026-09-06,44,3,14,13.6,24,17.0,Paediatrics,Old Wing
+R50055,2026-09-07,40,10,13,12.7,9,4.2,Paediatrics,Old Wing
+R50056,2026-09-07,34,2,17,6.9,10,34.9,Orthopaedics,Old Wing
+R50057,2026-09-07,103,1,17,9.4,29,16.3,Paediatrics,Annexe
+R50058,2026-09-07,65,5,18,9.3,5,10.6,General,Annexe
+R50059,2026-09-07,55,2,14,13.2,34,20.7,Orthopaedics,New Wing
+R50060,2026-09-07,51,1,16,19.8,34,34.7,General,Annexe
+R50061,2026-09-07,42,6,11,14.4,3,17.8,Paediatrics,Old Wing
+R50062,2026-09-07,85,10,9,7.0,9,16.7,General,Annexe
+R50063,2026-09-07,90,8,8,15.6,39,35.9,Paediatrics,Annexe
+R50064,2026-09-07,94,8,10,16.5,7,17.1,Orthopaedics,New Wing
+R50065,2026-09-07,113,8,14,19.1,6,18.4,General,Annexe
+R50066,2026-09-08,96,4,12,16.8,15,27.9,Paediatrics,Annexe
+R50067,2026-09-08,57,6,12,6.4,13,27.4,General,Old Wing
+R50068,2026-09-08,50,2,10,10.7,6,22.3,Paediatrics,Annexe
+R50069,2026-09-08,77,1,13,4.6,9,12.2,Paediatrics,Annexe
+R50070,2026-09-08,39,10,17,18.1,33,1.4,Paediatrics,Annexe
+R50071,2026-09-08,34,2,9,5.6,10,28.6,Paediatrics,Old Wing
+R50072,2026-09-08,35,2,14,17.5,40,12.8,Orthopaedics,New Wing
+R50073,2026-09-08,73,8,11,8.0,20,26.3,Orthopaedics,Annexe
+R50074,2026-09-08,45,3,18,13.9,8,38.9,Orthopaedics,Old Wing
+R50075,2026-09-09,76,4,15,10.8,18,2.2,Orthopaedics,Annexe
+R50076,2026-09-09,48,8,11,10.8,27,2.7,Orthopaedics,Old Wing
+R50077,2026-09-09,59,8,16,18.8,7,38.7,Orthopaedics,Old Wing
+R50078,2026-09-09,112,10,16,5.7,10,15.4,Orthopaedics,Annexe
+R50079,2026-09-09,51,6,14,12.7,27,27.5,General,Annexe
+R50080,2026-09-09,37,10,8,18.1,15,36.1,Orthopaedics,Annexe
+R50081,2026-09-09,113,8,10,10.8,28,28.2,Paediatrics,Old Wing
+R50082,2026-09-09,54,2,16,14.9,37,16.5,Orthopaedics,Annexe
+R50083,2026-09-09,80,6,18,11.2,23,20.9,Orthopaedics,Old Wing
+R50084,2026-09-09,76,10,11,17.1,25,32.1,Orthopaedics,Old Wing
+R50085,2026-09-09,98,1,9,19.2,36,4.0,General,New Wing
+R50086,2026-09-09,88,8,9,9.0,11,28.6,General,New Wing
+R50087,2026-09-10,93,8,12,12.7,1,17.7,Paediatrics,Old Wing
+R50088,2026-09-10,47,3,15,10.4,21,13.8,Paediatrics,Old Wing
+R50089,2026-09-10,62,2,16,5.9,9,21.4,Orthopaedics,Annexe
+R50090,2026-09-10,64,2,16,4.3,32,39.6,Paediatrics,Old Wing
+R50091,2026-09-10,83,5,18,12.2,33,38.6,Paediatrics,Old Wing
+R50092,2026-09-10,42,2,9,17.2,30,25.8,Orthopaedics,Old Wing
+R50093,2026-09-10,67,5,12,11.8,14,9.9,General,New Wing
+R50094,2026-09-10,110,7,14,10.5,20,34.3,Orthopaedics,New Wing
+R50095,2026-09-11,62,2,9,5.8,28,12.4,Paediatrics,Annexe
+R50096,2026-09-11,90,10,17,12.5,7,5.9,Paediatrics,Annexe
+R50097,2026-09-11,99,2,13,6.1,17,37.9,Orthopaedics,New Wing
+R50098,2026-09-11,109,5,16,6.0,34,33.5,Paediatrics,Old Wing
+R50099,2026-09-11,81,8,13,5.2,34,1.8,Paediatrics,New Wing
+R50100,2026-09-11,75,8,9,12.3,3,38.9,Orthopaedics,New Wing
+R50101,2026-09-11,110,6,14,17.2,3,15.8,Orthopaedics,New Wing
+R50102,2026-09-11,45,9,13,5.5,25,14.3,Orthopaedics,Old Wing
+R50103,2026-09-11,91,4,9,14.6,31,24.8,Paediatrics,Annexe
+R50104,2026-09-12,56,2,14,8.3,19,38.7,Orthopaedics,Old Wing
+R50105,2026-09-12,87,5,12,10.0,32,30.8,Paediatrics,New Wing
+R50106,2026-09-12,112,7,17,4.8,17,33.2,Orthopaedics,Annexe
+R50107,2026-09-12,51,2,13,7.4,34,12.9,Orthopaedics,Old Wing
+R50108,2026-09-12,91,9,18,12.9,35,2.9,Orthopaedics,Old Wing
+R50109,2026-09-12,39,4,17,8.5,2,3.2,Paediatrics,Old Wing
+R50110,2026-09-12,100,8,12,8.6,29,22.8,Paediatrics,Old Wing
+R50111,2026-09-12,95,3,16,12.7,13,36.8,Paediatrics,Annexe
+R50112,2026-09-12,84,6,12,10.8,12,24.2,Paediatrics,New Wing
+R50113,2026-09-12,80,8,13,6.3,10,27.8,Paediatrics,New Wing
+R50114,2026-09-12,82,8,11,11.6,14,23.9,Paediatrics,Annexe
+R50115,2026-09-13,89,8,8,11.3,23,27.7,General,Annexe
+R50116,2026-09-13,73,5,16,19.5,28,33.4,General,Old Wing
+R50117,2026-09-13,68,7,18,11.5,15,34.5,Orthopaedics,Annexe
+R50118,2026-09-13,86,6,15,12.7,20,39.7,Orthopaedics,Old Wing
+R50119,2026-09-13,53,5,9,12.7,33,12.0,Paediatrics,Old Wing
+R50120,2026-09-13,101,7,16,7.4,4,37.9,Paediatrics,Old Wing
+R50121,2026-09-13,95,4,16,6.9,2,18.6,Orthopaedics,Annexe
+R50122,2026-09-13,50,7,9,15.3,30,13.9,Orthopaedics,Old Wing
+R50123,2026-09-13,48,5,16,9.4,8,6.1,Orthopaedics,Old Wing
+R50124,2026-09-13,72,3,9,19.4,36,18.7,Orthopaedics,New Wing
+R50125,2026-09-13,34,7,12,11.2,4,12.0,Paediatrics,Annexe
+R50126,2026-09-14,55,2,17,13.8,2,12.4,Paediatrics,Old Wing
+R50127,2026-09-14,77,6,12,15.0,14,23.2,Paediatrics,Annexe
+R50128,2026-09-14,96,8,8,9.3,22,31.8,Orthopaedics,Old Wing
+R50129,2026-09-14,65,6,9,8.6,26,17.2,Paediatrics,Annexe
+R50130,2026-09-14,112,8,13,10.8,34,8.3,Orthopaedics,Old Wing
+R50131,2026-09-14,77,6,15,7.9,37,39.0,Orthopaedics,Old Wing
+R50132,2026-09-14,54,4,13,4.5,8,35.9,Orthopaedics,Old Wing
+R50133,2026-09-14,94,7,16,6.4,11,35.1,Orthopaedics,New Wing
+R50134,2026-09-15,100,6,17,10.1,2,34.1,Paediatrics,New Wing
+R50135,2026-09-15,61,7,18,13.5,39,33.5,Orthopaedics,Old Wing
+R50136,2026-09-15,40,2,17,12.5,38,16.8,Orthopaedics,Annexe
+R50137,2026-09-15,114,6,17,16.8,22,29.3,Orthopaedics,Old Wing
+R50138,2026-09-15,89,1,15,10.5,7,25.3,Orthopaedics,Old Wing
+R50139,2026-09-16,98,7,9,6.7,33,31.9,Orthopaedics,Old Wing
+R50140,2026-09-16,51,4,15,8.0,24,35.5,General,Old Wing
+R50141,2026-09-16,55,4,10,18.8,10,1.1,General,Old Wing
+R50142,2026-09-16,86,4,16,19.2,1,39.7,Paediatrics,Old Wing
+R50143,2026-09-16,104,8,14,7.2,30,34.5,General,Old Wing
+R50144,2026-09-16,72,5,15,12.5,23,21.6,Orthopaedics,Old Wing
+R50145,2026-09-16,97,5,16,11.9,5,22.2,Paediatrics,Old Wing
+R50146,2026-09-16,93,3,9,12.1,9,21.8,General,Annexe
+R50147,2026-09-16,59,9,16,10.0,15,13.4,General,Annexe
+R50148,2026-09-16,85,6,12,12.7,10,23.4,Paediatrics,New Wing
+R50149,2026-09-16,40,7,11,7.8,9,31.0,Orthopaedics,Annexe
+R50150,2026-09-17,43,5,14,5.0,0,1.7,General,Old Wing
+R50151,2026-09-17,100,4,12,7.4,37,21.9,Paediatrics,Old Wing
+R50152,2026-09-17,109,1,17,16.3,9,7.5,Orthopaedics,Old Wing
+R50153,2026-09-18,56,5,12,7.2,25,2.7,Orthopaedics,Annexe
+R50154,2026-09-18,84,7,11,16.5,13,4.4,Orthopaedics,Annexe
+R50155,2026-09-18,39,6,15,13.7,6,10.0,Paediatrics,Old Wing
+R50156,2026-09-18,113,1,12,9.6,33,36.8,Paediatrics,Annexe
+R50157,2026-09-18,69,8,11,16.1,23,7.2,Paediatrics,Old Wing
+R50158,2026-09-18,109,4,13,11.5,16,30.8,General,New Wing
+R50159,2026-09-18,37,9,17,8.7,2,5.4,General,Old Wing
+R50160,2026-09-18,74,9,9,13.4,23,34.4,General,Annexe
+R50161,2026-09-18,62,4,17,10.3,33,29.6,Orthopaedics,New Wing
+R50162,2026-09-19,114,6,13,19.7,8,29.7,Orthopaedics,Annexe
+R50163,2026-09-19,110,2,17,7.1,31,7.1,General,Old Wing
+R50164,2026-09-19,93,8,9,7.5,2,10.6,Orthopaedics,Annexe
+R50165,2026-09-19,44,3,12,4.5,22,12.5,Orthopaedics,New Wing
+R50166,2026-09-19,64,10,12,9.3,27,10.8,General,Old Wing
+R50167,2026-09-19,90,8,17,16.9,34,15.8,Orthopaedics,Annexe
+R50168,2026-09-20,53,4,12,8.5,20,12.0,Orthopaedics,Old Wing
+R50169,2026-09-20,107,3,14,18.4,9,30.9,Paediatrics,Annexe
+R50170,2026-09-20,52,8,15,13.1,8,28.5,General,New Wing
+R50171,2026-09-20,57,8,11,6.5,3,21.7,Orthopaedics,Old Wing
+R50172,2026-09-20,95,4,13,4.1,16,1.5,Paediatrics,Annexe
+R50173,2026-09-20,80,6,15,14.0,20,19.0,Orthopaedics,Annexe
+R50174,2026-09-20,58,1,17,7.0,1,27.8,Orthopaedics,Old Wing
+R50175,2026-09-21,78,7,9,15.2,15,9.3,Orthopaedics,New Wing
+R50176,2026-09-21,35,5,9,7.9,3,10.9,General,Old Wing
+R50177,2026-09-21,66,3,15,6.3,11,1.3,Paediatrics,Old Wing
+R50178,2026-09-21,60,10,12,15.0,34,17.5,Paediatrics,Old Wing
+R50179,2026-09-21,87,6,14,5.2,36,19.3,Paediatrics,Old Wing
+R50180,2026-09-21,101,3,14,10.1,5,37.1,General,Old Wing
+R50181,2026-09-21,72,7,18,16.2,4,22.7,General,Annexe
+R50182,2026-09-21,70,2,9,13.0,10,10.8,Orthopaedics,Old Wing
+R50183,2026-09-21,49,9,13,15.9,7,26.5,Orthopaedics,New Wing
+R50184,2026-09-21,43,8,12,7.4,33,3.1,General,Old Wing
+R50185,2026-09-21,62,5,10,7.4,28,24.7,Paediatrics,Annexe
+R50186,2026-09-21,94,9,16,10.5,11,15.7,Paediatrics,Old Wing
+R50187,2026-09-21,66,8,15,6.1,33,25.4,Paediatrics,Old Wing
+R50188,2026-09-21,111,4,15,16.4,21,24.4,General,New Wing
+R50189,2026-09-21,98,10,15,9.9,39,30.4,General,Annexe
+R50190,2026-09-22,99,4,12,8.5,20,22.9,Paediatrics,Old Wing
+R50191,2026-09-22,77,4,16,14.6,16,20.7,Orthopaedics,Annexe
+R50192,2026-09-22,80,9,16,5.9,19,19.5,Paediatrics,Old Wing
+R50193,2026-09-22,60,7,16,15.4,16,38.8,Paediatrics,Old Wing
+R50194,2026-09-22,52,3,8,12.4,9,15.5,Orthopaedics,Old Wing
+R50195,2026-09-22,94,1,12,6.1,35,13.9,Orthopaedics,New Wing
+R50196,2026-09-23,73,3,11,13.0,2,32.0,Paediatrics,Annexe
+R50197,2026-09-23,107,9,14,19.7,38,6.1,Orthopaedics,New Wing
+R50198,2026-09-23,105,4,12,8.2,27,25.2,Paediatrics,New Wing
+R50199,2026-09-23,49,8,15,13.1,21,13.1,Orthopaedics,New Wing
+R50200,2026-09-23,45,2,13,4.5,12,36.7,General,New Wing
+R50201,2026-09-23,60,4,16,17.5,20,23.8,Paediatrics,Old Wing
+R50202,2026-09-24,97,4,11,4.7,19,5.7,Paediatrics,Annexe
+R50203,2026-09-24,99,5,14,19.4,17,36.9,General,Old Wing
+R50204,2026-09-24,110,6,13,12.7,25,34.0,General,Old Wing
+R50205,2026-09-24,77,9,18,17.0,30,24.5,Paediatrics,Old Wing
+R50206,2026-09-24,64,4,11,14.4,10,39.3,General,Old Wing
+R50207,2026-09-24,111,9,10,13.2,31,33.4,Orthopaedics,Old Wing
+R50208,2026-09-24,111,6,11,17.4,19,2.7,Orthopaedics,Annexe
+R50209,2026-09-25,56,7,9,12.5,38,17.3,Paediatrics,Annexe
+R50210,2026-09-25,60,2,16,4.1,1,2.5,Paediatrics,Annexe
+R50211,2026-09-25,39,7,14,6.9,19,29.7,Orthopaedics,New Wing
+R50212,2026-09-25,89,7,12,11.5,9,11.8,Orthopaedics,Annexe
+R50213,2026-09-25,79,9,8,11.8,23,21.1,Paediatrics,New Wing
+R50214,2026-09-25,58,2,11,13.0,5,19.1,Paediatrics,Old Wing
+R50215,2026-09-25,42,1,14,19.5,35,25.6,Orthopaedics,Old Wing
+R50216,2026-09-25,66,7,13,14.4,38,28.5,Paediatrics,Annexe
+R50217,2026-09-25,77,4,16,19.9,18,18.4,Paediatrics,Old Wing
+R50218,2026-09-25,110,8,15,16.0,31,12.1,Orthopaedics,New Wing
+R50219,2026-09-26,110,4,13,13.1,18,27.5,Orthopaedics,Annexe
+R50220,2026-09-27,61,5,9,19.7,39,21.8,Orthopaedics,Old Wing
+R50221,2026-09-27,41,5,9,10.0,30,25.7,General,Old Wing
+R50222,2026-09-27,82,3,12,10.0,21,11.8,General,Old Wing
+R50223,2026-09-27,62,7,13,18.6,4,12.2,Paediatrics,Annexe
+R50224,2026-09-27,78,8,11,8.7,14,7.7,Paediatrics,Old Wing
+R50225,2026-09-27,58,2,16,13.6,27,33.8,Orthopaedics,Annexe
+R50226,2026-09-27,72,4,14,19.6,31,13.7,Paediatrics,Old Wing
+R50227,2026-09-27,112,1,16,9.4,25,33.0,Paediatrics,Old Wing
+R50228,2026-09-28,42,7,16,14.0,11,29.0,Paediatrics,Annexe
+R50229,2026-09-28,58,7,14,13.1,18,3.7,Orthopaedics,New Wing
+R50230,2026-09-28,42,4,16,9.2,24,0.5,Paediatrics,Old Wing
+R50231,2026-09-28,51,8,13,11.8,25,21.8,Paediatrics,Annexe
+R50232,2026-09-28,70,1,11,5.7,24,14.3,General,Annexe
+R50233,2026-09-28,91,3,17,7.7,10,7.9,Paediatrics,New Wing
+R50234,2026-09-28,52,4,10,4.5,7,7.9,Paediatrics,Old Wing
+R50235,2026-09-28,92,6,16,9.1,12,18.7,Orthopaedics,Old Wing
+R50236,2026-09-28,90,7,17,17.1,25,16.2,Orthopaedics,New Wing
+R50237,2026-09-28,39,3,17,13.3,21,13.6,Orthopaedics,Old Wing
+R50238,2026-09-28,102,8,12,8.4,37,4.1,Orthopaedics,New Wing
+R50239,2026-09-29,113,8,16,10.4,12,9.6,Orthopaedics,Annexe
+R50240,2026-09-29,79,2,12,17.4,11,20.5,Paediatrics,Annexe
+R50241,2026-09-29,68,8,13,15.7,6,14.5,Paediatrics,Annexe
+R50242,2026-09-29,51,5,18,18.5,9,35.2,Paediatrics,Annexe
+R50243,2026-09-29,86,2,9,5.5,7,39.6,Orthopaedics,Annexe
+R50244,2026-09-29,39,7,15,11.1,1,6.1,Paediatrics,Old Wing
+R50245,2026-09-30,76,4,12,15.6,36,38.2,Orthopaedics,New Wing
+R50246,2026-09-30,105,8,10,18.1,3,5.6,Orthopaedics,New Wing
+R50247,2026-09-30,70,3,16,9.6,5,3.4,Paediatrics,New Wing
+R50248,2026-09-30,67,5,17,4.3,1,14.7,General,Annexe
+R50249,2026-09-30,93,3,13,15.1,6,1.0,Orthopaedics,Annexe
+R50250,2026-09-30,34,5,15,6.4,27,9.5,Orthopaedics,New Wing

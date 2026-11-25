@@ -1,0 +1,8 @@
+model_version: '1'
+overall_later_mae: 19.705835501042174
+wing_mae:
+  Old Wing: 13.878218529884634
+  New Wing: 43.4683362008362
+  Annexe: 11.911111144889242
+data_sha256: dd38a4b49e5aaf8332cb93d8825b2610d57bcbb0008bbcfc103bf86949962d09
+mlflow_run_id: 19eb33db41b54cbfa0601d61c9a22b08

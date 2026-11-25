@@ -1,0 +1,11 @@
+[project]
+name = "opd-pulse"
+version = "0.1.0"
+description = "OPD waiting-time prediction MLOps mini project"
+requires-python = ">=3.12,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
