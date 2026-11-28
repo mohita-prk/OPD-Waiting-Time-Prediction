@@ -1,0 +1,22 @@
+{
+  "target": "container, database stopped, run 3",
+  "requests_sequential": 400,
+  "sequential_ms": {
+    "mean": 41.41442824989099,
+    "p50": 37.81919999892125,
+    "p95": 70.2388400011841,
+    "p99": 86.19128700061992,
+    "max": 154.2691999966337
+  },
+  "sequential_errors": 0,
+  "concurrency": 8,
+  "concurrent_ms": {
+    "mean": 1069.566583249998,
+    "p50": 997.2557000000961,
+    "p95": 1802.5225099987424,
+    "p99": 2102.0251600011397,
+    "max": 2242.4941000026593
+  },
+  "concurrent_errors": 0,
+  "throughput_rps": 7.383389991776157
+}

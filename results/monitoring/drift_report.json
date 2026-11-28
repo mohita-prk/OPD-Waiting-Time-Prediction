@@ -1,0 +1,152 @@
+{
+  "source": "holdout",
+  "reference": {
+    "months": [
+      7,
+      8
+    ],
+    "n_rows": 300
+  },
+  "drift": {
+    "status": "stable",
+    "n_current": 250,
+    "n_reference": 300,
+    "features": {
+      "patients_ahead": {
+        "psi": 0.1021421721595823,
+        "out_of_range": 0.024,
+        "n_reference": 300,
+        "n_current": 250,
+        "psi_status": "warn",
+        "method": "ks_2samp",
+        "statistic": 0.07599999999999996,
+        "p_value": 0.3899911754257932,
+        "threshold": 0.05,
+        "drifted": false,
+        "status": "stable",
+        "p_adjusted": 1.0
+      },
+      "doctors_on_duty": {
+        "psi": 0.08956363784548993,
+        "out_of_range": 0.0,
+        "n_reference": 300,
+        "n_current": 250,
+        "psi_status": "stable",
+        "method": "ks_2samp",
+        "statistic": 0.05066666666666664,
+        "p_value": 0.8563691750870015,
+        "threshold": 0.05,
+        "drifted": false,
+        "status": "stable",
+        "p_adjusted": 1.0
+      },
+      "arrival_hour": {
+        "psi": 0.04987305587085464,
+        "out_of_range": 0.0,
+        "n_reference": 300,
+        "n_current": 250,
+        "psi_status": "stable",
+        "method": "ks_2samp",
+        "statistic": 0.06866666666666665,
+        "p_value": 0.5178942964738605,
+        "threshold": 0.05,
+        "drifted": false,
+        "status": "stable",
+        "p_adjusted": 1.0
+      },
+      "avg_consult_min": {
+        "psi": 0.08106514454090039,
+        "out_of_range": 0.0,
+        "n_reference": 300,
+        "n_current": 250,
+        "psi_status": "stable",
+        "method": "ks_2samp",
+        "statistic": 0.1186666666666667,
+        "p_value": 0.03945184913291106,
+        "threshold": 0.05,
+        "drifted": false,
+        "status": "stable",
+        "p_adjusted": 0.3156147930632885
+      },
+      "lab_tests_pending": {
+        "psi": 0.05902032915410247,
+        "out_of_range": 0.0,
+        "n_reference": 300,
+        "n_current": 250,
+        "psi_status": "stable",
+        "method": "ks_2samp",
+        "statistic": 0.064,
+        "p_value": 0.6074392112666934,
+        "threshold": 0.05,
+        "drifted": false,
+        "status": "stable",
+        "p_adjusted": 1.0
+      },
+      "distance_km": {
+        "psi": 0.06161633004911934,
+        "out_of_range": 0.0,
+        "n_reference": 300,
+        "n_current": 250,
+        "psi_status": "stable",
+        "method": "ks_2samp",
+        "statistic": 0.07600000000000001,
+        "p_value": 0.3899911754257932,
+        "threshold": 0.05,
+        "drifted": false,
+        "status": "stable",
+        "p_adjusted": 1.0
+      },
+      "wing": {
+        "method": "chi2_contingency",
+        "statistic": 1.4126319477623828,
+        "p_value": 0.4934587679357979,
+        "threshold": 0.05,
+        "drifted": false,
+        "status": "stable",
+        "n_reference": 300,
+        "n_current": 250,
+        "reference_share": {
+          "Old Wing": 0.4867,
+          "Annexe": 0.2967,
+          "New Wing": 0.2167
+        },
+        "current_share": {
+          "Old Wing": 0.456,
+          "Annexe": 0.344,
+          "New Wing": 0.2
+        },
+        "p_adjusted": 1.0
+      },
+      "department": {
+        "method": "chi2_contingency",
+        "statistic": 0.4276415530787424,
+        "p_value": 0.8074930937613914,
+        "threshold": 0.05,
+        "drifted": false,
+        "status": "stable",
+        "n_reference": 300,
+        "n_current": 250,
+        "reference_share": {
+          "Orthopaedics": 0.4467,
+          "Paediatrics": 0.3867,
+          "General": 0.1667
+        },
+        "current_share": {
+          "Orthopaedics": 0.436,
+          "Paediatrics": 0.376,
+          "General": 0.188
+        },
+        "p_adjusted": 1.0
+      }
+    },
+    "alert_features": [],
+    "drifted_features": [],
+    "psi_alert_features": [],
+    "max_psi": 0.1021421721595823
+  },
+  "live_metrics": null,
+  "decision": {
+    "retrain": false,
+    "reasons": []
+  }
+}

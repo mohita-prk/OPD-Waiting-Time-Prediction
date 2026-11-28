@@ -1,0 +1,24 @@
+{
+  "target": "local uvicorn (Windows, SQLite), v3",
+  "startup_to_ready_seconds": 40.48,
+  "requests_sequential": 400,
+  "sequential_ms": {
+    "mean": 56.64949624999849,
+    "p50": 53.10444999997799,
+    "p95": 89.85455999986695,
+    "p99": 114.35038099988327,
+    "max": 177.75699999992867
+  },
+  "sequential_errors": 0,
+  "concurrency": 8,
+  "concurrent_ms": {
+    "mean": 381.45120100000554,
+    "p50": 276.7118499999697,
+    "p95": 769.2773850000414,
+    "p99": 3499.0151449999435,
+    "max": 6010.048300000108
+  },
+  "concurrent_errors": 0,
+  "throughput_rps": 18.466324478287575,
+  "server_memory_mb": 213.4
+}

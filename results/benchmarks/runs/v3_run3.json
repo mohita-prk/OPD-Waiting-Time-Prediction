@@ -1,0 +1,24 @@
+{
+  "target": "v3 local uvicorn run 3",
+  "startup_to_ready_seconds": 10.19,
+  "requests_sequential": 400,
+  "sequential_ms": {
+    "mean": 101.49449050000214,
+    "p50": 100.3160499999467,
+    "p95": 147.07351499984037,
+    "p99": 285.37169699981405,
+    "max": 450.07170000008045
+  },
+  "sequential_errors": 0,
+  "concurrency": 8,
+  "concurrent_ms": {
+    "mean": 865.9323817500041,
+    "p50": 849.2956499999309,
+    "p95": 1345.7704449998569,
+    "p99": 1551.3414430000191,
+    "max": 1936.4924999999857
+  },
+  "concurrent_errors": 0,
+  "throughput_rps": 9.061051115274047,
+  "server_memory_mb": 211.7
+}
