@@ -1,0 +1,131 @@
+{
+  "setup": {
+    "trained_months": "Jan-May",
+    "calibration_month": "Jun",
+    "replayed": "Jul",
+    "requests": 141,
+    "feedback_delay_rows": 5
+  },
+  "replay": {
+    "overall": {
+      "n": 141,
+      "mae": 8.200000000000001,
+      "bias": 2.2269503546099303,
+      "coverage": 0.7801418439716312,
+      "told_too_short": 0.06382978723404255
+    },
+    "first_half": {
+      "n": 70,
+      "mae": 8.898571428571426,
+      "bias": 3.021428571428573,
+      "coverage": 0.7571428571428571,
+      "told_too_short": 0.05714285714285714
+    },
+    "second_half": {
+      "n": 71,
+      "mae": 7.5112676056338055,
+      "bias": 1.4436619718309862,
+      "coverage": 0.8028169014084507,
+      "told_too_short": 0.07042253521126761
+    },
+    "new_wing_first_half": {
+      "n": 18,
+      "mae": 18.42777777777778,
+      "bias": 5.672222222222227,
+      "coverage": 0.4444444444444444,
+      "told_too_short": 0.16666666666666666
+    },
+    "new_wing_second_half": {
+      "n": 19,
+      "mae": 11.052631578947372,
+      "bias": -0.8421052631578917,
+      "coverage": 0.631578947368421,
+      "told_too_short": 0.2631578947368421
+    },
+    "final_wing_corrections": {
+      "Annexe": 3.39,
+      "New Wing": 38.9,
+      "Old Wing": 7.59
+    },
+    "requests_with_out_of_range_warning": 61,
+    "latency_ms": {
+      "p50": 123.072,
+      "p95": 252.778
+    },
+    "mae_all_rows": 8.200000000000001,
+    "coverage_all_rows": 0.7801418439716312
+  },
+  "live_metrics_endpoint": {
+    "n_predictions": 141,
+    "n_feedback": 141,
+    "min_feedback_for_metrics": 20,
+    "mae": 8.201714438011972,
+    "bias": 2.226628030010633,
+    "coverage": 0.7801418439716312,
+    "mean_range_width_min": 20.740732655961697,
+    "underestimation_rate": 0.06382978723404255,
+    "wing_mae": {
+      "Annexe": 6.175567880520891,
+      "New Wing": 14.643653703003071,
+      "Old Wing": 5.715026033427589
+    },
+    "status": "ok"
+  },
+  "shadow_report": {
+    "n_shadow": 141,
+    "champion_version": "sim-champion",
+    "shadow_version": "sim-challenger",
+    "n_with_outcome": 141,
+    "champion_mae": 13.209969973732832,
+    "shadow_mae": 19.606369372709086,
+    "shadow_wins_share": 0.2127659574468085,
+    "shadow_improvement": -0.4842099877361628,
+    "status": "champion_holds"
+  },
+  "model": {
+    "version": "sim-champion",
+    "kind": "hybrid",
+    "conformal_margin_minutes": 7.58170903988092
+  },
+  "drift_on_logged_inputs": {
+    "status": "alert",
+    "alert_features": [
+      "patients_ahead"
+    ],
+    "drifted_features": [
+      "patients_ahead"
+    ],
+    "p_adjusted": {
+      "patients_ahead": 0.0,
+      "doctors_on_duty": 1.0,
+      "arrival_hour": 1.0,
+      "avg_consult_min": 1.0,
+      "lab_tests_pending": 1.0,
+      "distance_km": 1.0,
+      "wing": 1.0,
+      "department": 1.0
+    },
+    "psi": {
+      "patients_ahead": 5.818,
+      "doctors_on_duty": 0.043,
+      "arrival_hour": 0.022,
+      "avg_consult_min": 0.109,
+      "lab_tests_pending": 0.095,
+      "distance_km": 0.056
+    },
+    "out_of_range": {
+      "patients_ahead": 0.433,
+      "doctors_on_duty": 0.0,
+      "arrival_hour": 0.0,
+      "avg_consult_min": 0.0,
+      "lab_tests_pending": 0.0,
+      "distance_km": 0.0
+    }
+  },
+  "retraining_decision": {
+    "retrain": true,
+    "reasons": [
+      "drift: 1 feature(s) flagged by the drift tests (patients_ahead)"
+    ]
+  }
+}
