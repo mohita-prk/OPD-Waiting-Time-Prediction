@@ -1,0 +1,33 @@
+# V4 constants, fixed before modelling per docs/EVALUATION_PROTOCOL_V4.md; changing a value needs a dated amendment
+
+max_feedback_age_h: 24                 # choice, not tuned
+feedback_wait_tolerance_min: 5         # choice, not tuned
+visit_date_window_days: 1              # choice, not tuned
+clinic_timezone: Asia/Kolkata          # choice, not tuned (clinic local time for visit dates)
+storage_timezone: UTC                  # choice, not tuned (timestamps stored in UTC)
+default_site: default                  # choice, not tuned
+feedback_wait_range: [0, 1440]         # protocol section 8: 0-1440 minute range
+max_model_age_days: 90                 # choice, not tuned; revisit with the age-vs-quality curve
+long_wait_probability_threshold: 0.2   # choice, not tuned
+long_wait_threshold_minutes: 120       # choice, not tuned (V3 config/data.yaml high_wait_min is 140; not carried over)
+wide_range_ratio: 4.0                  # choice, not tuned
+exceedance_thresholds_minutes: [60, 120]  # protocol section 5 (S7): P(wait > 60) and P(wait > 120)
+canary_percent: 0                      # choice, not tuned
+live_window_outcomes: 200              # choice, not tuned
+alert_coverage_floor: 0.70             # plan S6 (value as given in the task brief; plan not read here)
+alert_group_coverage_floor: 0.65       # plan S6 (value as given in the task brief; plan not read here)
+alert_group_min_n: 50                  # plan S6 (value as given in the task brief; plan not read here)
+alert_median_log_ratio: 0.2            # plan S6 (value as given in the task brief; plan not read here)
+alert_underestimate_rate_increase: 0.05  # plan S6 (value as given in the task brief; plan not read here)
+alert_feedback_rate_floor: 0.30        # plan S6 (value as given in the task brief; plan not read here)
+
+# Carried over unchanged from V3 config/serving.yaml (serving block)
+alpha: 0.2                             # unchanged from V3 config/serving.yaml (80% interval, p10..p90)
+conformal_window: 300                  # unchanged from V3 config/serving.yaml (most recent calibration scores kept)
+headline_blend: 0.25                   # unchanged from V3 config/serving.yaml (headline = p50 moved 25% toward p90)
+bias_lambda: 0.1                       # unchanged from V3 config/serving.yaml (weight of newest outcome in per-wing bias)
+bias_cap_minutes: 60                   # unchanged from V3 config/serving.yaml (per-wing correction capped at +-60 min)
+aci_gamma: 0.05                        # unchanged from V3 config/serving.yaml; equals protocol section 4.3 gamma
+
+# S4: frozen r = tau^2/sigma^2 estimated from development data only (value and per-fold values in that file; ledger event shrinkage_r_frozen); offsets are disabled (warning offsets_disabled) when this key is absent
+shrinkage_r_file: results/v4/shrinkage_r.json

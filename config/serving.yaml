@@ -1,0 +1,13 @@
+# Owner: Rohan. Calibration, online adaptation and API settings.
+serving:
+  alpha: 0.2                             # 80% interval (p10..p90)
+  conformal_window: 300                  # most recent calibration scores kept
+  bias_lambda: 0.1                       # weight of the newest outcome in the per-wing bias
+  bias_cap_minutes: 60                   # the per-wing correction never exceeds +-60 min
+  headline_blend: 0.25                   # headline = p50 moved 25% of the way to p90 (~P60)
+  aci_gamma: 0.05                        # adaptive conformal step (selected on the select months; 0 turns it off)
+  cache_ttl_seconds: 5
+  default_database_url: sqlite:///data/opd.db
+  min_feedback_for_metrics: 20
+  model_dir: models/champion
+  shadow_dir: models/challenger

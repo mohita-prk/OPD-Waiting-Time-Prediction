@@ -1,0 +1,79 @@
+# NHAMCS emergency-department public-use files: where the variables the loader needs sit in each year's file.
+# Written after reading each year's CDC Stata dictionary (eddict<YYYY>.dct, column names, positions and types only; no
+# data values were read). The loader refuses to read a year's data unless every entry below matches that year's
+# dictionary exactly (opd.data.nhamcs.verify_mapping), so a shifted column stops the run before WAITTIME is read.
+#   type  'str' = text, anything else = numeric (the loader converts non-str columns to numbers)
+#   first/last = 1-based inclusive column positions.
+# Hospital codes are reassigned every year: the loader builds the key '<year>:<HOSPCODE>' (column hospital_key).
+# Folder layout: 2019 uses <data_dir>/raw and <data_dir>/extracted; every other year has its own folder
+# <data_dir>/sealed_<year>/{raw,extracted}.
+# 2022 differs from 2019-2021: HOSPCODE, REGION, MSA and PATWT are shifted by two columns.
+years:
+  2019:
+    record_length: 2380
+    n_columns: 911
+    variables:
+      VMONTH: {type: int, first: 1, last: 2}
+      VDAYR: {type: byte, first: 3, last: 3}
+      ARRTIME: {type: str, first: 4, last: 7}
+      WAITTIME: {type: long, first: 8, last: 11}
+      IMMEDR: {type: int, first: 67, last: 68}
+      AGE: {type: int, first: 16, last: 18}
+      SEX: {type: byte, first: 25, last: 25}
+      ARREMS: {type: int, first: 33, last: 34}
+      INJURY: {type: int, first: 100, last: 101}
+      HOSPCODE: {type: int, first: 542, last: 544}
+      REGION: {type: byte, first: 626, last: 626}
+      MSA: {type: byte, first: 627, last: 627}
+      PATWT: {type: float, first: 2357, last: 2367}
+  2020:
+    record_length: 2382
+    n_columns: 912
+    variables:
+      VMONTH: {type: int, first: 1, last: 2}
+      VDAYR: {type: byte, first: 3, last: 3}
+      ARRTIME: {type: str, first: 4, last: 7}
+      WAITTIME: {type: long, first: 8, last: 11}
+      IMMEDR: {type: int, first: 67, last: 68}
+      AGE: {type: int, first: 16, last: 18}
+      SEX: {type: byte, first: 25, last: 25}
+      ARREMS: {type: int, first: 33, last: 34}
+      INJURY: {type: int, first: 100, last: 101}
+      HOSPCODE: {type: int, first: 542, last: 544}
+      REGION: {type: byte, first: 626, last: 626}
+      MSA: {type: byte, first: 627, last: 627}
+      PATWT: {type: float, first: 2357, last: 2367}
+  2021:
+    record_length: 2382
+    n_columns: 912
+    variables:
+      VMONTH: {type: int, first: 1, last: 2}
+      VDAYR: {type: byte, first: 3, last: 3}
+      ARRTIME: {type: str, first: 4, last: 7}
+      WAITTIME: {type: long, first: 8, last: 11}
+      IMMEDR: {type: int, first: 67, last: 68}
+      AGE: {type: int, first: 16, last: 18}
+      SEX: {type: byte, first: 25, last: 25}
+      ARREMS: {type: int, first: 33, last: 34}
+      INJURY: {type: int, first: 100, last: 101}
+      HOSPCODE: {type: int, first: 542, last: 544}
+      REGION: {type: byte, first: 626, last: 626}
+      MSA: {type: byte, first: 627, last: 627}
+      PATWT: {type: float, first: 2357, last: 2367}
+  2022:
+    record_length: 2382
+    n_columns: 913
+    variables:
+      VMONTH: {type: int, first: 1, last: 2}
+      VDAYR: {type: byte, first: 3, last: 3}
+      ARRTIME: {type: str, first: 4, last: 7}
+      WAITTIME: {type: long, first: 8, last: 11}
+      IMMEDR: {type: int, first: 67, last: 68}
+      AGE: {type: int, first: 16, last: 18}
+      SEX: {type: byte, first: 25, last: 25}
+      ARREMS: {type: int, first: 33, last: 34}
+      INJURY: {type: int, first: 100, last: 101}
+      HOSPCODE: {type: int, first: 544, last: 546}
+      REGION: {type: byte, first: 628, last: 628}
+      MSA: {type: byte, first: 629, last: 629}
+      PATWT: {type: float, first: 2359, last: 2369}

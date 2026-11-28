@@ -1,0 +1,24 @@
+# Owner: Harsh. Modelling, tracking and registry settings.
+model:
+  quantiles: [0.1, 0.5, 0.9]
+  random_state: 42
+  hgb:                                   # heavily regularised: ~1,300 labelled rows
+    max_iter: 200
+    learning_rate: 0.05
+    max_leaf_nodes: 8
+    min_samples_leaf: 20
+    l2_regularization: 1.0
+  grid:                                  # tuned only on windows <= tune_until_month
+    max_leaf_nodes: [4, 8]
+    learning_rate: [0.05, 0.10]
+  glm:
+    alpha: 0.001
+    max_iter: 500
+
+registry:
+  tracking_uri: sqlite:///artifacts/mlflow/mlflow.db
+  artifact_root: artifacts/mlflow/artifacts
+  experiment: opd-pulse-v2
+  registered_model: opd-pulse-hybrid
+  champion_dir: models/champion
+  challenger_dir: models/challenger

@@ -1,0 +1,69 @@
+# V4 constants, fixed before modelling per docs/EVALUATION_PROTOCOL_V4.md; changing a value needs a dated amendment
+
+baselines:                             # protocol section 4.1
+  nhamcs: median_by_triage             # protocol section 4.1 (as in NHAMCS_NATIVE_PROTOCOL.md section 4)
+  synth_v2: median_by_department_wing  # protocol section 4.1
+  physics_formula: {synth_v2_only: true}  # protocol section 4.1: queue-physics formula from features/baseline.py, synth_v2 only
+
+candidates:                            # protocol section 4.2
+  C1:
+    name: hybrid_cqr                   # protocol section 4.2: current hybrid with additive CQR (incumbent)
+    description: 'current hybrid with additive CQR; V3 hybrid on synth_v2, hybrid_cqr on NHAMCS'  # protocol section 4.2
+    reported_as_incumbent: true        # protocol section 4.2: also run with the shared layer (section 4.3)
+  C2:
+    name: log_hybrid                   # protocol section 4.2
+    description: 'linear part on log(y + 1) plus HGB quantile heads (0.1, 0.5, 0.9) on the residual'  # protocol section 4.2
+    sign_constraint:
+      synth_v2: true                   # protocol section 4.2: linear part sign-constrained on synth_v2
+      nhamcs: false                    # protocol section 4.2 and NHAMCS_NATIVE_PROTOCOL.md section 4: no sign constraint on NHAMCS
+  C3:
+    name: plain_quantile_hgb           # protocol section 4.2
+    description: 'plain quantile HistGradientBoosting on log(y + 1), heads 0.1, 0.5, 0.9'  # protocol section 4.2
+  C4:
+    name: ensemble_C2_C3               # protocol section 4.2
+    description: 'equal-weight average of C2 and C3 log quantiles, quantile by quantile'  # protocol section 4.2
+
+hgb:                                   # HGB settings for C2, C3 and the residual heads; no grid
+  learning_rate: 0.05                  # copied from V3 deployed champion, config/model.yaml model.hgb
+  max_iter: 200                        # copied from V3 deployed champion, config/model.yaml model.hgb
+  max_leaf_nodes: 4                    # copied from the deployed V3 champion manifest (models/champion/manifest.json config.hgb); the grid [4, 8] is not used in V4
+  min_samples_leaf: 20                 # copied from V3 deployed champion, config/model.yaml model.hgb
+  l2_regularization: 1.0               # copied from V3 deployed champion, config/model.yaml model.hgb
+
+quantiles: [0.1, 0.5, 0.9]             # protocol section 4.2 (heads 0.1, 0.5, 0.9); unchanged from V3 config/model.yaml model.quantiles
+random_seed: 20261128                  # protocol section 3.1 and 6 (registered seed)
+ensemble_C4:
+  weights: equal                       # protocol section 4.2: equal-weight average
+complexity_order: [B0, C1, C3, C2, C4]  # protocol section 7.1: simplest first
+
+exceedance_classifier:                 # protocol section 5 (S7): one classifier per threshold
+  type: HistGradientBoostingClassifier  # protocol section 5 (S7)
+  calibration: isotonic                # protocol section 5 (S7)
+  learning_rate: 0.05                  # same as hgb above, copied from V3 deployed champion, config/model.yaml
+  max_iter: 200                        # same as hgb above, copied from V3 deployed champion, config/model.yaml
+  max_leaf_nodes: 4                    # same as hgb above, copied from the deployed V3 champion manifest (models/champion/manifest.json config.hgb); the grid [4, 8] is not used in V4
+  min_samples_leaf: 20                 # same as hgb above, copied from V3 deployed champion, config/model.yaml
+  l2_regularization: 1.0               # same as hgb above, copied from V3 deployed champion, config/model.yaml
+
+# Added 2026-11-28 before S5 runs: pins values the S5 model code needed (protocol 4.4); source of each value is stated beside it.
+by_dataset:
+  nhamcs:
+    hgb:
+      learning_rate: 0.05                # copied from config/nhamcs_native.yaml models.hgb.learning_rate
+      max_iter: 200                      # copied from config/nhamcs_native.yaml models.hgb.max_iter
+      max_leaf_nodes: 15                 # copied from config/nhamcs_native.yaml models.hgb.max_leaf_nodes
+      min_samples_leaf: 40               # copied from config/nhamcs_native.yaml models.hgb.min_samples_leaf
+      l2_regularization: 1.0             # copied from config/nhamcs_native.yaml models.hgb.l2_regularization
+    ridge_alpha: 10.0                    # copied from config/nhamcs_native.yaml models.ridge_alpha
+    early_stopping: auto                 # sklearn HistGradientBoosting setting, as in the V3 native hybrid
+    note: 'all NHAMCS candidates (C1..C4 and the baselines) use the same values as the V3 native hybrid in config/nhamcs_native.yaml so candidates compete on identical terms'
+  clinic_synth_v2:
+    hgb:
+      learning_rate: 0.05                # copied from hgb above (deployed V3 champion)
+      max_iter: 200                      # copied from hgb above (deployed V3 champion)
+      max_leaf_nodes: 4                  # copied from hgb above (deployed V3 champion manifest)
+      min_samples_leaf: 20               # copied from hgb above (deployed V3 champion)
+      l2_regularization: 1.0             # copied from hgb above (deployed V3 champion)
+    ridge_alpha: null                    # not used: SignConstrainedLinear is least squares (config/model.yaml has no linear ridge key; its glm.alpha belongs to the GLM, not this linear part)
+    early_stopping: auto                 # sklearn HistGradientBoosting setting, as in the V3 hybrid
+    note: 'identical terms to C1 (V3 hybrid leaves sklearn early_stopping at auto)'

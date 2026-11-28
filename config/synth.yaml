@@ -1,0 +1,61 @@
+# Synthetic data generator (OPD). Everything produced from this file is SYNTHETIC.
+#
+# Calibration source: the 1,300 real-looking labelled rows (data/processed). For each regime the
+# coefficients were measured with least squares on those rows (see docs/DATASHEET_SYNTHETIC.md).
+# Regimes "baseline" and "surge" copy the measured values. Regimes "recovery" and "new_shock" are
+# INVENTED to give the pipeline a shift it has never seen; they are assumptions, not observations.
+
+seed: 20261127
+start_date: "2025-01-01"                    # one calendar year, clearly not the real 2026 data
+rows_per_day: 40                            # real data has ~5 per day; more rows give tighter intervals
+id_prefix: S
+wait_clip_min: [5, 400]
+
+features:
+  doctors_on_duty: [1, 10]                  # uniform integers, as measured
+  arrival_hour: [8, 18]
+  avg_consult_min: [4.0, 20.0]
+  lab_tests_pending: [0, 40]
+  distance_km: [0.5, 40.0]
+  department: {Orthopaedics: 0.447, Paediatrics: 0.364, General: 0.189}
+  wing: {"Old Wing": 0.473, "Annexe": 0.305, "New Wing": 0.222}
+
+regimes:
+  - name: baseline                          # measured on Jan-Jun
+    months: [1, 2, 3, 4, 5, 6]
+    patients_ahead: [0, 80]
+    coef: {const: 25.76, patients: 0.743, doctors: -3.10, consult: 0.18, lab: 0.404, distance: 0.342,
+           hour: 1.402, Orthopaedics: 9.64, Paediatrics: -8.88, New Wing: -0.93, Old Wing: -1.45}
+    noise_sd: {"Old Wing": 5.3, "Annexe": 5.3, "New Wing": 5.3}
+  - name: surge                             # measured on Jul-Aug: longer queues, New Wing +30 min
+    months: [7, 8]
+    patients_ahead: [35, 113]
+    coef: {const: 7.56, patients: 1.075, doctors: -3.44, consult: 0.108, lab: 0.368, distance: 0.373,
+           hour: 1.415, Orthopaedics: 11.24, Paediatrics: -8.89, New Wing: 30.10, Old Wing: -1.11}
+    noise_sd: {"Old Wing": 5.4, "Annexe": 5.2, "New Wing": 8.0}
+  - name: recovery                          # ASSUMED: queues ease, New Wing penalty shrinks to +14
+    months: [9, 10]
+    patients_ahead: [20, 95]
+    coef: {const: 12.0, patients: 0.95, doctors: -3.30, consult: 0.13, lab: 0.38, distance: 0.36,
+           hour: 1.41, Orthopaedics: 10.5, Paediatrics: -8.9, New Wing: 14.0, Old Wing: -1.2}
+    noise_sd: {"Old Wing": 5.3, "Annexe": 5.2, "New Wing": 6.5}
+  - name: new_shock                         # ASSUMED, never seen before: a paediatric surge (+14 min)
+    months: [11, 12]
+    patients_ahead: [30, 110]
+    coef: {const: 12.0, patients: 0.95, doctors: -3.30, consult: 0.13, lab: 0.38, distance: 0.36,
+           hour: 1.41, Orthopaedics: 10.5, Paediatrics: 5.1, New Wing: 14.0, Old Wing: -1.2}
+    noise_sd: {"Old Wing": 5.5, "Annexe": 5.4, "New Wing": 6.5}
+
+roles:                                      # how the months are meant to be used (see the protocol amendment)
+  tune_months: [1, 2, 3, 4, 5, 6]
+  select_months: [7, 8, 9, 10]
+  final_test_months: [11, 12]               # untouched: read once by the final test, after everything is frozen
+
+faults:                                     # injected into the RAW copy only, seeded and logged
+  distance_in_metres_rate: 0.005
+  sentinel_rate: 0.004                      # avg_consult_min = -999
+  typo_rate: 0.003                          # wait written 10x too large (only on waits above 25 so it is recoverable)
+  duplicate_rate: 0.003
+  stuck_blocks:                             # a sensor frozen on one value for a block of consecutive rows
+    - {column: lab_tests_pending, month: 3, length: 100, value: 20}   # equals the median: an imputation footprint
+    - {column: lab_tests_pending, month: 10, length: 40, value: 35}
