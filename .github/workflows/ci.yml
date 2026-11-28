@@ -112,8 +112,8 @@ jobs:
           done
           cat /tmp/ready.json
           if ! grep -q '"status":"ready"' /tmp/ready.json; then
-            docker logs opd-smoke 2>&1 | tail -60
-            echo "::error title=container log::$(docker logs opd-smoke 2>&1 | tail -25 | tr '\n' '|' | cut -c1-2500)"
+            docker logs opd-smoke 2>&1 | grep -v 'GET /ready' | head -60
+            echo "::error title=container log::$(docker logs opd-smoke 2>&1 | grep -v 'GET /ready' | head -25 | tr '\n' '|' | cut -c1-2500)"
             exit 1
           fi
           docker rm -f opd-smoke
