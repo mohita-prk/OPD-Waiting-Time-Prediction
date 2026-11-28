@@ -1,0 +1,34 @@
+{
+  "experiment": "rolling_restart",
+  "started_utc": "2026-11-28T15:12:04+00:00",
+  "ended_utc": "2026-11-28T15:13:38+00:00",
+  "manifest_diff_empty": true,
+  "manifest_diff_exit_code": 0,
+  "manifest_diff_output": "",
+  "facts": {
+    "rollout_exit_code": 0,
+    "rollout": "Waiting for deployment \"opd-pulse-api\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"opd-pulse-api\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"opd-pulse-api\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"opd-pulse-api\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"opd-pulse-api\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"opd-pulse-api\" successfully rolled out",
+    "pods_after": [
+      "opd-pulse-api-59d8f4cb75-j5dng   1/1   Terminating   0     2m56s",
+      "opd-pulse-api-59d8f4cb75-v4t98   1/1   Terminating   0     2m56s",
+      "opd-pulse-api-665bbb8cb-8tvzn    1/1   Running       0     13s",
+      "opd-pulse-api-665bbb8cb-z64b2    1/1   Running       0     7s"
+    ]
+  },
+  "load": {
+    "ok": 2022,
+    "failed": 0,
+    "errors_by_type": {},
+    "started_utc": "2026-11-28T15:12:06+00:00",
+    "ended_utc": "2026-11-28T15:13:36+00:00",
+    "p50_ms": 179,
+    "max_ms": 623
+  },
+  "summary": {
+    "requests": 2022,
+    "failed": 0,
+    "failed_pct": 0.0,
+    "errors_by_type": {},
+    "error_types_sum_matches_failed": true
+  }
+}

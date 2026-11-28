@@ -1,0 +1,10 @@
+# BEFORE rollout (opd-v4)
+opd-db-6b86bff57b-kh8pf docker-pullable://postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+opd-pulse-api-665947bc87-fbsl8 docker-pullable://opd-pulse-api@sha256:ff52b1771a15356eb157acdc3a2ccc32a9133dc1d417e208ef65a0d1ad0036d0
+opd-pulse-api-665947bc87-nxg5w docker-pullable://opd-pulse-api@sha256:ff52b1771a15356eb157acdc3a2ccc32a9133dc1d417e208ef65a0d1ad0036d0
+# AFTER rollout
+opd-db-6b86bff57b-kh8pf docker-pullable://postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d ready=true
+opd-pulse-api-59d8f4cb75-25frn docker-pullable://opd-pulse-api@sha256:665ffee906f68f72dd26c59ccf967e8cbf8371a51f0df39a413a7801e1cb4b76 ready=true
+opd-pulse-api-59d8f4cb75-8bp5j docker-pullable://opd-pulse-api@sha256:665ffee906f68f72dd26c59ccf967e8cbf8371a51f0df39a413a7801e1cb4b76 ready=true
+opd-pulse-api-665947bc87-fbsl8 docker-pullable://opd-pulse-api@sha256:ff52b1771a15356eb157acdc3a2ccc32a9133dc1d417e208ef65a0d1ad0036d0 ready=true
+opd-pulse-api-665947bc87-nxg5w docker-pullable://opd-pulse-api@sha256:ff52b1771a15356eb157acdc3a2ccc32a9133dc1d417e208ef65a0d1ad0036d0 ready=true

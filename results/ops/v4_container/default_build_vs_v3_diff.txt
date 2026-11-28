@@ -1,0 +1,104 @@
+7,8c7,8
+< /app/app/api/main.py 116a01a56522aa81
+< /app/app/api/schemas.py 70948e2a986b1095
+---
+> /app/app/api/main.py 7fbb4b1dea82e85d
+> /app/app/api/schemas.py 0e0705452f09753b
+11a12,13
+> /app/config/nhamcs_in_schema.yaml 73b95bc473e89c42
+> /app/config/nhamcs_native.yaml 2a30d19fecf13154
+13a16,23
+> /app/config/synth_v2.yaml d19d02a20ffe0024
+> /app/config/v4/ -
+> /app/config/v4/calibration.yaml aba1cd878f564844
+> /app/config/v4/candidates.yaml 1e32cc4fc1fe4d5f
+> /app/config/v4/data.yaml 6e7b1dbfe6be31e6
+> /app/config/v4/evaluation.yaml 0a5a98a12c8b31cf
+> /app/config/v4/nhamcs_years.yaml c8f2f0cd3f8ebd93
+> /app/config/v4/serving.yaml e0399a8cdc7b506d
+26a37,40
+> /app/results/ -
+> /app/results/ops/ -
+> /app/results/v4/ -
+> /app/results/v4/shrinkage_r.json 4fded74d47334127
+33a48
+> /app/src/opd/calibration/mondrian.py 57305c39dd65dae8
+34a50
+> /app/src/opd/calibration/shrinkage.py 3dcdd9619955fac5
+43c59,61
+< /app/src/opd/cli/prepare.py 0aaf8983af3c0877
+---
+> /app/src/opd/cli/nhamcs_in_schema.py b7f0552e5877e7a2
+> /app/src/opd/cli/nhamcs_native.py 99b6af13658919df
+> /app/src/opd/cli/prepare.py 0184fb77d5771446
+44a63
+> /app/src/opd/cli/register_v4.py b94f4917d01e761a
+45a65,66
+> /app/src/opd/cli/rollback.py e1d48bc8a5e1fcec
+> /app/src/opd/cli/seal_external.py 07e87740e92bd1a7
+49,50c70,77
+< /app/src/opd/cli/train.py d02c2fc8cc3477e8
+< /app/src/opd/config.py 67e8d830ac6b798d
+---
+> /app/src/opd/cli/synthesize_v2.py f650b52a5c153cef
+> /app/src/opd/cli/train.py 6ba59e7612ad1ed4
+> /app/src/opd/cli/v4_calibration_check.py 942aa766c8542df2
+> /app/src/opd/cli/v4_dev.py fec376cda6ca3989
+> /app/src/opd/cli/v4_exceedance_check.py 431bda3f0d523d23
+> /app/src/opd/cli/v4_final.py 2257634f0f8d6e37
+> /app/src/opd/cli/v4_offset_replay.py 33f37f18bbbe4c6c
+> /app/src/opd/config.py 7d6dab66f86b0dff
+53,54c80,83
+< /app/src/opd/data/cleaning.py cc780854856673d1
+< /app/src/opd/data/schema.py 4df85a549a5594b5
+---
+> /app/src/opd/data/cleaning.py 99fe111b46595324
+> /app/src/opd/data/nhamcs.py 37b4c6dc460ef92d
+> /app/src/opd/data/nhamcs_schema.py 5ca91d6526d706bd
+> /app/src/opd/data/schema.py 5be8a4b6742b7db5
+56c85,86
+< /app/src/opd/data/validation.py f2039035e40c90a1
+---
+> /app/src/opd/data/synthetic_v2.py 0123121aaf39a36d
+> /app/src/opd/data/validation.py 50712f6447f3896e
+61c91
+< /app/src/opd/evaluation/datasets.py 30d5539ee82d9c6a
+---
+> /app/src/opd/evaluation/datasets.py a628614561b91720
+63c93
+< /app/src/opd/evaluation/ledger.py 29c874d7086792c5
+---
+> /app/src/opd/evaluation/ledger.py 669cc611f10997e5
+73,74c103,104
+< /app/src/opd/features/engineering.py 61a215beb992f0eb
+< /app/src/opd/interfaces.py a506cf01a950af53
+---
+> /app/src/opd/features/engineering.py 4f40a3f1da297249
+> /app/src/opd/interfaces.py 9f219a31c34baf26
+77a108
+> /app/src/opd/models/exceedance.py 6d63465ec6d5613b
+80a112
+> /app/src/opd/models/log_hybrid.py cba6d5cac6e8a440
+88c120,121
+< /app/src/opd/registry/manifest.py c1b2045d943c1835
+---
+> /app/src/opd/registry/manifest.py 377e4a2cbd6b68fb
+> /app/src/opd/registry/rollback.py 0ff70b4d42663ce9
+92,93c125,126
+< /app/src/opd/serving/candidates.py aab0443c469bf397
+< /app/src/opd/serving/live_monitor.py 4b91182ecdc514c6
+---
+> /app/src/opd/serving/candidates.py 0891a2fa71b96008
+> /app/src/opd/serving/live_monitor.py eef5ef54bca52b96
+95,97c128,130
+< /app/src/opd/serving/pipeline.py d3afaec3e7acb928
+< /app/src/opd/serving/shadow_report.py 6dd13bd822e5726a
+< /app/src/opd/serving/store.py 1d27242ac1d68689
+---
+> /app/src/opd/serving/pipeline.py 7b5f16e7c534eb35
+> /app/src/opd/serving/shadow_report.py b1fc1b09e3d6f0a5
+> /app/src/opd/serving/store.py 21a858958d109148
+103a137
+> /app/state/ -
+[opd-pulse-api:3.0] 756544383 OPD_PROFILE=
+[opd-pulse-api:3.0-check] 757468075 OPD_PROFILE=OPD_PROFILE=v3

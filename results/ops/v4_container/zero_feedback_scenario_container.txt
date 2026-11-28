@@ -1,0 +1,28 @@
+# Defect 2 scenario on the REBUILT image opd-pulse-api:4.0 (id 665ffee9), run with docker (NOT Kubernetes): the cluster API key is not available to this run; a throwaway Postgres (fresh database) and a locally generated key.
+2026-11-28T20:40:42+05:30
+{
+  "wing": "New Wing",
+  "department": "General",
+  "waited_s": 65.0,
+  "before": {
+    "estimate": 68.4,
+    "median": 65.9,
+    "recent_correction": 0.0,
+    "unit_offset": 0.0
+  },
+  "feedback": {
+    "request_id": "a396ff0059ad447abb44ba152e41dbd3",
+    "recorded": true,
+    "error_minutes": -65.86,
+    "wing_correction_minutes": -60.0
+  },
+  "after": {
+    "estimate": 11.1,
+    "median": 10.6,
+    "recent_correction": -5.45,
+    "unit_offset": -49.76
+  },
+  "estimate_change": -57.3,
+  "median_change": -55.3,
+  "wing_part_bound_minutes": 5.45
+}

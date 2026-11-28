@@ -1,0 +1,33 @@
+# (c) fresh-database start with 2 API replicas at once, namespace opd-v4, image 665ffee9 (after fix)
+2026-11-28T20:38:29+05:30
+deployment.apps/opd-pulse-api scaled
+pod/opd-pulse-api-59d8f4cb75-25frn condition met
+pod/opd-pulse-api-59d8f4cb75-8bp5j condition met
+deployment.apps "opd-db" deleted from opd-v4 namespace
+persistentvolumeclaim "opd-db-data" deleted from opd-v4 namespace
+1
+persistentvolumeclaim/opd-db-data created
+deployment.apps/opd-db created
+service/opd-db unchanged
+Waiting for deployment "opd-db" rollout to finish: 0 of 1 updated replicas are available...
+deployment "opd-db" successfully rolled out
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  the database system is shutting down
+command terminated with exit code 2
+2026-11-28T20:39:16+05:30
+
+## fresh volume: pvc-6c2b40b2 (new), tables before API start: 0
+2026-11-28T20:39:31+05:30
+deployment.apps/opd-pulse-api scaled
+Waiting for deployment "opd-pulse-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "opd-pulse-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "opd-pulse-api" successfully rolled out
+NAME                             READY   STATUS    RESTARTS   AGE   IP           NODE             NOMINATED NODE   READINESS GATES
+opd-db-6b86bff57b-fq6dh          1/1     Running   0          60s   10.1.0.104   docker-desktop   <none>           <none>
+opd-pulse-api-59d8f4cb75-j5dng   1/1     Running   0          34s   10.1.0.106   docker-desktop   <none>           <none>
+opd-pulse-api-59d8f4cb75-v4t98   1/1     Running   0          34s   10.1.0.105   docker-desktop   <none>           <none>
+## error-pattern matches in both pods' logs (UniqueViolation|duplicate|IntegrityError|pg_type|Traceback|ERROR):
+0
+opd-pulse-api-59d8f4cb75-j5dng ready=true restarts=0 docker-pullable://opd-pulse-api@sha256:665ffee906f68f72dd26c59ccf967e8cbf8371a51f0df39a413a7801e1cb4b76
+opd-pulse-api-59d8f4cb75-v4t98 ready=true restarts=0 docker-pullable://opd-pulse-api@sha256:665ffee906f68f72dd26c59ccf967e8cbf8371a51f0df39a413a7801e1cb4b76
+7
+2026-11-28T20:40:08+05:30

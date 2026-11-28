@@ -1,0 +1,25 @@
+NAME                                 READY   STATUS    RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+pod/opd-db-8c76b59dc-mxphg           1/1     Running   0          17s   10.1.0.65   docker-desktop   <none>           <none>
+pod/opd-pulse-api-5bd79878b4-695fh   1/1     Running   0          33s   10.1.0.63   docker-desktop   <none>           <none>
+pod/opd-pulse-api-5bd79878b4-gwfb2   1/1     Running   0          37s   10.1.0.62   docker-desktop   <none>           <none>
+
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/opd-db          ClusterIP   10.110.140.229   <none>        5432/TCP   6m36s   app=opd-db
+service/opd-pulse-api   ClusterIP   10.98.43.116     <none>        80/TCP     6m36s   app=opd-pulse-api
+
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES               SELECTOR
+deployment.apps/opd-db          1/1     1            1           6m36s   postgres     postgres:16-alpine   app=opd-db
+deployment.apps/opd-pulse-api   2/2     2            2           6m36s   api          opd-pulse-api:3.0    app=opd-pulse-api
+
+NAME                                       DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                         SELECTOR
+replicaset.apps/opd-db-8c76b59dc           1         1         1       6m36s   postgres     postgres:16-alpine             app=opd-db,pod-template-hash=8c76b59dc
+replicaset.apps/opd-pulse-api-5bd79878b4   2         2         2       37s     api          opd-pulse-api:3.0              app=opd-pulse-api,pod-template-hash=5bd79878b4
+replicaset.apps/opd-pulse-api-656bb99ffc   0         0         0       4m29s   api          opd-pulse-api:does-not-exist   app=opd-pulse-api,pod-template-hash=656bb99ffc
+replicaset.apps/opd-pulse-api-765c99d967   0         0         0       6m3s    api          opd-pulse-api:3.0              app=opd-pulse-api,pod-template-hash=765c99d967
+replicaset.apps/opd-pulse-api-85d4cbcffb   0         0         0       6m36s   api          opd-pulse-api:3.0              app=opd-pulse-api,pod-template-hash=85d4cbcffb
+
+NAME                                       MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/opd-pulse-api   1               N/A               1                     6m36s
+
+NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/opd-db-data   Bound    pvc-7cc88da8-765a-46ba-b0d5-99fd73854380   1Gi        RWO            hostpath       <unset>                 6m36s   Filesystem

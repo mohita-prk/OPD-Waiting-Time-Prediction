@@ -1,0 +1,734 @@
+{
+  "tuning": [
+    {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 4,
+      "pinball": 1.3444927895869123,
+      "mae": 4.196765894684553,
+      "coverage": 0.7184265010351967
+    },
+    {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 4,
+      "pinball": 1.356053039782144,
+      "mae": 4.217527452978183,
+      "coverage": 0.6977225672877847
+    },
+    {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 8,
+      "pinball": 1.3713105086911075,
+      "mae": 4.24411391013741,
+      "coverage": 0.6728778467908902
+    },
+    {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 8,
+      "pinball": 1.396136211843107,
+      "mae": 4.269733997614778,
+      "coverage": 0.6376811594202898
+    }
+  ],
+  "chosen_hgb_params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 4
+  },
+  "calendar_features_kept": false,
+  "calendar_ablation_stable_mae": {
+    "with_calendar": 4.196765894684553,
+    "without_calendar": 4.222634078286626
+  },
+  "incumbent": "hgb",
+  "decision": {
+    "promote": true,
+    "checks": {
+      "mae_improvement": true,
+      "no_wing_mae_regression": true,
+      "no_department_mae_regression": true,
+      "underestimation": true,
+      "mae_ci": true
+    },
+    "reasons": [
+      "MAE 6.29 vs champion 8.52 (needs <= 8.09): pass",
+      "wing_mae: worst change -17.9% (New Wing), limit +5%: pass",
+      "department_mae: worst change -24.1% (Paediatrics), limit +5%: pass",
+      "underestimation rate change -4.5%: pass",
+      "MAE difference -2.23 min, 95% CI [-2.98, -1.54], verdict BETTER: pass"
+    ],
+    "bootstrap_champion": false,
+    "promotion_note": null
+  },
+  "gate_passed": true,
+  "significance_vs_incumbent": {
+    "mae_a": 6.289461626083971,
+    "mae_b": 8.51769120322991,
+    "delta": -2.2282295771459397,
+    "ci_low": -2.9833899980298133,
+    "ci_high": -1.5437822592450732,
+    "ci_half_width": 0.7198038693923701,
+    "relative_improvement": 0.2616001829581465,
+    "verdict": "BETTER",
+    "n_rows": 624,
+    "n_days": 121,
+    "block_days": 3
+  },
+  "backtest": {
+    "settings": {
+      "first_month": 4,
+      "last_month": 7,
+      "tune_until_month": 6,
+      "windows": [
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07"
+      ],
+      "legacy_window": false
+    },
+    "pooled": {
+      "baseline_simple": {
+        "n": 624,
+        "mae": 86.39366898148147,
+        "rmse": 156.0445505605974,
+        "bias": 62.9012522893773,
+        "underestimation_rate": 0.3076923076923077,
+        "high_wait_mae": 224.46795396825397,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 76.4247826171119,
+          "New Wing": 104.68207643814027,
+          "Old Wing": 84.46905118762133
+        },
+        "department_mae": {
+          "General": 91.26054390274628,
+          "Orthopaedics": 89.29359509112288,
+          "Paediatrics": 80.26995718462824
+        }
+      },
+      "rf": {
+        "n": 624,
+        "mae": 9.36908771903844,
+        "rmse": 15.44184005855253,
+        "bias": -4.214661732602037,
+        "underestimation_rate": 0.1233974358974359,
+        "high_wait_mae": 54.25356805675807,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 6.84629356844601,
+          "New Wing": 16.4956044069537,
+          "Old Wing": 7.614893286935553
+        },
+        "department_mae": {
+          "General": 8.158603138557506,
+          "Orthopaedics": 9.403180157394049,
+          "Paediatrics": 9.99766709967258
+        }
+      },
+      "hgb": {
+        "n": 624,
+        "mae": 8.51769120322991,
+        "rmse": 14.542705483722688,
+        "bias": -4.0182343453478095,
+        "underestimation_rate": 0.10737179487179487,
+        "high_wait_mae": 51.64027372294161,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 6.513094375161235,
+          "New Wing": 15.236125791818619,
+          "Old Wing": 6.588349738348872
+        },
+        "department_mae": {
+          "General": 7.03742295202316,
+          "Orthopaedics": 8.548964690473587,
+          "Paediatrics": 9.298699791371394
+        }
+      },
+      "ridge_scaled": {
+        "n": 624,
+        "mae": 6.505367082672557,
+        "rmse": 11.273550042222087,
+        "bias": -2.9560611258102134,
+        "underestimation_rate": 0.07852564102564102,
+        "high_wait_mae": 39.80853782075447,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 4.897175953530539,
+          "New Wing": 13.003280781122063,
+          "Old Wing": 4.3955589891212385
+        },
+        "department_mae": {
+          "General": 5.291536109433691,
+          "Orthopaedics": 6.471718008518169,
+          "Paediatrics": 7.216015997803179
+        }
+      },
+      "prev_month_wing_mean": {
+        "n": 624,
+        "mae": 23.77968964154506,
+        "rmse": 31.323578400618725,
+        "bias": -7.985127533636062,
+        "underestimation_rate": 0.3701923076923077,
+        "high_wait_mae": 89.88649895178197,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 19.575060719196244,
+          "New Wing": 32.23866638854124,
+          "Old Wing": 22.589881036347396
+        },
+        "department_mae": {
+          "General": 20.605948024329706,
+          "Orthopaedics": 24.42817620449626,
+          "Paediatrics": 24.765654868616604
+        }
+      },
+      "train_median": {
+        "n": 624,
+        "mae": 23.642628205128204,
+        "rmse": 31.410306776516396,
+        "bias": -9.149038461538462,
+        "underestimation_rate": 0.3733974358974359,
+        "high_wait_mae": 91.6,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 19.2,
+          "New Wing": 32.340425531914896,
+          "Old Wing": 22.507194244604317
+        },
+        "department_mae": {
+          "General": 20.08730158730159,
+          "Orthopaedics": 24.7,
+          "Paediatrics": 24.355263157894736
+        }
+      },
+      "hybrid": {
+        "n": 624,
+        "mae": 6.298160297094966,
+        "rmse": 10.825092945893017,
+        "bias": -2.5954013593152454,
+        "underestimation_rate": 0.06891025641025642,
+        "high_wait_mae": 37.41620036786082,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 4.771883759767261,
+          "New Wing": 12.587432652118784,
+          "Old Wing": 4.233769247072739
+        },
+        "department_mae": {
+          "General": 5.078260522917246,
+          "Orthopaedics": 6.226685727819959,
+          "Paediatrics": 7.056956372755687
+        },
+        "coverage": 0.6634615384615384,
+        "mean_width_min": 11.915413050836616,
+        "pinball": 2.3047273178768877
+      },
+      "hybrid_nocal": {
+        "n": 624,
+        "mae": 6.289461626083971,
+        "rmse": 10.772380658580321,
+        "bias": -2.5391912444965583,
+        "underestimation_rate": 0.0625,
+        "high_wait_mae": 37.153841667008464,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 4.771349481438126,
+          "New Wing": 12.504804951341908,
+          "Old Wing": 4.256546449073286
+        },
+        "department_mae": {
+          "General": 5.030554150626329,
+          "Orthopaedics": 6.229418461826631,
+          "Paediatrics": 7.056277399141623
+        },
+        "coverage": 0.6586538461538461,
+        "mean_width_min": 11.86332729211673,
+        "pinball": 2.3032677745076247
+      },
+      "plain_gbm": {
+        "n": 624,
+        "mae": 8.876646199957946,
+        "rmse": 15.145981365653261,
+        "bias": -4.100201495403255,
+        "underestimation_rate": 0.11538461538461539,
+        "high_wait_mae": 55.707969737074656,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 6.791023161688061,
+          "New Wing": 16.066260492546714,
+          "Old Wing": 6.768074644527406
+        },
+        "department_mae": {
+          "General": 7.69100030772377,
+          "Orthopaedics": 8.901060374256874,
+          "Paediatrics": 9.502960039259682
+        },
+        "coverage": 0.657051282051282,
+        "mean_width_min": 20.301002361882002,
+        "pinball": 3.4379651421682325
+      },
+      "glm": {
+        "n": 624,
+        "mae": 6.753381573409927,
+        "rmse": 9.924910958359295,
+        "bias": -0.7400889791521169,
+        "underestimation_rate": 0.05448717948717949,
+        "high_wait_mae": 22.87677833433825,
+        "high_wait_n": 25,
+        "wing_mae": {
+          "Annexe": 5.664724266864837,
+          "New Wing": 10.757907366554889,
+          "Old Wing": 5.525096001497349
+        },
+        "department_mae": {
+          "General": 5.500679407981196,
+          "Orthopaedics": 6.7477128709645156,
+          "Paediatrics": 7.452377286148002
+        },
+        "coverage": 0.7451923076923077,
+        "mean_width_min": 18.7883367805971,
+        "pinball": 2.247675683678317
+      }
+    },
+    "periods": {
+      "baseline_simple": {
+        "stable": {
+          "n": 483,
+          "mae": 78.74538343356666,
+          "rmse": 151.24815895155757,
+          "bias": 53.78690928062046,
+          "underestimation_rate": 0.33540372670807456,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 69.66144311347728,
+            "New Wing": 95.39942040598291,
+            "Old Wing": 77.50911988495703
+          },
+          "department_mae": {
+            "General": 86.86529528478057,
+            "Orthopaedics": 82.15900060182051,
+            "Paediatrics": 69.6365350140056
+          }
+        },
+        "drift": {
+          "n": 141,
+          "mae": 112.59311522008329,
+          "rmse": 171.46072477672445,
+          "bias": 94.12272514916133,
+          "underestimation_rate": 0.2127659574468085,
+          "high_wait_mae": 224.46795396825397,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 101.17245670995672,
+            "New Wing": 130.77386636636635,
+            "Old Wing": 109.75680158730158
+          },
+          "department_mae": {
+            "General": 109.94035052910051,
+            "Orthopaedics": 114.80883979015337,
+            "Paediatrics": 111.43688423645321
+          }
+        }
+      },
+      "rf": {
+        "stable": {
+          "n": 483,
+          "mae": 6.03651668588677,
+          "rmse": 7.584977415708134,
+          "bias": -0.06252222585711345,
+          "underestimation_rate": 0.024844720496894408,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 5.697417107334812,
+            "New Wing": 6.810845344470346,
+            "Old Wing": 5.91754811549307
+          },
+          "department_mae": {
+            "General": 5.4051275700515955,
+            "Orthopaedics": 6.148162313726295,
+            "Paediatrics": 6.276778229069406
+          }
+        },
+        "drift": {
+          "n": 141,
+          "mae": 20.784916151749485,
+          "rmse": 29.294925567426468,
+          "bias": -18.437948128047417,
+          "underestimation_rate": 0.46099290780141844,
+          "high_wait_mae": 54.25356805675807,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 11.050136982966528,
+            "New Wing": 43.71762987987987,
+            "Old Wing": 13.781914076509906
+          },
+          "department_mae": {
+            "General": 19.860874304707636,
+            "Orthopaedics": 21.0440066830533,
+            "Paediatrics": 20.90372068592326
+          }
+        }
+      },
+      "hgb": {
+        "stable": {
+          "n": 483,
+          "mae": 5.324973950223154,
+          "rmse": 6.641891332547688,
+          "bias": -0.011584561580796765,
+          "underestimation_rate": 0.006211180124223602,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 5.403823462095093,
+            "New Wing": 5.588490334563693,
+            "Old Wing": 5.141026815439675
+          },
+          "department_mae": {
+            "General": 4.965948783087365,
+            "Orthopaedics": 5.455588292845915,
+            "Paediatrics": 5.378273601719907
+          }
+        },
+        "drift": {
+          "n": 141,
+          "mae": 19.454446048636036,
+          "rmse": 28.015006929545653,
+          "bias": -17.743141051443324,
+          "underestimation_rate": 0.45390070921985815,
+          "high_wait_mae": 51.64027372294161,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 10.572017488880524,
+            "New Wing": 42.353803833832465,
+            "Old Wing": 11.846956358252287
+          },
+          "department_mae": {
+            "General": 15.841188170000285,
+            "Orthopaedics": 19.611717570125094,
+            "Paediatrics": 20.78960414034989
+          }
+        }
+      },
+      "ridge_scaled": {
+        "stable": {
+          "n": 483,
+          "mae": 4.16842768045511,
+          "rmse": 5.3123349780346745,
+          "bias": 0.006241372384048208,
+          "underestimation_rate": 0.0,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 4.411832885160464,
+            "New Wing": 4.615521074016443,
+            "Old Wing": 3.7753728598682286
+          },
+          "department_mae": {
+            "General": 3.7353692955615827,
+            "Orthopaedics": 4.217364426741469,
+            "Paediatrics": 4.367523573353453
+          }
+        },
+        "drift": {
+          "n": 141,
+          "mae": 14.510627588140832,
+          "rmse": 21.581988247392704,
+          "bias": -13.103522874943748,
+          "underestimation_rate": 0.3475177304964539,
+          "high_wait_mae": 39.80853782075447,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 6.673090362793772,
+            "New Wing": 36.57968644433786,
+            "Old Wing": 6.648901925407176
+          },
+          "department_mae": {
+            "General": 11.90524506839015,
+            "Orthopaedics": 14.533897767075524,
+            "Paediatrics": 15.565045517742028
+          }
+        }
+      },
+      "prev_month_wing_mean": {
+        "stable": {
+          "n": 483,
+          "mae": 18.835893383103528,
+          "rmse": 23.073530089753906,
+          "bias": 0.9493774056638181,
+          "underestimation_rate": 0.2587991718426501,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 16.71264909340995,
+            "New Wing": 20.49264705882353,
+            "Old Wing": 19.613599568267674
+          },
+          "department_mae": {
+            "General": 17.002480539282764,
+            "Orthopaedics": 17.55677082652313,
+            "Paediatrics": 21.523557909622237
+          }
+        },
+        "drift": {
+          "n": 141,
+          "mae": 40.714821505568196,
+          "rmse": 50.18438575409683,
+          "bias": -38.590559346982474,
+          "underestimation_rate": 0.75177304964539,
+          "high_wait_mae": 89.88649895178197,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 30.048885077186966,
+            "New Wing": 65.25450450450451,
+            "Old Wing": 33.403703703703705
+          },
+          "department_mae": {
+            "General": 35.92068483577918,
+            "Orthopaedics": 49.00218526809509,
+            "Paediatrics": 34.268352851875946
+          }
+        }
+      },
+      "train_median": {
+        "stable": {
+          "n": 483,
+          "mae": 18.525879917184266,
+          "rmse": 22.748330541889533,
+          "bias": -0.422360248447205,
+          "underestimation_rate": 0.2650103519668737,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 16.422360248447205,
+            "New Wing": 19.817307692307693,
+            "Old Wing": 19.46330275229358
+          },
+          "department_mae": {
+            "General": 16.30392156862745,
+            "Orthopaedics": 17.791469194312796,
+            "Paediatrics": 20.770588235294117
+          }
+        },
+        "drift": {
+          "n": 141,
+          "mae": 41.170212765957444,
+          "rmse": 50.927357526980046,
+          "bias": -39.04255319148936,
+          "underestimation_rate": 0.7446808510638298,
+          "high_wait_mae": 91.6,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 29.363636363636363,
+            "New Wing": 67.54054054054055,
+            "Old Wing": 33.56666666666667
+          },
+          "department_mae": {
+            "General": 36.166666666666664,
+            "Orthopaedics": 49.40677966101695,
+            "Paediatrics": 34.86206896551724
+          }
+        }
+      },
+      "hybrid": {
+        "stable": {
+          "n": 483,
+          "mae": 4.196765894684553,
+          "rmse": 5.3430328634672435,
+          "bias": 0.1074906503648202,
+          "underestimation_rate": 0.0,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 4.445889210225451,
+            "New Wing": 4.523064834189724,
+            "Old Wing": 3.85711477766335
+          },
+          "department_mae": {
+            "General": 3.7965920553126815,
+            "Orthopaedics": 4.17956466255113,
+            "Paediatrics": 4.458219962896809
+          },
+          "coverage": 0.7184265010351967,
+          "mean_width_min": 11.831536600201595,
+          "pinball": 1.3444927895869123
+        },
+        "drift": {
+          "n": 141,
+          "mae": 13.496553888330634,
+          "rmse": 20.513493497274343,
+          "bias": -11.854244200985256,
+          "underestimation_rate": 0.3049645390070922,
+          "high_wait_mae": 37.41620036786082,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 5.964727452408888,
+            "New Wing": 35.254844897108576,
+            "Old Wing": 5.602280485926854
+          },
+          "department_mae": {
+            "General": 10.525351510236645,
+            "Orthopaedics": 13.547745808696622,
+            "Paediatrics": 14.673942401652406
+          },
+          "coverage": 0.475177304964539,
+          "mean_width_min": 12.202734509394872,
+          "pinball": 5.594041340317015
+        }
+      },
+      "hybrid_nocal": {
+        "stable": {
+          "n": 483,
+          "mae": 4.222634078286626,
+          "rmse": 5.368453201131157,
+          "bias": 0.12520728466816416,
+          "underestimation_rate": 0.0,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 4.475417339150031,
+            "New Wing": 4.4721726802051425,
+            "Old Wing": 3.9168995847153707
+          },
+          "department_mae": {
+            "General": 3.764642313034588,
+            "Orthopaedics": 4.219955263784022,
+            "Paediatrics": 4.500754018967553
+          },
+          "coverage": 0.7184265010351967,
+          "mean_width_min": 11.809859521341913,
+          "pinball": 1.3486055776360137
+        },
+        "drift": {
+          "n": 141,
+          "mae": 13.369445353645087,
+          "rmse": 20.367435333847464,
+          "bias": -11.666173440145927,
+          "underestimation_rate": 0.2765957446808511,
+          "high_wait_mae": 37.153841667008464,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 5.85419209299229,
+            "New Wing": 35.08301457832092,
+            "Old Wing": 5.490596722907043
+          },
+          "department_mae": {
+            "General": 10.410679460391227,
+            "Orthopaedics": 13.41580379719935,
+            "Paediatrics": 14.546604547927696
+          },
+          "coverage": 0.45390070921985815,
+          "mean_width_min": 12.046482847324084,
+          "pinball": 5.573493597833781
+        }
+      },
+      "plain_gbm": {
+        "stable": {
+          "n": 483,
+          "mae": 5.606742782173376,
+          "rmse": 6.996816718324697,
+          "bias": 0.12466927770145048,
+          "underestimation_rate": 0.016563146997929608,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 5.732274162428152,
+            "New Wing": 6.097615010326783,
+            "Old Wing": 5.279856250297353
+          },
+          "department_mae": {
+            "General": 5.403833330579526,
+            "Orthopaedics": 5.531519637053258,
+            "Paediatrics": 5.821853650896422
+          },
+          "coverage": 0.7287784679089027,
+          "mean_width_min": 19.686844662285594,
+          "pinball": 1.9505120065903256
+        },
+        "drift": {
+          "n": 141,
+          "mae": 20.077804716198703,
+          "rmse": 29.1122295729967,
+          "bias": -18.57263116497469,
+          "underestimation_rate": 0.45390070921985815,
+          "high_wait_mae": 55.707969737074656,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 10.665081999889098,
+            "New Wing": 44.08623698311084,
+            "Old Wing": 12.175268143563263
+          },
+          "department_mae": {
+            "General": 17.4114599605868,
+            "Orthopaedics": 20.951451824256257,
+            "Paediatrics": 20.292409798255427
+          },
+          "coverage": 0.41134751773049644,
+          "mean_width_min": 22.404819162627135,
+          "pinball": 8.533283329998936
+        }
+      },
+      "glm": {
+        "stable": {
+          "n": 483,
+          "mae": 5.109099898690323,
+          "rmse": 6.633532070459776,
+          "bias": 0.8528987868565872,
+          "underestimation_rate": 0.004140786749482402,
+          "high_wait_mae": NaN,
+          "high_wait_n": 0,
+          "wing_mae": {
+            "Annexe": 5.065622246202643,
+            "New Wing": 5.4377258151129935,
+            "Old Wing": 4.98443387457362
+          },
+          "department_mae": {
+            "General": 4.392886271966634,
+            "Orthopaedics": 5.421796140696624,
+            "Paediatrics": 5.15071685670495
+          },
+          "coverage": 0.7805383022774327,
+          "mean_width_min": 17.003946462136703,
+          "pinball": 1.63364045391615
+        },
+        "drift": {
+          "n": 141,
+          "mae": 12.385920927236656,
+          "rmse": 16.88773883685288,
+          "bias": -6.196919411650018,
+          "underestimation_rate": 0.22695035460992907,
+          "high_wait_mae": 22.87677833433825,
+          "high_wait_n": 25,
+          "wing_mae": {
+            "Annexe": 7.85689302428787,
+            "New Wing": 25.711931186823996,
+            "Old Wing": 7.4895017293202395
+          },
+          "department_mae": {
+            "General": 10.208800236043086,
+            "Orthopaedics": 11.489550669041208,
+            "Paediatrics": 14.198623372446603
+          },
+          "coverage": 0.624113475177305,
+          "mean_width_min": 24.90082276511037,
+          "pinball": 4.351072960097656
+        }
+      }
+    },
+    "legacy": {}
+  },
+  "linear_baseline": {
+    "intercept": 18.876179250187825,
+    "patients_ahead": 0.8545194277682004,
+    "doctors_on_duty": -3.104972998067634,
+    "arrival_hour": 1.4182522271817388,
+    "avg_consult_min": 0.17923755038091893,
+    "lab_tests_pending": 0.4228721824284909,
+    "distance_km": 0.3647779671043563,
+    "department=Orthopaedics": 9.777216821257998,
+    "department=Paediatrics": -8.292541606039446,
+    "wing=New Wing": 4.977946676714582,
+    "wing=Annexe": 1.415448772158338
+  },
+  "champion_version": "3.0.0"
+}

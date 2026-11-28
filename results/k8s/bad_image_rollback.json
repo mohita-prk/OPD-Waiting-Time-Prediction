@@ -1,0 +1,41 @@
+{
+  "experiment": "bad_image_rollback",
+  "started_utc": "2026-11-26T22:48:47+00:00",
+  "ended_utc": "2026-11-26T22:50:52+00:00",
+  "manifest_diff_empty": true,
+  "manifest_diff_exit_code": 0,
+  "manifest_diff_output": "",
+  "facts": {
+    "bad_image": "opd-pulse-api:does-not-exist",
+    "pods_with_bad_image": [
+      "opd-pulse-api-656bb99ffc-ngzg6   0/1   ImagePullBackOff   0     50s",
+      "opd-pulse-api-765c99d967-dm4nf   1/1   Running            0     2m24s",
+      "opd-pulse-api-765c99d967-fd2qd   1/1   Running            0     2m18s"
+    ],
+    "rollout_status_while_bad_exit_code": 1,
+    "undo_rollout_exit_code": 0,
+    "undo_rollout": "deployment \"opd-pulse-api\" successfully rolled out",
+    "image_after_undo": "opd-pulse-api:3.0",
+    "pods_after": [
+      "opd-pulse-api-656bb99ffc-ngzg6   0/1   Terminating   0     50s",
+      "opd-pulse-api-765c99d967-dm4nf   1/1   Running       0     2m24s",
+      "opd-pulse-api-765c99d967-fd2qd   1/1   Running       0     2m18s"
+    ]
+  },
+  "load": {
+    "ok": 2876,
+    "failed": 0,
+    "errors_by_type": {},
+    "started_utc": "2026-11-26T22:48:49+00:00",
+    "ended_utc": "2026-11-26T22:50:49+00:00",
+    "p50_ms": 167,
+    "max_ms": 547
+  },
+  "summary": {
+    "requests": 2876,
+    "failed": 0,
+    "failed_pct": 0.0,
+    "errors_by_type": {},
+    "error_types_sum_matches_failed": true
+  }
+}

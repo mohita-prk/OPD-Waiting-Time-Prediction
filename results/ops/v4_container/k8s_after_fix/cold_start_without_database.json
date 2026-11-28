@@ -1,0 +1,26 @@
+{
+  "experiment": "cold_start_without_database",
+  "started_utc": "2026-11-28T15:17:43+00:00",
+  "ended_utc": "2026-11-28T15:18:17+00:00",
+  "manifest_diff_empty": true,
+  "manifest_diff_exit_code": 0,
+  "manifest_diff_output": "",
+  "facts": {
+    "db_pods_gone": true,
+    "rollout_without_db_exit_code": 0,
+    "seconds_restart_until_rollout_done_without_db": 19.3,
+    "pods_without_db": [
+      "opd-pulse-api-665bbb8cb-8tvzn    1/1   Terminating   0     5m50s",
+      "opd-pulse-api-665bbb8cb-z64b2    1/1   Terminating   0     5m44s",
+      "opd-pulse-api-8678df6b8d-6xzlq   1/1   Running       0     20s",
+      "opd-pulse-api-8678df6b8d-rqf92   1/1   Running       0     10s"
+    ],
+    "seconds_from_db_start_until_db_ready": 2.8,
+    "seconds_from_db_start_until_all_api_pods_ready": 8.8,
+    "pods_after_db_back": [
+      "opd-pulse-api-665bbb8cb-z64b2    0/1   Completed   0     5m56s",
+      "opd-pulse-api-8678df6b8d-6xzlq   1/1   Running     0     32s",
+      "opd-pulse-api-8678df6b8d-rqf92   1/1   Running     0     22s"
+    ]
+  }
+}
