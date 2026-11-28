@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -203,6 +204,17 @@ def test_a_failing_challenger_never_disturbs_the_champion(v4_cfg, models, tmp_pa
     assert len(shadow.store.shadow_joined_v4()) == 0
 
 
+def _same_up_to_float_noise(actual, expected, rel_tol=1e-9):
+    """Exact equality for everything except floats, which may differ by a few ULP across platforms."""
+    if isinstance(expected, float) and isinstance(actual, float):
+        return math.isclose(actual, expected, rel_tol=rel_tol, abs_tol=1e-12)
+    if isinstance(expected, dict) and isinstance(actual, dict):
+        return actual.keys() == expected.keys() and all(_same_up_to_float_noise(actual[k], expected[k]) for k in expected)
+    if isinstance(expected, list) and isinstance(actual, list):
+        return len(actual) == len(expected) and all(_same_up_to_float_noise(a, e) for a, e in zip(actual, expected, strict=True))
+    return actual == expected
+
+
 # ------------------------------------------------------------------------------------------------- V3 invariance
 def test_v3_predict_and_log_record_are_identical_to_the_recorded_baseline(deployed_model, tmp_path):
     """tests/serving/golden_v3_predict.json was written from the V3 pipeline BEFORE the canary code existed. The response
@@ -219,4 +231,5 @@ def test_v3_predict_and_log_record_are_identical_to_the_recorded_baseline(deploy
     record.pop("created_at")
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
     assert json.dumps(result, sort_keys=True) == json.dumps(golden["response"], sort_keys=True)
-    assert json.dumps(record, sort_keys=True) == json.dumps(golden["record"], sort_keys=True)
+    # The golden file was written on Windows; the stored floats can differ in the last bit on another CPU/BLAS (Linux CI).
+    assert _same_up_to_float_noise(record, golden["record"])
