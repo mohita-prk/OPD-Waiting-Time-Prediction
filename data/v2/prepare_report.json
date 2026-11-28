@@ -1,0 +1,32 @@
+{
+  "labelled_rows": 1300,
+  "labelled_by_source": {
+    "train": 1000,
+    "later": 300
+  },
+  "date_range": [
+    "2026-01-01",
+    "2026-08-31"
+  ],
+  "labelled_cleaning": {
+    "rows_before": 1300,
+    "rows_after": 1300,
+    "units": 0,
+    "sentinels": 0,
+    "stuck": 108,
+    "duplicates": 0
+  },
+  "quarantine_rows": 2,
+  "labelled_sha256": "49acea512302c60bc668b22f5e671eb740196e7481795c4fff697e904f3862fe",
+  "holdout_rows": 250,
+  "holdout_cleaning": {
+    "rows_before": 250,
+    "rows_after": 250,
+    "units": 0,
+    "sentinels": 0,
+    "stuck": 0,
+    "duplicates": 0
+  },
+  "holdout_sha256": "b49ca9cbd8fb8869f175f3127c06291e0c40f62cb79a68125ded36ec628c46de",
+  "note": "Raw train/later CSVs are not available; labelled data is the earlier cleaned version (missing values were median-imputed by the old pipeline). Long identical runs left by that imputation are marked missing by the stuck-run rule; isolated imputed values cannot be found."
+}

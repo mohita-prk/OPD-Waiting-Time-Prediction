@@ -1,0 +1,135 @@
+{
+  "synthetic": true,
+  "seed": 20261127,
+  "rows_clean": 14684,
+  "rows_raw": 14728,
+  "clean_sha256": "6a69fbbefd92a5d75dbbb3670a62e29766bce6fda588618626c8a2011ad376d5",
+  "raw_sha256": "fa2d832556d30804990c65b6ba980767895a5414c91f6063c73e4f722e9700cd",
+  "faults_injected": {
+    "stuck_sensor": 140,
+    "unit_slip": 73,
+    "sentinel": 59,
+    "target_typo": 44,
+    "duplicate_row": 44
+  },
+  "cleaning_report": {
+    "rows_before": 14728,
+    "rows_after": 14684,
+    "units": 74,
+    "sentinels": 59,
+    "stuck": 140,
+    "target": 53,
+    "duplicates": 44
+  },
+  "cleaning_check": {
+    "unit_slip": {
+      "injected": 73,
+      "handled": 73,
+      "missed": 0
+    },
+    "sentinel": {
+      "injected": 59,
+      "handled": 59,
+      "missed": 0
+    },
+    "stuck_sensor": {
+      "injected": 140,
+      "handled": 140,
+      "missed": 0
+    },
+    "target_typo": {
+      "injected": 44,
+      "handled": 44,
+      "missed": 0
+    },
+    "duplicate_row": {
+      "injected": 44,
+      "handled": 44,
+      "missed": 0
+    },
+    "false_positives": {
+      "good_waits_changed_by_typo_rule": 9,
+      "good_waits_above_200": 9,
+      "good_distances_changed": 0,
+      "good_lab_values_blanked": 0
+    }
+  },
+  "coefficient_recovery": {
+    "baseline": {
+      "rows": 7328,
+      "max_abs_error": 0.183,
+      "fitted_patients_slope": 0.741,
+      "configured_patients_slope": 0.743
+    },
+    "surge": {
+      "rows": 2469,
+      "max_abs_error": 0.822,
+      "fitted_patients_slope": 1.07,
+      "configured_patients_slope": 1.075
+    },
+    "recovery": {
+      "rows": 2473,
+      "max_abs_error": 0.516,
+      "fitted_patients_slope": 0.949,
+      "configured_patients_slope": 0.95
+    },
+    "new_shock": {
+      "rows": 2414,
+      "max_abs_error": 0.282,
+      "fitted_patients_slope": 0.949,
+      "configured_patients_slope": 0.95
+    }
+  },
+  "marginal_ks_vs_real": {
+    "baseline_months_1_6": {
+      "patients_ahead": 0.043,
+      "doctors_on_duty": 0.047,
+      "arrival_hour": 0.044,
+      "avg_consult_min": 0.065,
+      "lab_tests_pending": 0.02,
+      "distance_km": 0.032,
+      "wait_min": 0.036
+    },
+    "surge_months_7_8": {
+      "patients_ahead": 0.033,
+      "doctors_on_duty": 0.043,
+      "arrival_hour": 0.053,
+      "avg_consult_min": 0.039,
+      "lab_tests_pending": 0.023,
+      "distance_km": 0.044,
+      "wait_min": 0.062
+    }
+  },
+  "train_synthetic_test_real": {
+    "baseline_months_1_6": {
+      "real_rows": 892,
+      "train_synthetic_test_real_mae": 3.96,
+      "real_5fold_cv_mae": 4.02
+    },
+    "surge_months_7_8": {
+      "real_rows": 300,
+      "train_synthetic_test_real_mae": 4.68,
+      "real_5fold_cv_mae": 4.87
+    }
+  },
+  "roles": {
+    "tune_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "select_months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "final_test_months": [
+      11,
+      12
+    ]
+  }
+}
