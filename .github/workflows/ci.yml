@@ -1,47 +1,129 @@
+# OPD Pulse CI. Hardened per GitHub's "Secure use reference" and the OpenSSF Scorecard checks:
+#   - read-only GITHUB_TOKEN at the top level; no job asks for more
+#   - every third-party action pinned to a full commit SHA (the version is in the comment; Dependabot keeps both current)
+#   - every job has a timeout (the default is 360 minutes)
+#   - no pull_request_target, no secrets, no long-lived cloud credentials
+# The same steps run locally with deploy/ci_local.ps1 (results/logs/ci_local.txt).
 name: OPD Pulse CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
-jobs:
-  test-and-build:
-    runs-on: ubuntu-latest
+permissions:
+  contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workflow-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint the workflow files with actionlint
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -color
 
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    env:
+      OPD_TEST_PG_URL: postgresql+psycopg://postgres:test@localhost:5432/postgres
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements/ci.lock
+      - name: Install dependencies (hash-checked)
+        run: |
+          python -m pip install --require-hashes -r requirements/ci.lock
+          python -m pip install --no-deps -e .
+      - name: Lint
+        run: python -m ruff check src app tests deploy
+      - name: Tests with branch coverage (includes the Postgres integration tests)
+        run: >-
+          python -m pytest -q --cov=src/opd --cov=app --cov-branch --cov-report=term
+          --cov-report=xml:results/tests/coverage.xml --junitxml=results/tests/junit.xml
+          --cov-fail-under=76
+      - name: Audit the serving dependencies for known vulnerabilities
+        run: pip-audit -r requirements/serving.lock --require-hashes --disable-pip --strict
+      - name: Keep the test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-reports
+          path: results/tests/
 
-      - name: Install Python dependencies
-        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
-
-      - name: Run Python tests
-        run: python -m pytest -q
-
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app/frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "20"
           cache: npm
           cache-dependency-path: app/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
 
-      - name: Install frontend dependencies
-        working-directory: app/frontend
-        run: npm ci
-
-      - name: Lint frontend
-        working-directory: app/frontend
-        run: npm run lint
-
-      - name: Build frontend
-        working-directory: app/frontend
-        run: npm run build
-
-      - name: Build Docker image
-        run: docker build -t mp224-api:1.0 .
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the API image
+        run: docker build -t opd-pulse-api:3.0 .
+      - name: The model loads inside the image (ML Test Score, infrastructure test)
+        run: |
+          docker run -d --name opd-smoke -p 8000:8000 opd-pulse-api:3.0
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/ready | tee /tmp/ready.json | grep -q '"status":"ready"'; then break; fi
+            sleep 2
+          done
+          cat /tmp/ready.json
+          grep -q '"status":"ready"' /tmp/ready.json
+          docker rm -f opd-smoke
+      - name: Scan the image with the Trivy CLI (HIGH and CRITICAL fixable findings fail the build)
+        # Trivy runs from its container image, not from a GitHub Action: the action's tags were force-pushed to
+        # malicious code in March 2026 (GHSA-69fq-xp46-6x23).
+        run: |
+          docker save opd-pulse-api:3.0 -o /tmp/api.tar
+          docker run --rm -v /tmp:/scan aquasec/trivy:0.76.2 image --input /scan/api.tar \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+          docker run --rm -v /tmp:/scan aquasec/trivy:0.76.2 image --input /scan/api.tar \
+            --format cyclonedx --output /scan/sbom_api.json
+      - name: Keep the SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: /tmp/sbom_api.json

@@ -1,0 +1,20 @@
+# Keeps dependencies, base images and workflow action pins current (OpenSSF Scorecard: Dependency-Update-Tool).
+# For github-actions, Dependabot updates a SHA pin together with the "# vX.Y.Z" comment on the same line.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/app/frontend"
+    schedule:
+      interval: "weekly"
