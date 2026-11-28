@@ -1,11 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["opd*"]
+
 [project]
 name = "opd-pulse"
-version = "0.1.0"
-description = "OPD waiting-time prediction MLOps mini project"
+version = "3.0.0"
+description = "OPD waiting-time prediction: physics baseline + quantile GBM correction + conformal intervals"
 requires-python = ">=3.12,<3.13"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
-addopts = "-ra"
+pythonpath = ["src", ".", "tests"]
+addopts = "-ra --import-mode=importlib --strict-markers"
+markers = [
+    "postgres: needs a real Postgres (set OPD_TEST_PG_URL); skipped otherwise",
+    "slow: takes more than a few seconds; run in CI and in ci_local, may be skipped while iterating",
+]
 
+[tool.coverage.run]
+branch = true
+source = ["src/opd", "app"]
+
+[tool.coverage.report]
+# fail_under is passed on the command line (--cov-fail-under) so CI and ci_local share one number: see deploy/ci_local.ps1
+show_missing = false
+skip_empty = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["app/frontend", ".venv", "artifacts", "results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
