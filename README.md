@@ -84,5 +84,3 @@ Built and tested locally: the test suite with coverage, a real Postgres integrat
 build with a hash-locked install, an image vulnerability scan and SBOM, and failure experiments on a single-node
 Kubernetes cluster (`results/README.md` has the numbers).
 
-**BLOCKED-ON-USER:** cloud deployment, a DagsHub remote and hosted MLflow, repository secrets and the first
-GitHub Actions run, per-person delivery packages, real raw data, and September labels.
