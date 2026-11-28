@@ -1,0 +1,41 @@
+# V4 override for local testing. It does NOT change docker-compose.yml (V3 stays as it is).
+#   Build and start:  docker compose -f docker-compose.yml -f docker-compose.v4.yml up --build -d
+#   Stop:             docker compose -f docker-compose.yml -f docker-compose.v4.yml down
+# What differs from V3:
+#   - image opd-pulse-api:4.0, built with the V4 build args (champion_v4 and challenger_v4, profile v4)
+#   - OPD_PROFILE=v4 and OPD_MODEL_DIR (the model folder inside the image); the pointer and audit log are in tmpfs
+#   - a FRESH database volume, opd-db-v4. It is never the V3 volume opd-db. Remove it with `down -v` to start again.
+#   - read-only root filesystem with tmpfs for the writable paths (same paths as k8s/v4/deployment.yaml)
+# Credentials still come from .env (POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, OPD_API_KEY_SHA256).
+services:
+  db:
+    volumes:
+      - opd-db-v4:/var/lib/postgresql/data     # same container path as V3, different named volume
+
+  api:
+    build:
+      context: .
+      args:
+        MODEL_DIR: models/champion_v4
+        CHALLENGER_DIR: models/challenger_v4
+        OPD_PROFILE: v4
+    image: opd-pulse-api:4.0
+    environment:
+      OPD_PROFILE: v4
+      OPD_MODEL_DIR: /app/models/champion_v4
+      OPD_ACTIVE_POINTER: /app/state/active.json
+    read_only: true
+    # A tmpfs mount is root-owned by default and hides the image's chown, so the non-root user (10001) could not write to it
+    # (found by the V4 compose run: PermissionError on the outbox). uid/gid make the three folders writable for that user.
+    tmpfs:
+      - /tmp
+      - /app/data:uid=10001,gid=10001,mode=0755                 # outbox
+      - /app/state:uid=10001,gid=10001,mode=0755                # model pointer (OPD_ACTIVE_POINTER)
+      - /app/results/ops:uid=10001,gid=10001,mode=0755          # rollback audit log
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  opd-db-v4:

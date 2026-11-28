@@ -1,0 +1,43 @@
+# Whole stack on one machine:  copy .env.example to .env, fill it in, then  docker compose up --build
+# web http://localhost:8080  |  api http://localhost:8000/docs  |  postgres on the internal network
+# Credentials come from .env (git-ignored); there is no default password in this file.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    volumes:
+      - opd-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    image: opd-pulse-api:3.0
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      OPD_API_KEY_SHA256: ${OPD_API_KEY_SHA256:?set OPD_API_KEY_SHA256 in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  web:
+    build:
+      context: ./app/frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    image: opd-pulse-web:2.0
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  opd-db:
