@@ -1,0 +1,79 @@
+# Owner: Mohita. Data, features, evaluation, monitoring settings.
+paths:
+  processed_dir: data/processed          # cleaned labelled data (train + later)
+  labelled_files: [train_cleaned.csv, later_cleaned.csv]
+  holdout_raw: data/raw/holdout_features.csv   # unlabelled, raw (September)
+  work_dir: data/v2                      # outputs of the prepare stage
+
+cleaning:
+  target_column: wait_min
+  # distance recorded in metres instead of km: values above the threshold are divided
+  distance_unit_threshold: 100
+  distance_unit_divisor: 1000
+  # placeholder values that mean "missing"
+  sentinel_values: [-999]
+  sentinel_columns: [avg_consult_min]
+  # a sensor that repeats the same value this many rows in a row is treated as stuck
+  stuck_columns: [lab_tests_pending]
+  stuck_min_run: 8
+  # target typos (10x too large) in labelled data
+  target_typo_threshold: 200
+  target_typo_divisor: 10
+
+features:
+  default_avg_consult_min: 12.5          # used only inside the baseline when the value is missing
+  use_calendar: true                     # day of week + fixed-date holidays
+
+baseline:
+  kind: simple                           # simple | erlang
+
+evaluation:
+  first_test_month: 4                    # test windows are months 4..8 (Apr..Aug)
+  last_test_month: 8
+  tune_until_month: 6                    # grid tuning sees windows up to June only
+  underestimate_margin_min: 15           # "told 15+ minutes too short"
+  high_wait_min: 140
+  legacy_later_fraction: 0.70            # reproduces the v1 comparison protocol (first 70% of 'later')
+  select_until_month: 7                  # choices (gamma, recipe, champion, gate) may read test windows up to July
+  final_test_month: 8                    # read once, by opd.cli.final_test, after selection is frozen
+  bootstrap: {block_days: 3, reps: 10000, seed: 20261126}   # day-block bootstrap for confidence intervals
+  aci_gammas: [0, 0.005, 0.02, 0.05]     # adaptive conformal step sizes tried on the select months
+
+legacy:                                  # benchmark comparators (the old project's models)
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 2
+    n_jobs: -1
+  hgb:
+    max_iter: 300
+    learning_rate: 0.05
+    max_leaf_nodes: 31
+    l2_regularization: 1.0
+  random_state: 42
+
+monitoring:
+  # Drift tests (Evidently defaults): reference <= 1000 rows -> KS test (drift if p <= 0.05);
+  # larger -> Wasserstein / reference std (drift if >= 0.1); categorical -> chi-squared (p <= 0.05).
+  # Fewer than min_rows rows in either sample -> "insufficient", no drift claimed.
+  reference_months: [7, 8]               # post-shift labelled months used as the reference (features only)
+  multiple_testing: holm                 # adjust the per-feature p-values of one report together (Holm-Bonferroni); "none" turns it off
+  min_rows: 30
+  features: [patients_ahead, doctors_on_duty, arrival_hour, avg_consult_min,
+             lab_tests_pending, distance_km]
+  categorical_features: [wing, department]
+  # PSI is kept as a secondary, informational number only (its bands are convention, not a test).
+  psi_bins: 10
+  psi_warn: 0.10
+  psi_alert: 0.25
+
+retraining:
+  min_feedback: 30                       # live rows needed before live metrics can trigger a retrain
+  min_coverage: 0.70                     # 80% interval covering less than this triggers a retrain
+  psi_alert_features: 1                  # number of features above psi_alert that triggers a retrain
+
+gates:
+  min_mae_improvement: 0.05              # candidate must beat the champion MAE by 5%
+  max_group_regression: 0.05             # no wing/department may get >5% worse
+  coverage_band: [0.70, 0.90]            # allowed coverage of the 80% interval
+  max_underestimation_regression: 0.02   # share of "told too short" may grow by at most 2 points
+  comparator: hgb                        # the old model a candidate must beat (fixed in the protocol)

@@ -1,0 +1,80 @@
+# Synthetic data generator, VARIANT 2 (realistic noise SHAPE). Everything produced from this file is SYNTHETIC.
+#
+# Structure (features, regimes, coefficients, faults) is copied unchanged from config/synth.yaml. What differs:
+# a new seed, a new start date (so the set is visibly different), id prefix V, and a `noise:` block that replaces the
+# additive Gaussian noise. The noise shape was fitted to REAL waits (CDC NHAMCS 2019, US emergency departments):
+# results/nhamcs/noise_fit/noise_fit.json (numbers below are its `suggested_noise_block`).
+#
+# ASSUMPTION, stated plainly: the real waits have a median of 15 minutes, ours are 75-140 minutes with a linear signal.
+# Only the dimensionless SHAPE (skew, tail, hospital variance share) is borrowed, never the scale. The new set is NOT
+# realistic about outpatient clinics; it has a more realistic noise shape under that assumption.
+#
+# The months of this set are RESERVED for a future pre-registered experiment: no model selection, tuning or test here.
+
+seed: 20261128
+start_date: "2024-01-01"                    # the registered set starts 2025-01-01
+rows_per_day: 40
+id_prefix: V
+wait_clip_min: [5, 600]                     # 600 = HARD_RANGES["wait_min"] max in schema.py; waits above it are clipped and counted
+
+noise:
+  # wait = signal + k * max(signal, signal_floor) * (W - E[W]);  W = unit_effect * within_shape  (0 with prob zero_share)
+  # k is NOT here: it is derived so the median |noise| equals the old Gaussian generator's (see regimes[*].noise_sd below).
+  zero_share: 0.0438                          # REAL share of exactly-0-minute waits (point mass)
+  hospital_sigma_log: 0.8169                  # REAL between-hospital SD of log wait (ICC 0.36 on log of positive waits)
+  shape_cap: 86.2                             # W never exceeds the largest real wait / geometric mean (1440 min)
+  signal_floor: 5.0                           # minutes; keeps the noise scale positive where the signal is tiny
+  within:                                     # log-normal body (median 1) spliced to a generalised-Pareto tail
+    sigma: 1.0872                             # REAL within-hospital SD of log wait
+    tail_q: 0.5
+    xi: 0.0147                                # tail calibrated so unit effect x within shape reproduces the real marginal
+    beta: 2.2295
+
+features:
+  doctors_on_duty: [1, 10]
+  arrival_hour: [8, 18]
+  avg_consult_min: [4.0, 20.0]
+  lab_tests_pending: [0, 40]
+  distance_km: [0.5, 40.0]
+  department: {Orthopaedics: 0.447, Paediatrics: 0.364, General: 0.189}
+  wing: {"Old Wing": 0.473, "Annexe": 0.305, "New Wing": 0.222}
+
+regimes:                                    # coefficients identical to config/synth.yaml; noise_sd is used ONLY by the scale rule
+  - name: baseline
+    months: [1, 2, 3, 4, 5, 6]
+    patients_ahead: [0, 80]
+    coef: {const: 25.76, patients: 0.743, doctors: -3.10, consult: 0.18, lab: 0.404, distance: 0.342,
+           hour: 1.402, Orthopaedics: 9.64, Paediatrics: -8.88, New Wing: -0.93, Old Wing: -1.45}
+    noise_sd: {"Old Wing": 5.3, "Annexe": 5.3, "New Wing": 5.3}
+  - name: surge
+    months: [7, 8]
+    patients_ahead: [35, 113]
+    coef: {const: 7.56, patients: 1.075, doctors: -3.44, consult: 0.108, lab: 0.368, distance: 0.373,
+           hour: 1.415, Orthopaedics: 11.24, Paediatrics: -8.89, New Wing: 30.10, Old Wing: -1.11}
+    noise_sd: {"Old Wing": 5.4, "Annexe": 5.2, "New Wing": 8.0}
+  - name: recovery                          # ASSUMED (as in synth.yaml)
+    months: [9, 10]
+    patients_ahead: [20, 95]
+    coef: {const: 12.0, patients: 0.95, doctors: -3.30, consult: 0.13, lab: 0.38, distance: 0.36,
+           hour: 1.41, Orthopaedics: 10.5, Paediatrics: -8.9, New Wing: 14.0, Old Wing: -1.2}
+    noise_sd: {"Old Wing": 5.3, "Annexe": 5.2, "New Wing": 6.5}
+  - name: new_shock                         # ASSUMED (as in synth.yaml)
+    months: [11, 12]
+    patients_ahead: [30, 110]
+    coef: {const: 12.0, patients: 0.95, doctors: -3.30, consult: 0.13, lab: 0.38, distance: 0.36,
+           hour: 1.41, Orthopaedics: 10.5, Paediatrics: 5.1, New Wing: 14.0, Old Wing: -1.2}
+    noise_sd: {"Old Wing": 5.5, "Annexe": 5.4, "New Wing": 6.5}
+
+roles:                                      # kept from synth.yaml for comparability; RESERVED, nothing has been run on them
+  tune_months: [1, 2, 3, 4, 5, 6]
+  select_months: [7, 8, 9, 10]
+  final_test_months: [11, 12]
+
+faults:                                     # same injector and rates as synth.yaml
+  distance_in_metres_rate: 0.005
+  sentinel_rate: 0.004
+  typo_rate: 0.003
+  duplicate_rate: 0.003
+  stuck_blocks:
+    - {column: lab_tests_pending, month: 3, length: 100, value: 20}
+    - {column: lab_tests_pending, month: 10, length: 40, value: 35}

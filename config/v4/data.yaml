@@ -1,0 +1,25 @@
+# V4 constants, fixed before modelling per docs/EVALUATION_PROTOCOL_V4.md; changing a value needs a dated amendment
+
+cleaning:
+  target_action: flag            # protocol section 8: flag and quarantine, no fix (V3 config/data.yaml fixes; this overrides it for V4)
+  distance_action: flag          # protocol section 8: distance over 100 km is rejected, not rescaled (V4 override of the V3 metres-to-km fix)
+  typo_rule_enabled: false       # protocol section 8: target-typo rule (V3 threshold 200, divisor 10) not applied in V4
+  quarantine_file: quarantine.csv  # choice, not tuned
+  target_column: wait_min        # unchanged from V3 config/data.yaml
+  sentinel_values: [-999]        # unchanged from V3 config/data.yaml (placeholder meaning missing)
+  sentinel_columns: [avg_consult_min]  # unchanged from V3 config/data.yaml
+  stuck_columns: [lab_tests_pending]   # unchanged from V3 config/data.yaml
+  stuck_min_run: 8               # unchanged from V3 config/data.yaml (stuck-sensor run length)
+  default_avg_consult_min: 12.5  # unchanged from V3 config/data.yaml features section (default consult time)
+
+ranges:
+  wait_min: [0, 1440]            # protocol section 8: range 0-1440 minutes applies to NHAMCS and synth_v2
+  distance_km_api_max: 100       # protocol section 8: distance over 100 km rejected
+
+quarantine_reason_codes:         # protocol section 8: code written beside every flagged row
+  - target_out_of_range          # protocol section 8
+  - target_above_typo_threshold_kept  # protocol section 8 (flagged, kept; no typo fix applied)
+  - distance_implausible         # protocol section 8
+  - sentinel_value               # unchanged from V3 (sentinel -999 handling)
+  - stuck_sensor                 # unchanged from V3 (stuck-sensor rule, run length 8)
+  - unit_mismatch               # choice, not tuned

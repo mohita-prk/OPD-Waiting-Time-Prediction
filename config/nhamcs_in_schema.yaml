@@ -1,0 +1,41 @@
+# Settings for opd.cli.nhamcs_in_schema. Real NHAMCS 2019 ED waits (US emergency departments) in OUR schema,
+# with five SYNTHETIC input columns and two proxy columns (department, wing). Not merged into the project config.
+
+paths:
+  out_dir: data/nhamcs_in_schema               # CSV + metadata (the raw CDC file stays outside the repo)
+  results_dir: results/nhamcs/in_schema
+  preregistration: docs/NHAMCS_IN_SCHEMA.md    # its PREREG block is hashed into the control-experiment result
+
+generator:
+  seed: 20261128                               # fixed, independent of the data; never derived from any wait
+  # marginal ranges follow config/synth.yaml (patients 0-80, doctors 1-10, consult 4-20, lab 0-40, distance 0.5-40)
+
+validation:
+  wait_range: [0, 1440]                        # NHAMCS waits include 0 and reach 1440; HARD_RANGES (0.5-600) is not changed
+  wait_thresholds: [200, 600]
+
+cleaning:
+  labelled: false                              # the typo rule (wait > 200 is divided by 10) would corrupt real waits
+
+leakage:
+  spearman_reps: 2000                          # hospital-block bootstrap resamples for the correlation intervals
+  null_seeds: 200                              # regenerate the columns with other seeds: what chance alone gives
+  seed: 20261128
+
+end_to_end:
+  seed: 20261128
+  hospital_split: {train: 0.6, calibration: 0.2, test: 0.2}   # by hospital
+  n_requests: 5
+  version: nhamcs-in-schema-1
+
+control:                                       # a CONTROL experiment, not a final test
+  seed: 20261128                               # GroupKFold(shuffle) seed
+  n_splits: 5
+  bootstrap_reps: 10000                        # hospital-block bootstrap (resample whole hospitals)
+  bootstrap_seed: 20261128
+  ridge_alpha: 1.0                             # fixed in advance, not tuned
+  quantiles: [0.1, 0.5, 0.9]
+  # the HGB / hybrid settings are config/model.yaml (model.hgb); min improvement for BETTER is config/data.yaml gates
+  real_numeric: [arrival_hour, age]
+  real_categorical: [department, wing, triage, ambulance, sex, metro, weekday, month, injury]
+  hybrid_real_inputs: [arrival_hour, department, wing]        # the hybrid can only read the 8 schema inputs

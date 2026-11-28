@@ -1,0 +1,53 @@
+# REAL DATA (CDC NHAMCS 2019, US emergency departments), native schema. Settings fixed by docs/NHAMCS_NATIVE_PROTOCOL.md.
+# Nothing here is tuned; do not change after the development stage has been read.
+paths:
+  protocol: docs/NHAMCS_NATIVE_PROTOCOL.md
+  out_dir: results/nhamcs/native
+  frozen_sources:                      # hashed at the dev stage and again at the final stage; a change refuses the final stage
+    - src/opd/cli/nhamcs_native.py
+    - src/opd/data/nhamcs.py
+    - src/opd/calibration/conformal.py
+    - src/opd/evaluation/significance.py
+    - config/nhamcs_native.yaml
+    - config/data.yaml
+
+seed: 20261128
+split:
+  final_fraction: 0.2                  # share of hospitals held out as the final test, stratified by region
+  stratify: region
+cv:
+  n_splits: 5                          # GroupKFold by hospital on the development hospitals
+calibration:
+  hospital_fraction: 0.25              # share of TRAINING hospitals held back to calibrate the conformal range
+  alpha: 0.2                           # 80% range
+
+features:
+  numeric: [age, arrival_hour, hour_sin, hour_cos, month]
+  categorical: [region, metro, weekday, sex, ambulance, triage, injury]
+
+models:
+  ridge_alpha: 10.0
+  hgb:
+    max_iter: 200
+    learning_rate: 0.05
+    max_leaf_nodes: 15
+    min_samples_leaf: 40
+    l2_regularization: 1.0
+  quantiles: [0.1, 0.5, 0.9]
+
+evaluation:
+  bootstrap: {reps: 10000, seed: 20261128}      # hospital-block (cluster) bootstrap
+  min_mae_improvement: 0.05                     # BETTER needs CI < 0 and at least this relative gain
+  underestimate_margin_min: 15
+  coverage_band: [0.70, 0.90]
+  min_slice_rows: 30
+  hospital_coverage_floor: 0.60
+  wait_bands: [15, 60, 200]                     # edges of the true-wait bands: <=15, 16-60, 61-200, >200
+  selection_order: [ridge_log, hgb_point, hgb_quantile, hybrid_cqr]   # tie order (simpler first) and the headline candidates
+  selection_tie_min: 0.1
+  range_model: hybrid_cqr                       # fixed in advance for the calibration question
+  primary_baseline: median_by_triage
+  secondary_baseline: global_median
+
+cleaning_rule:                                  # the clinic project's typo rule, read from config/data.yaml; NOT applied to NHAMCS
+  count_thresholds: [200, 600]

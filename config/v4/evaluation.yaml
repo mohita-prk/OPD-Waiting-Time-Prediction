@@ -1,0 +1,52 @@
+# V4 constants, fixed before modelling per docs/EVALUATION_PROTOCOL_V4.md; changing a value needs a dated amendment
+
+nhamcs:
+  split: hospital_group_kfold          # protocol section 3.1: GroupKFold on hospital key year:HOSPCODE
+  n_splits: 5                          # protocol section 3.1
+  seed: 20261128                       # protocol section 3.1 (registered seed)
+  calibration_hospital_share: 0.25     # protocol section 3.1: 25% of training hospitals held back for calibration
+  bootstrap:
+    kind: hospital_cluster             # protocol section 6
+    resamples: 10000                   # protocol section 6
+    seed: 20261128                     # protocol section 6
+
+synth_v2:
+  roles:                               # unchanged from V3 config/synth_v2.yaml roles block
+    tune_months: [1, 2, 3, 4, 5, 6]    # unchanged from V3 config/synth_v2.yaml roles.tune_months
+    select_months: [7, 8, 9, 10]       # unchanged from V3 config/synth_v2.yaml roles.select_months
+    final_test_months: [11, 12]        # unchanged from V3 config/synth_v2.yaml roles.final_test_months
+  development_test_windows: [4, 5, 6, 7, 8, 9, 10]  # protocol section 3.2: fixed list of development test windows
+  bootstrap:
+    kind: day_block_circular           # protocol section 6
+    block_days: 3                      # protocol section 6 (sensitivity at 1 and 7)
+    sensitivity_blocks: [1, 7]         # protocol section 6 and docs/EVALUATION_PROTOCOL.md section 2.3
+    resamples: 10000                   # protocol section 6
+    seed: 20261128                     # protocol section 6 (registered seed; V3 data.yaml used 20261126)
+
+endpoints:
+  primary: mae_median                  # protocol section 5: MAE in minutes of the median
+  underestimate_margin_min: 15         # protocol section 5 (S1); unchanged from V3 config/data.yaml evaluation.underestimate_margin_min
+  coverage_band: [0.78, 0.85]          # protocol section 5 (S2)
+  group_min_n: 100                     # protocol section 5 (S3)
+  hospital_coverage_floor: 0.60        # protocol section 5 (S4)
+  insufficient_evidence_n: 30          # protocol section 11: slices with n < 30 labelled insufficient evidence
+  wait_bands:                          # protocol section 11: true-wait bands (<= 15, 16-60, 61-200, > 200 min)
+    - [0, 15]
+    - [16, 60]
+    - [61, 200]
+    - [201, 1440]
+
+acceptance:                            # protocol section 7.4 (development, 2019 grouped CV)
+  worst_group_coverage_min: 0.75       # protocol section 7.4
+  share_below_floor_max: 0.10          # protocol section 7.4
+
+verdict:
+  min_relative_gain: 0.05              # protocol section 6; unchanged from V3 config/data.yaml gates.min_mae_improvement
+
+# Amendment V4-1 (docs/EVALUATION_PROTOCOL_V4.md, dated 2026-11-28): calibration design.
+# scheme: calibration scores are out-of-fold scores from an inner GroupKFold over ALL training hospitals (section 3.1 (i)).
+# inner_n_splits / inner_seed: inner hospital-grouped folds and their seed (Amendment V4-1 (i)).
+# c1_keeps_holdout_design: candidate C1 "as it is" keeps the 25% hospital hold-out (Amendment V4-1 (i)).
+# diag_draws / diag_seed_base / diag_control_arm: S2-diag diagnostic only, 20 draws with seeds 20261128 + r, plus the random visit-split control arm (Amendment V4-1 (v)).
+# Section 7.4 thresholds are unchanged by this block (Amendment V4-1 (ii)).
+calibration: {scheme: cross_conformal_grouped, inner_n_splits: 5, inner_seed: 20261128, c1_keeps_holdout_design: true, diag_draws: 20, diag_seed_base: 20261128, diag_control_arm: true}
