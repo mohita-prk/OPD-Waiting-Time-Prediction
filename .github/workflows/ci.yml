@@ -111,7 +111,11 @@ jobs:
             sleep 2
           done
           cat /tmp/ready.json
-          grep -q '"status":"ready"' /tmp/ready.json
+          if ! grep -q '"status":"ready"' /tmp/ready.json; then
+            docker logs opd-smoke 2>&1 | tail -60
+            echo "::error title=container log::$(docker logs opd-smoke 2>&1 | tail -25 | tr '\n' '|' | cut -c1-2500)"
+            exit 1
+          fi
           docker rm -f opd-smoke
       - name: Scan the image with the Trivy CLI (HIGH and CRITICAL fixable findings fail the build)
         # Trivy runs from its container image, not from a GitHub Action: the action's tags were force-pushed to
