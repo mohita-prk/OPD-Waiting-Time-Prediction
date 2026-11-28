@@ -1,0 +1,323 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m opd.cli.prepare
+    deps:
+    - path: config/data.yaml
+      hash: md5
+      md5: 7657f5dacea4832d4352e3107e5c0429
+      size: 3902
+    - path: data/processed/later_cleaned.csv
+      hash: md5
+      md5: 7cd19221adb4b749f438df503cd60ed4
+      size: 20740
+    - path: data/processed/train_cleaned.csv
+      hash: md5
+      md5: c74354b457d2ddfe62769f1402ee5073
+      size: 69444
+    - path: data/raw/holdout_features.csv
+      hash: md5
+      md5: 5aca6a78bfa36930d423c28559ce481f
+      size: 14924
+    - path: src/opd/cli/prepare.py
+      hash: md5
+      md5: 1bd177e2fd176a8585e078530c177f7d
+      size: 4816
+    - path: src/opd/data
+      hash: md5
+      md5: c7fc366b945b0923c38ffccb9f299504.dir
+      size: 60676
+      nfiles: 10
+    outs:
+    - path: data/v2/holdout_clean.csv
+      hash: md5
+      md5: 8d85fe9054a6317046df0ddfb9d9de75
+      size: 15424
+    - path: data/v2/labelled.csv
+      hash: md5
+      md5: a1152fb8342482d06c5d6145c0ff56b6
+      size: 93764
+    - path: data/v2/prepare_report.json
+      hash: md5
+      md5: 3f6e379dbaa8c1816c69f91bdfdeadb7
+      size: 991
+    - path: data/v2/quarantine.csv
+      hash: md5
+      md5: e6355c835eaeb816583a5ad997ef2e79
+      size: 134
+  legacy_backtest:
+    cmd: python -m opd.cli.backtest --out results/benchmarks
+    deps:
+    - path: config/data.yaml
+      hash: md5
+      md5: 7657f5dacea4832d4352e3107e5c0429
+      size: 3902
+    - path: data/v2/labelled.csv
+      hash: md5
+      md5: a1152fb8342482d06c5d6145c0ff56b6
+      size: 93764
+    - path: src/opd/cli/backtest.py
+      hash: md5
+      md5: 1e0e1b865baefddc0fa6a9c7a5477e64
+      size: 2186
+    - path: src/opd/evaluation
+      hash: md5
+      md5: 5c0a2247d7ce5ad6640e9903f6502c1a.dir
+      size: 88173
+      nfiles: 16
+    - path: src/opd/features
+      hash: md5
+      md5: 15af9cd6dc1ae2917f79f61436e80b78.dir
+      size: 13690
+      nfiles: 8
+    outs:
+    - path: results/benchmarks/backtest_legacy.json
+      hash: md5
+      md5: a6413d042ec7e56f814cf76dfebb25a3
+      size: 12992
+    - path: results/benchmarks/backtest_legacy_predictions.csv
+      hash: md5
+      md5: b3b92f83e70a13c13cc304466216077c
+      size: 492448
+    - path: results/benchmarks/backtest_legacy_windows.csv
+      hash: md5
+      md5: f50abcc8e44dde388842c02c5585ef92
+      size: 4216
+  train:
+    cmd: python -m opd.cli.train
+    deps:
+    - path: config/data.yaml
+      hash: md5
+      md5: 7657f5dacea4832d4352e3107e5c0429
+      size: 3902
+    - path: config/model.yaml
+      hash: md5
+      md5: 616a3fd099140dedc743704b5d0424a0
+      size: 741
+    - path: config/serving.yaml
+      hash: md5
+      md5: 4e04c4732fac7d97e80c20d1abcc5f02
+      size: 772
+    - path: data/v2/labelled.csv
+      hash: md5
+      md5: a1152fb8342482d06c5d6145c0ff56b6
+      size: 93764
+    - path: src/opd/cli/backtest.py
+      hash: md5
+      md5: 1e0e1b865baefddc0fa6a9c7a5477e64
+      size: 2186
+    - path: src/opd/cli/prepare.py
+      hash: md5
+      md5: 1bd177e2fd176a8585e078530c177f7d
+      size: 4816
+    - path: src/opd/cli/train.py
+      hash: md5
+      md5: cef6a2f2a510654f6b958e79bdcae93c
+      size: 10426
+    - path: src/opd/evaluation
+      hash: md5
+      md5: 5c0a2247d7ce5ad6640e9903f6502c1a.dir
+      size: 88173
+      nfiles: 16
+    - path: src/opd/features
+      hash: md5
+      md5: 15af9cd6dc1ae2917f79f61436e80b78.dir
+      size: 13690
+      nfiles: 8
+    - path: src/opd/models
+      hash: md5
+      md5: e5e85327725000d66d3505c798caac5b.dir
+      size: 47469
+      nfiles: 12
+    - path: src/opd/registry
+      hash: md5
+      md5: 6420c1d81899b340c962d395046c7c12.dir
+      size: 24706
+      nfiles: 6
+    outs:
+    - path: models/challenger
+      hash: md5
+      md5: d0e189af92169f36044c885485e467ff.dir
+      size: 408038
+      nfiles: 3
+    - path: models/champion
+      hash: md5
+      md5: f52f9de5b39480768f3f3c36cf1b5751.dir
+      size: 411173
+      nfiles: 4
+    - path: results/benchmarks/train_report.json
+      hash: md5
+      md5: 6568aa359748743d2715e339799568a3
+      size: 24124
+  benchmark:
+    cmd: python -m opd.cli.benchmark
+    deps:
+    - path: config/data.yaml
+      hash: md5
+      md5: 7657f5dacea4832d4352e3107e5c0429
+      size: 3902
+    - path: config/model.yaml
+      hash: md5
+      md5: 616a3fd099140dedc743704b5d0424a0
+      size: 741
+    - path: config/serving.yaml
+      hash: md5
+      md5: 4e04c4732fac7d97e80c20d1abcc5f02
+      size: 772
+    - path: data/v2/labelled.csv
+      hash: md5
+      md5: a1152fb8342482d06c5d6145c0ff56b6
+      size: 93764
+    - path: models/champion
+      hash: md5
+      md5: f52f9de5b39480768f3f3c36cf1b5751.dir
+      size: 411173
+      nfiles: 4
+    - path: src/opd/calibration
+      hash: md5
+      md5: c210752626a568aaa3383b8fe58cb9fd.dir
+      size: 18042
+      nfiles: 8
+    - path: src/opd/cli/backtest.py
+      hash: md5
+      md5: 1e0e1b865baefddc0fa6a9c7a5477e64
+      size: 2186
+    - path: src/opd/cli/benchmark.py
+      hash: md5
+      md5: 655b4de89f080d31d90f1d3bbce37bdf
+      size: 6369
+    - path: src/opd/evaluation
+      hash: md5
+      md5: 5c0a2247d7ce5ad6640e9903f6502c1a.dir
+      size: 88173
+      nfiles: 16
+    - path: src/opd/features
+      hash: md5
+      md5: 15af9cd6dc1ae2917f79f61436e80b78.dir
+      size: 13690
+      nfiles: 8
+    - path: src/opd/models
+      hash: md5
+      md5: e5e85327725000d66d3505c798caac5b.dir
+      size: 47469
+      nfiles: 12
+    - path: src/opd/serving
+      hash: md5
+      md5: 64c7d73cc470154dd078a4a29d5588a3.dir
+      size: 105888
+      nfiles: 14
+    outs:
+    - path: results/benchmarks/benchmark.json
+      hash: md5
+      md5: c37e145c4c5b7dc46e89d5d4a4a9ef3c
+      size: 25631
+    - path: results/benchmarks/benchmark.md
+      hash: md5
+      md5: 512bfd25ea33d403ab58acef48c79fdf
+      size: 2118
+    - path: results/benchmarks/benchmark_predictions.csv
+      hash: md5
+      md5: 6d7bbd3ffb00e6072964b6996582e941
+      size: 908520
+    - path: results/benchmarks/benchmark_windows.csv
+      hash: md5
+      md5: 028b27caacdae04be806b6c8d04b4213
+      size: 8563
+  drift:
+    cmd: python -m opd.cli.drift --source holdout
+    deps:
+    - path: config/data.yaml
+      hash: md5
+      md5: 7657f5dacea4832d4352e3107e5c0429
+      size: 3902
+    - path: data/v2/holdout_clean.csv
+      hash: md5
+      md5: 8d85fe9054a6317046df0ddfb9d9de75
+      size: 15424
+    - path: data/v2/labelled.csv
+      hash: md5
+      md5: a1152fb8342482d06c5d6145c0ff56b6
+      size: 93764
+    - path: src/opd/cli/drift.py
+      hash: md5
+      md5: 197d541e3eb3fdecb969e48df2c12e34
+      size: 4713
+    - path: src/opd/monitoring
+      hash: md5
+      md5: b2d1ad0e629bd78e5792e9c59d39e6bd.dir
+      size: 29470
+      nfiles: 6
+    outs:
+    - path: results/monitoring/drift_report.json
+      hash: md5
+      md5: 1df1514d63465cb24e8e689085657120
+      size: 4121
+  eda:
+    cmd: python -m opd.cli.eda --out results/eda
+    deps:
+    - path: config/data.yaml
+      hash: md5
+      md5: 7657f5dacea4832d4352e3107e5c0429
+      size: 3902
+    - path: data/processed/later_cleaned.csv
+      hash: md5
+      md5: 7cd19221adb4b749f438df503cd60ed4
+      size: 20740
+    - path: data/processed/train_cleaned.csv
+      hash: md5
+      md5: c74354b457d2ddfe62769f1402ee5073
+      size: 69444
+    - path: data/v2/labelled.csv
+      hash: md5
+      md5: a1152fb8342482d06c5d6145c0ff56b6
+      size: 93764
+    - path: src/opd/cli/eda.py
+      hash: md5
+      md5: 678006dc5b415644bd532874773e665a
+      size: 16674
+    - path: src/opd/data
+      hash: md5
+      md5: c7fc366b945b0923c38ffccb9f299504.dir
+      size: 60676
+      nfiles: 10
+    outs:
+    - path: results/eda
+      hash: md5
+      md5: 7541e24856575a9e89c1dbe3df896801.dir
+      size: 212791
+      nfiles: 5
+  synthesize:
+    cmd: python -m opd.cli.synthesize
+    deps:
+    - path: config/data.yaml
+      hash: md5
+      md5: 7657f5dacea4832d4352e3107e5c0429
+      size: 3902
+    - path: config/synth.yaml
+      hash: md5
+      md5: 787336daff552aea63e6ddf5802a0f52
+      size: 3613
+    - path: data/v2/labelled.csv
+      hash: md5
+      md5: a1152fb8342482d06c5d6145c0ff56b6
+      size: 93764
+    - path: src/opd/cli/synthesize.py
+      hash: md5
+      md5: b48d4d62a099a5e4f9023376ecd9be43
+      size: 12661
+    - path: src/opd/data
+      hash: md5
+      md5: c7fc366b945b0923c38ffccb9f299504.dir
+      size: 60676
+      nfiles: 10
+    outs:
+    - path: data/synth
+      hash: md5
+      md5: d1fe3c3b7b4e9a8bcb3f36f821ce6ad7.dir
+      size: 2294594
+      nfiles: 3
+    - path: results/synthetic
+      hash: md5
+      md5: 00e7e79b97b9a93d5b66889c504b9a99.dir
+      size: 103999
+      nfiles: 3
