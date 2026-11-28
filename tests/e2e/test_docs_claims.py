@@ -36,6 +36,8 @@ def without_dates(text: str) -> str:
 
 
 def test_results_readme_is_exactly_what_the_result_files_say():
+    if not (REPO / "results" / "tests" / "coverage.xml").exists():
+        pytest.skip("results/tests/coverage.xml is written by CI (pytest --cov-report=xml) and is not committed")
     fresh, current = builder().render(), RESULTS_README.read_text(encoding="utf-8")
     assert without_dates(current) == without_dates(fresh), (
         "results/README.md is stale or was edited by hand: run `python deploy/build_results_readme.py`")
