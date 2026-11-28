@@ -1,0 +1,35 @@
+spelling_variants:
+  status: absent
+  evidence: "Department and wing values are identical across train, later, and holdout; no whitespace, capitalization, Unicode, invisible-character, punctuation, or near-duplicate variants were found."
+
+leaking_column:
+  classification: identifier_not_proven_target_leakage
+  record_id: "Exclude from model features; preserve separately for traceability."
+  wait_min: "Target only."
+
+target_typos:
+  rule: "wait_min > 200 divided by 10"
+  corrected_record_count: 12
+  status: "verified in train.csv"
+
+distance_unit_mixup:
+  rule: "distance_km > 100 divided by 1000"
+  converted_train_row_count: 484
+
+duplicates:
+  train_exact_duplicate_rows_removed: 32
+
+sentinel:
+  column: avg_consult_min
+  sentinel_value: -999
+  train_row_count_replaced: 57
+
+stuck_sensor:
+  column: lab_tests_pending
+  value: 27
+  verified_index_range: "360-469 inclusive"
+  marked_missing_row_count: 110
+  unique_record_id_count: 108
+  duplicate_record_ids:
+    R00369: 2
+    R00444: 2
