@@ -1,0 +1,13 @@
+# A node drain may evict at most one API pod at a time (the Deployment runs 2 replicas).
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: opd-pulse-api
+  namespace: opd
+  labels:
+    app: opd-pulse-api
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: opd-pulse-api

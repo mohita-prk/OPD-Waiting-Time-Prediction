@@ -1,0 +1,12 @@
+# V4 overlay. Deploy with:  kubectl apply -k k8s/v4     (after deploy/make_k8s_secret.ps1 -Namespace opd-v4)
+# Kept separate from k8s/: `kubectl apply -f k8s/` does not read subfolders, so the V3 demo is unaffected.
+# The V3 manifests are not referenced here because kustomize cannot read files outside this folder; the V4 files are copies
+# with the V4 differences (see the comment at the top of each file).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 00-namespace.yaml
+  - postgres.yaml
+  - deployment.yaml
+  - service.yaml
+  - pdb.yaml

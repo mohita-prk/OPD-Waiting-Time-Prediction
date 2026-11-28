@@ -1,0 +1,111 @@
+# V4 overlay of k8s/deployment.yaml. Differences from V3, and nothing else:
+#   - namespace opd-v4, image opd-pulse-api:4.0 (built with the V4 build args, see deploy/README.md)
+#   - env OPD_PROFILE=v4, OPD_MODEL_DIR (the champion_v4 folder inside the image), OPD_ACTIVE_POINTER (in a writable volume)
+#   - two extra emptyDir volumes, because the root filesystem is read-only:
+#       state  -> /app/state           the model pointer file (models/active.json equivalent), written by opd.cli.rollback
+#       ops    -> /app/results/ops     rollback_log.jsonl, the audit log of swaps and refusals (opd.registry.rollback)
+# Secrets are NOT in git: deploy/make_k8s_secret.ps1 -Namespace opd-v4 creates opd-db-credentials and opd-api-keys.
+# Both replicas keep their own pointer and audit log (emptyDir is per pod). See deploy/README.md, "V4 container deployment".
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opd-pulse-api
+  namespace: opd-v4
+  labels:
+    app: opd-pulse-api
+    profile: v4
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0        # never drop below the desired number of ready pods
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: opd-pulse-api
+  template:
+    metadata:
+      labels:
+        app: opd-pulse-api
+        profile: v4
+    spec:
+      terminationGracePeriodSeconds: 30
+      automountServiceAccountToken: false      # the API never talks to the Kubernetes API
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: opd-pulse-api:4.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: opd-db-credentials
+                  key: DATABASE_URL
+            - name: OPD_API_KEY_SHA256       # sha256 of the valid API keys, never the keys
+              valueFrom:
+                secretKeyRef:
+                  name: opd-api-keys
+                  key: OPD_API_KEY_SHA256
+            - name: OPD_OUTBOX               # predictions that could not reach the database wait here (volume data)
+              value: /app/data/outbox.jsonl
+            - name: OPD_PROFILE              # V4 configuration: config/v4 overlay. Required; V3 is the default
+              value: v4
+            - name: OPD_MODEL_DIR            # the live model folder inside the image; used while no pointer file exists
+              value: /app/models/champion_v4
+            - name: OPD_ACTIVE_POINTER       # writable (volume state); promotion and rollback write here
+              value: /app/state/active.json
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: data                     # outbox (data/outbox.jsonl)
+              mountPath: /app/data
+            - name: state                    # pointer file (OPD_ACTIVE_POINTER)
+              mountPath: /app/state
+            - name: ops                      # rollback audit log (results/ops/rollback_log.jsonl)
+              mountPath: /app/results/ops
+          startupProbe:                # allow time to load the model and reach the database
+            httpGet: {path: /health, port: http}
+            periodSeconds: 3
+            timeoutSeconds: 2
+            failureThreshold: 30
+          readinessProbe:              # only receives traffic when a model is loaded (the database may be down)
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+          livenessProbe:               # restarted only if the process itself is stuck
+            httpGet: {path: /health, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 3
+          lifecycle:
+            preStop:                   # keep answering while the Service stops routing here (see k8s/deployment.yaml)
+              exec:
+                command: ["sleep", "10"]
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: data
+          emptyDir: {}
+        - name: state
+          emptyDir: {}
+        - name: ops
+          emptyDir: {}

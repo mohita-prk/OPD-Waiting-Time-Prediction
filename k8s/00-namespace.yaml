@@ -1,0 +1,10 @@
+# Everything in this project lives in its own namespace. The label makes the cluster itself refuse
+# pods that are not hardened (Pod Security Admission, "restricted" profile).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: opd
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted

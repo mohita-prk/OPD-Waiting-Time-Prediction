@@ -1,0 +1,106 @@
+# V4 overlay of k8s/postgres.yaml, namespace opd-v4. A FRESH database: its own namespace, so its PersistentVolumeClaim
+# opd-db-data is new and empty. Never point the V4 API at the V3 database (the V3 tables hold V3 predictions and feedback).
+# The credentials live in the secret opd-db-credentials of namespace opd-v4, created by deploy/make_k8s_secret.ps1
+# -Namespace opd-v4 (never committed).
+#
+# Restricted profile, as in the V3 file: uid/gid 70 is the `postgres` user of postgres:16-alpine, the root filesystem is
+# read-only, the writable places are the data volume, /var/run/postgresql (socket) and /tmp.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: opd-db-data
+  namespace: opd-v4
+  labels:
+    app: opd-db
+    profile: v4
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi                 # default StorageClass (hostpath on Docker Desktop)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opd-db
+  namespace: opd-v4
+  labels:
+    app: opd-db
+    profile: v4
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: opd-db
+  template:
+    metadata:
+      labels:
+        app: opd-db
+        profile: v4
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70
+        runAsGroup: 70
+        fsGroup: 70
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: pg
+              containerPort: 5432
+          envFrom:
+            - secretRef:
+                name: opd-db-credentials
+          env:
+            - name: PGDATA             # a sub-folder, because the volume root can contain lost+found
+              value: /var/lib/postgresql/data/pgdata
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "opd", "-d", "opd"]
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+            - name: run
+              mountPath: /var/run/postgresql
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: opd-db-data
+        - name: run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opd-db
+  namespace: opd-v4
+  labels:
+    app: opd-db
+    profile: v4
+spec:
+  selector:
+    app: opd-db
+  ports:
+    - name: pg
+      port: 5432
+      targetPort: pg

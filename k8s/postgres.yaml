@@ -1,0 +1,103 @@
+# Local/demo database for the cluster. Production uses a managed Postgres (see deploy/README.md).
+# The credentials live in the secret opd-db-credentials, created by deploy/make_k8s_secret.ps1
+# (never committed).
+#
+# Runs under the namespace's "restricted" Pod Security profile: uid/gid 70 is the `postgres` user of
+# postgres:16-alpine (checked with `docker run --rm postgres:16-alpine id postgres`), the root
+# filesystem is read-only, and the only writable places are the data volume, /var/run/postgresql
+# (socket and pid file) and /tmp.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: opd-db-data
+  namespace: opd
+  labels:
+    app: opd-db
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi                 # default StorageClass (hostpath on Docker Desktop)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opd-db
+  namespace: opd
+  labels:
+    app: opd-db
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: opd-db
+  template:
+    metadata:
+      labels:
+        app: opd-db
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70
+        runAsGroup: 70
+        fsGroup: 70
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: pg
+              containerPort: 5432
+          envFrom:
+            - secretRef:
+                name: opd-db-credentials
+          env:
+            - name: PGDATA             # a sub-folder, because the volume root can contain lost+found
+              value: /var/lib/postgresql/data/pgdata
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "opd", "-d", "opd"]
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+            - name: run
+              mountPath: /var/run/postgresql
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: opd-db-data
+        - name: run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opd-db
+  namespace: opd
+  labels:
+    app: opd-db
+spec:
+  selector:
+    app: opd-db
+  ports:
+    - name: pg
+      port: 5432
+      targetPort: pg

@@ -1,14 +1,16 @@
+# ClusterIP only. Demo access from a laptop:  kubectl -n opd port-forward svc/opd-pulse-api 8000:80
 apiVersion: v1
 kind: Service
 metadata:
-  name: mp224-svc
+  name: opd-pulse-api
+  namespace: opd
   labels:
-    app: mp224-api
+    app: opd-pulse-api
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
-    app: mp224-api
+    app: opd-pulse-api
   ports:
     - name: http
       port: 80
-      targetPort: 8000
+      targetPort: http

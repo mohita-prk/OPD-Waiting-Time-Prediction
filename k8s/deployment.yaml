@@ -1,35 +1,89 @@
+# Secrets are NOT in git. Create them first with deploy/make_k8s_secret.ps1
+# (opd-db-credentials and opd-api-keys in namespace opd).
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: mp224-api
+  name: opd-pulse-api
+  namespace: opd
   labels:
-    app: mp224-api
+    app: opd-pulse-api
 spec:
   replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0        # never drop below the desired number of ready pods
+      maxSurge: 1
   selector:
     matchLabels:
-      app: mp224-api
+      app: opd-pulse-api
   template:
     metadata:
       labels:
-        app: mp224-api
+        app: opd-pulse-api
     spec:
+      terminationGracePeriodSeconds: 30
+      automountServiceAccountToken: false      # the API never talks to the Kubernetes API
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
-        - name: mp224-api
-          image: mp224-api:1.0
+        - name: api
+          image: opd-pulse-api:3.0
           imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           ports:
             - name: http
               containerPort: 8000
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: http
-            initialDelaySeconds: 5
-            periodSeconds: 10
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: http
-            initialDelaySeconds: 10
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: opd-db-credentials
+                  key: DATABASE_URL
+            - name: OPD_API_KEY_SHA256       # sha256 of the valid API keys, never the keys
+              valueFrom:
+                secretKeyRef:
+                  name: opd-api-keys
+                  key: OPD_API_KEY_SHA256
+            - name: OPD_OUTBOX               # predictions that could not reach the database wait here
+              value: /app/data/outbox.jsonl
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: data
+              mountPath: /app/data
+          startupProbe:                # allow time to load the model and reach the database
+            httpGet: {path: /health, port: http}
+            periodSeconds: 3
+            timeoutSeconds: 2
+            failureThreshold: 30
+          readinessProbe:              # only receives traffic when a model is loaded (the database may be down)
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
+          livenessProbe:               # restarted only if the process itself is stuck
+            httpGet: {path: /health, port: http}
             periodSeconds: 20
+            timeoutSeconds: 2
+            failureThreshold: 3
+          lifecycle:
+            preStop:                   # keep answering while the Service stops routing here; without this
+              exec:                    # a rolling update dropped ~2% of requests (measured, results/k8s)
+                command: ["sleep", "10"]
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: data
+          emptyDir: {}
