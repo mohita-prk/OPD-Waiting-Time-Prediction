@@ -1,0 +1,3 @@
+record_id,date,wait_min,reason
+R20005,2026-07-02,216.0,wait_above_typo_threshold
+R20126,2026-07-28,207.0,wait_above_typo_threshold
