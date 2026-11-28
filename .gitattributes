@@ -1,0 +1,3 @@
+# Keep every file byte for byte as committed. The model, data and DVC files carry hashes of their exact bytes,
+# so no line-ending conversion may happen on a commit or a checkout (this repository is used on Windows and Linux).
+* -text
