@@ -1,0 +1,3551 @@
+{
+  "stage": "v4_calibration_check_v2",
+  "amendment": "V4-1",
+  "label": "REAL DATA: US emergency departments, CDC NHAMCS 2019, development data (not an Indian outpatient clinic, not any specific hospital)",
+  "year": 2019,
+  "created_utc": "2026-11-28T01:28:50+00:00",
+  "data": {
+    "n_rows": 16369,
+    "n_hospitals": 195,
+    "development_data_only": true,
+    "sealed_years_read": false,
+    "synth_v2_used": false
+  },
+  "settings": {
+    "evaluation": {
+      "split": "hospital_group_kfold",
+      "n_splits": 5,
+      "seed": 20261128,
+      "calibration_hospital_share": 0.25,
+      "bootstrap": {
+        "kind": "hospital_cluster",
+        "resamples": 10000,
+        "seed": 20261128
+      }
+    },
+    "endpoints": {
+      "primary": "mae_median",
+      "underestimate_margin_min": 15,
+      "coverage_band": [
+        0.78,
+        0.85
+      ],
+      "group_min_n": 100,
+      "hospital_coverage_floor": 0.6,
+      "insufficient_evidence_n": 30,
+      "wait_bands": [
+        [
+          0,
+          15
+        ],
+        [
+          16,
+          60
+        ],
+        [
+          61,
+          200
+        ],
+        [
+          201,
+          1440
+        ]
+      ]
+    },
+    "acceptance": {
+      "worst_group_coverage_min": 0.75,
+      "share_below_floor_max": 0.1
+    },
+    "calibration": {
+      "alpha": 0.2,
+      "mondrian": {
+        "min_group_n": 100,
+        "pooled_fallback": true
+      },
+      "aci": {
+        "gamma": 0.05,
+        "alpha_t_min": 0.02,
+        "alpha_t_max": 0.5,
+        "log_bound_hits": true
+      },
+      "log_transform": {
+        "offset": 1.0
+      },
+      "shrinkage": {
+        "r_tau2_over_sigma2": null,
+        "estimate_from": "development_only",
+        "note": "r is estimated from development data only by cli/v4_dev.py and written to results/v4/shrinkage_r.json with a ledger entry before any final read; it is then frozen; the plan expects about 0.59"
+      },
+      "conformal_window": 300
+    },
+    "design": {
+      "scheme": "cross_conformal_grouped",
+      "inner_n_splits": 5,
+      "inner_seed": 20261128,
+      "c1_keeps_holdout_design": true,
+      "diag_draws": 20,
+      "diag_seed_base": 20261128,
+      "diag_control_arm": true
+    },
+    "native": {
+      "features": {
+        "numeric": [
+          "age",
+          "arrival_hour",
+          "hour_sin",
+          "hour_cos",
+          "month"
+        ],
+        "categorical": [
+          "region",
+          "metro",
+          "weekday",
+          "sex",
+          "ambulance",
+          "triage",
+          "injury"
+        ]
+      },
+      "models": {
+        "ridge_alpha": 10.0,
+        "hgb": {
+          "max_iter": 200,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 40,
+          "l2_regularization": 1.0
+        },
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ]
+      },
+      "seed": 20261128
+    },
+    "sources": {
+      "config/v4/evaluation.yaml": "0a5a98a12c8b31cfd499285d5e46d772acae4c4b25141f428c81a060864e17b7",
+      "config/v4/calibration.yaml": "aba1cd878f5648448a0038a2d2b6cca39f9241f9af072f20556190ba4f21521a",
+      "config/nhamcs_native.yaml": "2a30d19fecf13154f0570977b10543c5296d96fe3f5385a31688c0070e31ad15",
+      "src/opd/calibration/mondrian.py": "57305c39dd65dae8dd9b24da79a8fffa0726a8c08d765ea37741575063333d5a",
+      "src/opd/cli/v4_calibration_check.py": "942aa766c8542df29d6e65c66b30d5901665d1c720eca6a0bab7004872a90c81"
+    }
+  },
+  "holdout_design": {
+    "description": "V1 design: 25% of the training hospitals (stratified by region, seed 20261128) are held back and calibrate; the raw model is fit on the other 75%",
+    "folds": [
+      {
+        "fold": 1,
+        "n_train_rows": 13099,
+        "n_test_rows": 3270,
+        "n_test_hospitals": 40,
+        "n_fit_hospitals": 115,
+        "n_calibration_hospitals": 40,
+        "n_calibration_rows": 3530,
+        "additive_q_hat": 1.4150253570596032,
+        "log_q_hat": 0.15963837657437652,
+        "calibration_rows_by_triage": {
+          "0": 162,
+          "1": 26,
+          "2": 335,
+          "3": 1391,
+          "4": 832,
+          "5": 130,
+          "7": 93,
+          "unknown": 561
+        },
+        "mondrian_group_path_share_on_test": 0.9348623853211009
+      },
+      {
+        "fold": 2,
+        "n_train_rows": 13088,
+        "n_test_rows": 3281,
+        "n_test_hospitals": 38,
+        "n_fit_hospitals": 117,
+        "n_calibration_hospitals": 40,
+        "n_calibration_rows": 3198,
+        "additive_q_hat": 2.337954624232511,
+        "log_q_hat": 0.33342125764372144,
+        "calibration_rows_by_triage": {
+          "0": 175,
+          "1": 21,
+          "2": 259,
+          "3": 1116,
+          "4": 652,
+          "5": 91,
+          "7": 93,
+          "unknown": 791
+        },
+        "mondrian_group_path_share_on_test": 0.8927156354769887
+      },
+      {
+        "fold": 3,
+        "n_train_rows": 13091,
+        "n_test_rows": 3278,
+        "n_test_hospitals": 38,
+        "n_fit_hospitals": 118,
+        "n_calibration_hospitals": 39,
+        "n_calibration_rows": 3276,
+        "additive_q_hat": 2.518484007068487,
+        "log_q_hat": 0.28777389713772106,
+        "calibration_rows_by_triage": {
+          "0": 196,
+          "1": 18,
+          "2": 271,
+          "3": 903,
+          "4": 546,
+          "5": 112,
+          "7": 286,
+          "unknown": 944
+        },
+        "mondrian_group_path_share_on_test": 0.9890176937156803
+      },
+      {
+        "fold": 4,
+        "n_train_rows": 13098,
+        "n_test_rows": 3271,
+        "n_test_hospitals": 38,
+        "n_fit_hospitals": 117,
+        "n_calibration_hospitals": 40,
+        "n_calibration_rows": 3208,
+        "additive_q_hat": 1.4927512765024176,
+        "log_q_hat": 0.19664825917039508,
+        "calibration_rows_by_triage": {
+          "0": 31,
+          "1": 28,
+          "2": 321,
+          "3": 1203,
+          "4": 685,
+          "5": 78,
+          "7": 210,
+          "unknown": 652
+        },
+        "mondrian_group_path_share_on_test": 0.9226536227453378
+      },
+      {
+        "fold": 5,
+        "n_train_rows": 13100,
+        "n_test_rows": 3269,
+        "n_test_hospitals": 41,
+        "n_fit_hospitals": 115,
+        "n_calibration_hospitals": 39,
+        "n_calibration_rows": 3456,
+        "additive_q_hat": 0.3432741411977265,
+        "log_q_hat": 0.05337172204249341,
+        "calibration_rows_by_triage": {
+          "0": 8,
+          "1": 22,
+          "2": 325,
+          "3": 1303,
+          "4": 852,
+          "5": 129,
+          "7": 117,
+          "unknown": 700
+        },
+        "mondrian_group_path_share_on_test": 0.9504435607219334
+      }
+    ],
+    "methods": {
+      "raw": {
+        "name": "raw quantiles (no calibration, reference)",
+        "marginal": {
+          "coverage": 0.7106115217789725,
+          "ci_low": 0.6821329279507099,
+          "ci_high": 0.7375633742352734,
+          "in_band": false,
+          "miss_below_rate": 0.14973425377237462,
+          "miss_above_rate": 0.13965422444865294
+        },
+        "by_true_wait_band": [
+          {
+            "slice": "<= 15",
+            "n": 8292,
+            "coverage": 0.7044138929088278,
+            "miss_below_rate": 0.29329474191992283,
+            "miss_above_rate": 0.002291365171249397,
+            "mean_width": 80.84006435889425,
+            "note": ""
+          },
+          {
+            "slice": "16-60",
+            "n": 5256,
+            "coverage": 0.9269406392694064,
+            "miss_below_rate": 0.0036149162861491627,
+            "miss_above_rate": 0.06944444444444445,
+            "mean_width": 82.90185364114716,
+            "note": ""
+          },
+          {
+            "slice": "61-200",
+            "n": 2312,
+            "coverage": 0.39662629757785467,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.6033737024221453,
+            "mean_width": 89.98614320832722,
+            "note": ""
+          },
+          {
+            "slice": "> 200",
+            "n": 509,
+            "coverage": 0.003929273084479371,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.9960707269155207,
+            "mean_width": 99.26927176030182,
+            "note": ""
+          }
+        ],
+        "by_triage": [
+          {
+            "slice": "0",
+            "n": 581,
+            "coverage": 0.6746987951807228,
+            "miss_below_rate": 0.1962134251290878,
+            "miss_above_rate": 0.12908777969018934,
+            "mean_width": 90.87447510380368,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "1",
+            "n": 175,
+            "coverage": 0.72,
+            "miss_below_rate": 0.13142857142857142,
+            "miss_above_rate": 0.14857142857142858,
+            "mean_width": 74.92554969206155,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "2",
+            "n": 1588,
+            "coverage": 0.7197732997481109,
+            "miss_below_rate": 0.11964735516372796,
+            "miss_above_rate": 0.1605793450881612,
+            "mean_width": 75.65546384517314,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "3",
+            "n": 5970,
+            "coverage": 0.7128978224455611,
+            "miss_below_rate": 0.1458961474036851,
+            "miss_above_rate": 0.14120603015075378,
+            "mean_width": 85.30032302414637,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "4",
+            "n": 3509,
+            "coverage": 0.7304075235109718,
+            "miss_below_rate": 0.12909660872043316,
+            "miss_above_rate": 0.14049586776859505,
+            "mean_width": 73.62144762789825,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "5",
+            "n": 468,
+            "coverage": 0.7115384615384616,
+            "miss_below_rate": 0.1581196581196581,
+            "miss_above_rate": 0.13034188034188035,
+            "mean_width": 77.33267272786681,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "7",
+            "n": 613,
+            "coverage": 0.6557911908646004,
+            "miss_below_rate": 0.18107667210440456,
+            "miss_above_rate": 0.1631321370309951,
+            "mean_width": 93.20721994253016,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "unknown",
+            "n": 3465,
+            "coverage": 0.6975468975468976,
+            "miss_below_rate": 0.1774891774891775,
+            "miss_above_rate": 0.12496392496392496,
+            "mean_width": 91.68102631054823,
+            "note": "",
+            "group_criterion_applies": true
+          }
+        ],
+        "worst_triage_group": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6557911908646004,
+          "meets": false
+        },
+        "by_hospital": {
+          "n_hospitals": 195,
+          "min": 0.0,
+          "p10": 0.4436584691903841,
+          "median": 0.7346938775510204,
+          "p90": 0.9223854796888505,
+          "max": 1.0,
+          "share_below_floor": 0.2512820512820513,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "note": "per-hospital coverage is noisy at this many rows per hospital; read the spread, not single hospitals"
+        },
+        "width": {
+          "mean": 83.36697286489503,
+          "median": 76.54456996774013,
+          "mean_ratio_vs_additive": 0.9655583928077417,
+          "median_ratio_vs_additive": 0.960995193644597,
+          "median_of_row_ratios": 0.9620159050217767
+        },
+        "interval_score": {
+          "mean": 208.39541258334452,
+          "ci_low": 182.30262501053394,
+          "ci_high": 236.75144696352254,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        }
+      },
+      "additive_cqr": {
+        "name": "(a) V3 additive CQR (hybrid_cqr)",
+        "marginal": {
+          "coverage": 0.7726800659783738,
+          "ci_low": 0.7441228530106394,
+          "ci_high": 0.7994902831905419,
+          "in_band": false,
+          "miss_below_rate": 0.09243081434418718,
+          "miss_above_rate": 0.13488911967743905
+        },
+        "by_true_wait_band": [
+          {
+            "slice": "<= 15",
+            "n": 8292,
+            "coverage": 0.8170525808007718,
+            "miss_below_rate": 0.18101784852870237,
+            "miss_above_rate": 0.001929570670525808,
+            "mean_width": 83.7522454893314,
+            "note": ""
+          },
+          {
+            "slice": "16-60",
+            "n": 5256,
+            "coverage": 0.935882800608828,
+            "miss_below_rate": 0.00228310502283105,
+            "miss_above_rate": 0.06183409436834094,
+            "mean_width": 85.8975655040712,
+            "note": ""
+          },
+          {
+            "slice": "61-200",
+            "n": 2312,
+            "coverage": 0.4117647058823529,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.5882352941176471,
+            "mean_width": 93.07270955393031,
+            "note": ""
+          },
+          {
+            "slice": "> 200",
+            "n": 509,
+            "coverage": 0.003929273084479371,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.9960707269155207,
+            "mean_width": 102.50558227530841,
+            "note": ""
+          }
+        ],
+        "by_triage": [
+          {
+            "slice": "0",
+            "n": 581,
+            "coverage": 0.7211703958691911,
+            "miss_below_rate": 0.15834767641996558,
+            "miss_above_rate": 0.12048192771084337,
+            "mean_width": 93.94255211274864,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "1",
+            "n": 175,
+            "coverage": 0.7942857142857143,
+            "miss_below_rate": 0.06285714285714286,
+            "miss_above_rate": 0.14285714285714285,
+            "mean_width": 77.41991139999905,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "2",
+            "n": 1588,
+            "coverage": 0.7865239294710328,
+            "miss_below_rate": 0.058564231738035266,
+            "miss_above_rate": 0.15491183879093198,
+            "mean_width": 78.37434738143575,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "3",
+            "n": 5970,
+            "coverage": 0.7725293132328308,
+            "miss_below_rate": 0.09095477386934674,
+            "miss_above_rate": 0.13651591289782244,
+            "mean_width": 88.25230972194265,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "4",
+            "n": 3509,
+            "coverage": 0.7874038187517811,
+            "miss_below_rate": 0.07694499857509261,
+            "miss_above_rate": 0.13565118267312626,
+            "mean_width": 76.66305967485964,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "5",
+            "n": 468,
+            "coverage": 0.7799145299145299,
+            "miss_below_rate": 0.09829059829059829,
+            "miss_above_rate": 0.12179487179487179,
+            "mean_width": 80.54359228909539,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "7",
+            "n": 613,
+            "coverage": 0.6998368678629691,
+            "miss_below_rate": 0.14192495921696574,
+            "miss_above_rate": 0.15823817292006526,
+            "mean_width": 96.20676672204425,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "unknown",
+            "n": 3465,
+            "coverage": 0.7711399711399711,
+            "miss_below_rate": 0.10707070707070707,
+            "miss_above_rate": 0.1217893217893218,
+            "mean_width": 94.71197235455594,
+            "note": "",
+            "group_criterion_applies": true
+          }
+        ],
+        "worst_triage_group": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6998368678629691,
+          "meets": false
+        },
+        "by_hospital": {
+          "n_hospitals": 195,
+          "min": 0.0,
+          "p10": 0.5166187464059805,
+          "median": 0.824,
+          "p90": 0.9682051282051282,
+          "max": 1.0,
+          "share_below_floor": 0.2,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "note": "per-hospital coverage is noisy at this many rows per hospital; read the spread, not single hospitals"
+        },
+        "width": {
+          "mean": 86.34068481603965,
+          "median": 79.65135567165851,
+          "mean_ratio_vs_additive": 1.0,
+          "median_ratio_vs_additive": 1.0,
+          "median_of_row_ratios": 1.0
+        },
+        "interval_score": {
+          "mean": 207.24300294466747,
+          "ci_low": 181.39723993568478,
+          "ci_high": 235.3655502959373,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        }
+      },
+      "pooled_log_cqr": {
+        "name": "(b) pooled LogCQR",
+        "marginal": {
+          "coverage": 0.7719469729366485,
+          "ci_low": 0.7455081489457014,
+          "ci_high": 0.7969506947530289,
+          "in_band": false,
+          "miss_below_rate": 0.1208992607978496,
+          "miss_above_rate": 0.10715376626550187
+        },
+        "by_true_wait_band": [
+          {
+            "slice": "<= 15",
+            "n": 8292,
+            "coverage": 0.7597684515195369,
+            "miss_below_rate": 0.238543174143753,
+            "miss_above_rate": 0.001688374336710082,
+            "mean_width": 100.75416981922295,
+            "note": ""
+          },
+          {
+            "slice": "16-60",
+            "n": 5256,
+            "coverage": 0.9628995433789954,
+            "miss_below_rate": 0.0001902587519025875,
+            "miss_above_rate": 0.03691019786910198,
+            "mean_width": 103.99720382864224,
+            "note": ""
+          },
+          {
+            "slice": "61-200",
+            "n": 2312,
+            "coverage": 0.5458477508650519,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.4541522491349481,
+            "mean_width": 112.7646630224391,
+            "note": ""
+          },
+          {
+            "slice": "> 200",
+            "n": 509,
+            "coverage": 0.025540275049115914,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.9744597249508841,
+            "mean_width": 125.43603608557144,
+            "note": ""
+          }
+        ],
+        "by_triage": [
+          {
+            "slice": "0",
+            "n": 581,
+            "coverage": 0.7435456110154905,
+            "miss_below_rate": 0.16351118760757316,
+            "miss_above_rate": 0.09294320137693632,
+            "mean_width": 113.90741517536115,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "1",
+            "n": 175,
+            "coverage": 0.7828571428571428,
+            "miss_below_rate": 0.10857142857142857,
+            "miss_above_rate": 0.10857142857142857,
+            "mean_width": 94.17541065100468,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "2",
+            "n": 1588,
+            "coverage": 0.7739294710327456,
+            "miss_below_rate": 0.09760705289672544,
+            "miss_above_rate": 0.12846347607052896,
+            "mean_width": 93.97955803043415,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "3",
+            "n": 5970,
+            "coverage": 0.7711892797319932,
+            "miss_below_rate": 0.11909547738693467,
+            "miss_above_rate": 0.10971524288107203,
+            "mean_width": 105.7965191100935,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "4",
+            "n": 3509,
+            "coverage": 0.7945283556568823,
+            "miss_below_rate": 0.10031347962382445,
+            "miss_above_rate": 0.10515816471929325,
+            "mean_width": 92.38728978259579,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "5",
+            "n": 468,
+            "coverage": 0.7905982905982906,
+            "miss_below_rate": 0.12179487179487179,
+            "miss_above_rate": 0.0876068376068376,
+            "mean_width": 97.33205650448629,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "7",
+            "n": 613,
+            "coverage": 0.7471451876019576,
+            "miss_below_rate": 0.13376835236541598,
+            "miss_above_rate": 0.11908646003262642,
+            "mean_width": 120.51447070414656,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "unknown",
+            "n": 3465,
+            "coverage": 0.7555555555555555,
+            "miss_below_rate": 0.1466089466089466,
+            "miss_above_rate": 0.09783549783549783,
+            "mean_width": 115.29647549394149,
+            "note": "",
+            "group_criterion_applies": true
+          }
+        ],
+        "worst_triage_group": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7435456110154905,
+          "meets": false
+        },
+        "by_hospital": {
+          "n_hospitals": 195,
+          "min": 0.0,
+          "p10": 0.4961038961038961,
+          "median": 0.8021978021978022,
+          "p90": 0.9575565103680178,
+          "max": 1.0,
+          "share_below_floor": 0.16923076923076924,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "note": "per-hospital coverage is noisy at this many rows per hospital; read the spread, not single hospitals"
+        },
+        "width": {
+          "mean": 104.25937581646865,
+          "median": 95.05925124575198,
+          "mean_ratio_vs_additive": 1.2075347333485615,
+          "median_ratio_vs_additive": 1.193441724176151,
+          "median_of_row_ratios": 1.1916463369079466
+        },
+        "interval_score": {
+          "mean": 206.6680992281845,
+          "ci_low": 183.82833639252613,
+          "ci_high": 231.81205943766543,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        }
+      },
+      "mondrian_log_cqr": {
+        "name": "(c) MondrianCQR by triage",
+        "marginal": {
+          "coverage": 0.7746960718431181,
+          "ci_low": 0.7485251125595522,
+          "ci_high": 0.7992271233892679,
+          "in_band": false,
+          "miss_below_rate": 0.11802797971775918,
+          "miss_above_rate": 0.10727594843912273
+        },
+        "by_true_wait_band": [
+          {
+            "slice": "<= 15",
+            "n": 8292,
+            "coverage": 0.7653159671972986,
+            "miss_below_rate": 0.23299565846599132,
+            "miss_above_rate": 0.001688374336710082,
+            "mean_width": 102.73700598955587,
+            "note": ""
+          },
+          {
+            "slice": "16-60",
+            "n": 5256,
+            "coverage": 0.959855403348554,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.040144596651445964,
+            "mean_width": 105.83283779435577,
+            "note": ""
+          },
+          {
+            "slice": "61-200",
+            "n": 2312,
+            "coverage": 0.5514705882352942,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.4485294117647059,
+            "mean_width": 114.0586429304869,
+            "note": ""
+          },
+          {
+            "slice": "> 200",
+            "n": 509,
+            "coverage": 0.029469548133595286,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.9705304518664047,
+            "mean_width": 126.10620581418736,
+            "note": ""
+          }
+        ],
+        "by_triage": [
+          {
+            "slice": "0",
+            "n": 581,
+            "coverage": 0.774526678141136,
+            "miss_below_rate": 0.1342512908777969,
+            "miss_above_rate": 0.09122203098106713,
+            "mean_width": 124.55949929886776,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "1",
+            "n": 175,
+            "coverage": 0.7828571428571428,
+            "miss_below_rate": 0.10857142857142857,
+            "miss_above_rate": 0.10857142857142857,
+            "mean_width": 94.17541065100468,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "2",
+            "n": 1588,
+            "coverage": 0.7550377833753149,
+            "miss_below_rate": 0.10012594458438287,
+            "miss_above_rate": 0.14483627204030228,
+            "mean_width": 87.51720761195814,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "3",
+            "n": 5970,
+            "coverage": 0.7582914572864322,
+            "miss_below_rate": 0.12814070351758794,
+            "miss_above_rate": 0.1135678391959799,
+            "mean_width": 100.77755524411667,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "4",
+            "n": 3509,
+            "coverage": 0.8010829296095754,
+            "miss_below_rate": 0.09546879452835566,
+            "miss_above_rate": 0.10344827586206896,
+            "mean_width": 94.55819229454211,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "5",
+            "n": 468,
+            "coverage": 0.8183760683760684,
+            "miss_below_rate": 0.10683760683760683,
+            "miss_above_rate": 0.07478632478632478,
+            "mean_width": 110.81231321201628,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "7",
+            "n": 613,
+            "coverage": 0.7438825448613376,
+            "miss_below_rate": 0.13539967373572595,
+            "miss_above_rate": 0.12071778140293637,
+            "mean_width": 118.05771177958998,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "unknown",
+            "n": 3465,
+            "coverage": 0.7844155844155845,
+            "miss_below_rate": 0.12784992784992785,
+            "miss_above_rate": 0.08773448773448773,
+            "mean_width": 130.02625027701117,
+            "note": "",
+            "group_criterion_applies": true
+          }
+        ],
+        "worst_triage_group": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7438825448613376,
+          "meets": false
+        },
+        "by_hospital": {
+          "n_hospitals": 195,
+          "min": 0.0,
+          "p10": 0.542281679672984,
+          "median": 0.8113207547169812,
+          "p90": 0.9509297271190533,
+          "max": 1.0,
+          "share_below_floor": 0.14871794871794872,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "note": "per-hospital coverage is noisy at this many rows per hospital; read the spread, not single hospitals"
+        },
+        "width": {
+          "mean": 106.05683244714022,
+          "median": 95.74716178852935,
+          "mean_ratio_vs_additive": 1.2283529216047853,
+          "median_ratio_vs_additive": 1.2020782443832032,
+          "median_of_row_ratios": 1.2040178528816454
+        },
+        "interval_score": {
+          "mean": 207.99453735537685,
+          "ci_low": 184.97114692159784,
+          "ci_high": 233.22455843150863,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        }
+      }
+    }
+  },
+  "cross_conformal": {
+    "description": "Amendment V4-1 (i): inner GroupKFold(5, shuffle, seed 20261128) over ALL training hospitals; out-of-fold raw predictions are the calibration scores; the model for the test fold is refit on ALL training hospitals; Mondrian groups and min_group_n are counted on these scores",
+    "folds": [
+      {
+        "fold": 1,
+        "n_training_hospitals": 155,
+        "n_oof_calibration_rows": 13099,
+        "n_test_rows": 3270,
+        "log_q_hat": 0.3086215417544862,
+        "additive_q_hat": 2.17625299051549,
+        "inner_folds": [
+          {
+            "n_fit_rows": 10384,
+            "n_oof_rows": 2715,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10565,
+            "n_oof_rows": 2534,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10342,
+            "n_oof_rows": 2757,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10672,
+            "n_oof_rows": 2427,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10433,
+            "n_oof_rows": 2666,
+            "n_oof_hospitals": 31
+          }
+        ],
+        "calibration_rows_by_triage": {
+          "0": 514,
+          "1": 149,
+          "2": 1336,
+          "3": 4854,
+          "4": 2877,
+          "5": 377,
+          "7": 426,
+          "unknown": 2566
+        },
+        "mondrian_group_path_share_on_test": 1.0
+      },
+      {
+        "fold": 2,
+        "n_training_hospitals": 157,
+        "n_oof_calibration_rows": 13088,
+        "n_test_rows": 3281,
+        "log_q_hat": 0.2942879736024695,
+        "additive_q_hat": 2.016554981941045,
+        "inner_folds": [
+          {
+            "n_fit_rows": 10336,
+            "n_oof_rows": 2752,
+            "n_oof_hospitals": 32
+          },
+          {
+            "n_fit_rows": 10378,
+            "n_oof_rows": 2710,
+            "n_oof_hospitals": 32
+          },
+          {
+            "n_fit_rows": 10650,
+            "n_oof_rows": 2438,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10384,
+            "n_oof_rows": 2704,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10604,
+            "n_oof_rows": 2484,
+            "n_oof_hospitals": 31
+          }
+        ],
+        "calibration_rows_by_triage": {
+          "0": 356,
+          "1": 148,
+          "2": 1268,
+          "3": 4926,
+          "4": 2740,
+          "5": 361,
+          "7": 395,
+          "unknown": 2894
+        },
+        "mondrian_group_path_share_on_test": 1.0
+      },
+      {
+        "fold": 3,
+        "n_training_hospitals": 157,
+        "n_oof_calibration_rows": 13091,
+        "n_test_rows": 3278,
+        "log_q_hat": 0.25186555932914256,
+        "additive_q_hat": 1.7564899128876288,
+        "inner_folds": [
+          {
+            "n_fit_rows": 10447,
+            "n_oof_rows": 2644,
+            "n_oof_hospitals": 32
+          },
+          {
+            "n_fit_rows": 10349,
+            "n_oof_rows": 2742,
+            "n_oof_hospitals": 32
+          },
+          {
+            "n_fit_rows": 10501,
+            "n_oof_rows": 2590,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10588,
+            "n_oof_rows": 2503,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10479,
+            "n_oof_rows": 2612,
+            "n_oof_hospitals": 31
+          }
+        ],
+        "calibration_rows_by_triage": {
+          "0": 554,
+          "1": 139,
+          "2": 1242,
+          "3": 4601,
+          "4": 2775,
+          "5": 360,
+          "7": 613,
+          "unknown": 2807
+        },
+        "mondrian_group_path_share_on_test": 1.0
+      },
+      {
+        "fold": 4,
+        "n_training_hospitals": 157,
+        "n_oof_calibration_rows": 13098,
+        "n_test_rows": 3271,
+        "log_q_hat": 0.32629729472756397,
+        "additive_q_hat": 2.292753725471419,
+        "inner_folds": [
+          {
+            "n_fit_rows": 10385,
+            "n_oof_rows": 2713,
+            "n_oof_hospitals": 32
+          },
+          {
+            "n_fit_rows": 10363,
+            "n_oof_rows": 2735,
+            "n_oof_hospitals": 32
+          },
+          {
+            "n_fit_rows": 10685,
+            "n_oof_rows": 2413,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10557,
+            "n_oof_rows": 2541,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10402,
+            "n_oof_rows": 2696,
+            "n_oof_hospitals": 31
+          }
+        ],
+        "calibration_rows_by_triage": {
+          "0": 464,
+          "1": 106,
+          "2": 1235,
+          "3": 4780,
+          "4": 2867,
+          "5": 401,
+          "7": 498,
+          "unknown": 2747
+        },
+        "mondrian_group_path_share_on_test": 1.0
+      },
+      {
+        "fold": 5,
+        "n_training_hospitals": 154,
+        "n_oof_calibration_rows": 13100,
+        "n_test_rows": 3269,
+        "log_q_hat": 0.2646294910822663,
+        "additive_q_hat": 1.931557187156855,
+        "inner_folds": [
+          {
+            "n_fit_rows": 10246,
+            "n_oof_rows": 2854,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10636,
+            "n_oof_rows": 2464,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10278,
+            "n_oof_rows": 2822,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10605,
+            "n_oof_rows": 2495,
+            "n_oof_hospitals": 31
+          },
+          {
+            "n_fit_rows": 10635,
+            "n_oof_rows": 2465,
+            "n_oof_hospitals": 30
+          }
+        ],
+        "calibration_rows_by_triage": {
+          "0": 436,
+          "1": 158,
+          "2": 1271,
+          "3": 4719,
+          "4": 2777,
+          "5": 373,
+          "7": 520,
+          "unknown": 2846
+        },
+        "mondrian_group_path_share_on_test": 1.0
+      }
+    ],
+    "methods": {
+      "cc_pooled_log_cqr": {
+        "name": "(d) pooled LogCQR, cross-conformal",
+        "marginal": {
+          "coverage": 0.8162380108742134,
+          "ci_low": 0.7921259490416593,
+          "ci_high": 0.8393389534105352,
+          "in_band": true,
+          "miss_below_rate": 0.10049483780316452,
+          "miss_above_rate": 0.08326715132262202
+        },
+        "by_true_wait_band": [
+          {
+            "slice": "<= 15",
+            "n": 8292,
+            "coverage": 0.8014954172696575,
+            "miss_below_rate": 0.19838398456343465,
+            "miss_above_rate": 0.000120598166907863,
+            "mean_width": 111.91437468071919,
+            "note": ""
+          },
+          {
+            "slice": "16-60",
+            "n": 5256,
+            "coverage": 0.988013698630137,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.011986301369863013,
+            "mean_width": 118.83165456700546,
+            "note": ""
+          },
+          {
+            "slice": "61-200",
+            "n": 2312,
+            "coverage": 0.6474913494809689,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.35250865051903113,
+            "mean_width": 131.6335607784669,
+            "note": ""
+          },
+          {
+            "slice": "> 200",
+            "n": 509,
+            "coverage": 0.04911591355599214,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.9508840864440079,
+            "mean_width": 140.7657825661565,
+            "note": ""
+          }
+        ],
+        "by_triage": [
+          {
+            "slice": "0",
+            "n": 581,
+            "coverage": 0.7676419965576592,
+            "miss_below_rate": 0.14802065404475043,
+            "miss_above_rate": 0.08433734939759036,
+            "mean_width": 128.76962806975857,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "1",
+            "n": 175,
+            "coverage": 0.8971428571428571,
+            "miss_below_rate": 0.04,
+            "miss_above_rate": 0.06285714285714286,
+            "mean_width": 115.08651793095811,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "2",
+            "n": 1588,
+            "coverage": 0.8161209068010076,
+            "miss_below_rate": 0.0906801007556675,
+            "miss_above_rate": 0.09319899244332494,
+            "mean_width": 107.2222864538948,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "3",
+            "n": 5970,
+            "coverage": 0.8192629815745394,
+            "miss_below_rate": 0.09966499162479062,
+            "miss_above_rate": 0.08107202680067002,
+            "mean_width": 123.702670761766,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "4",
+            "n": 3509,
+            "coverage": 0.8395554288971216,
+            "miss_below_rate": 0.08492447990880593,
+            "miss_above_rate": 0.07552009119407238,
+            "mean_width": 108.08007565716447,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "5",
+            "n": 468,
+            "coverage": 0.8226495726495726,
+            "miss_below_rate": 0.09615384615384616,
+            "miss_above_rate": 0.0811965811965812,
+            "mean_width": 108.38996719691636,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "7",
+            "n": 613,
+            "coverage": 0.766721044045677,
+            "miss_below_rate": 0.11582381729200653,
+            "miss_above_rate": 0.11745513866231648,
+            "mean_width": 119.39126961392444,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "unknown",
+            "n": 3465,
+            "coverage": 0.7994227994227994,
+            "miss_below_rate": 0.11515151515151516,
+            "miss_above_rate": 0.08542568542568543,
+            "mean_width": 121.69240369905782,
+            "note": "",
+            "group_criterion_applies": true
+          }
+        ],
+        "worst_triage_group": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.766721044045677,
+          "meets": true
+        },
+        "by_hospital": {
+          "n_hospitals": 195,
+          "min": 0.0,
+          "p10": 0.579800853485064,
+          "median": 0.8636363636363636,
+          "p90": 0.9694470477975633,
+          "max": 1.0,
+          "share_below_floor": 0.11794871794871795,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "note": "per-hospital coverage is noisy at this many rows per hospital; read the spread, not single hospitals"
+        },
+        "width": {
+          "mean": 117.81781092936,
+          "median": 109.05174496836551,
+          "mean_ratio_vs_additive": 1.3645688724891,
+          "median_ratio_vs_additive": 1.3691134827372213,
+          "median_of_row_ratios": 1.351405647154524
+        },
+        "interval_score": {
+          "mean": 205.84677143105577,
+          "ci_low": 184.65432369104656,
+          "ci_high": 229.57733833908156,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        }
+      },
+      "cc_mondrian_log_cqr": {
+        "name": "(d) MondrianCQR by triage, cross-conformal",
+        "marginal": {
+          "coverage": 0.8149550980511944,
+          "ci_low": 0.7905762759717759,
+          "ci_high": 0.8380362484547522,
+          "in_band": true,
+          "miss_below_rate": 0.10110574867126886,
+          "miss_above_rate": 0.0839391532775368
+        },
+        "by_true_wait_band": [
+          {
+            "slice": "<= 15",
+            "n": 8292,
+            "coverage": 0.800168837433671,
+            "miss_below_rate": 0.19958996623251327,
+            "miss_above_rate": 0.000241196333815726,
+            "mean_width": 112.84467721472932,
+            "note": ""
+          },
+          {
+            "slice": "16-60",
+            "n": 5256,
+            "coverage": 0.9866818873668188,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.013318112633181126,
+            "mean_width": 121.38644499760173,
+            "note": ""
+          },
+          {
+            "slice": "61-200",
+            "n": 2312,
+            "coverage": 0.6453287197231834,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.3546712802768166,
+            "mean_width": 133.76484703729702,
+            "note": ""
+          },
+          {
+            "slice": "> 200",
+            "n": 509,
+            "coverage": 0.05304518664047151,
+            "miss_below_rate": 0.0,
+            "miss_above_rate": 0.9469548133595285,
+            "mean_width": 141.16833102057583,
+            "note": ""
+          }
+        ],
+        "by_triage": [
+          {
+            "slice": "0",
+            "n": 581,
+            "coverage": 0.8175559380378657,
+            "miss_below_rate": 0.10843373493975904,
+            "miss_above_rate": 0.07401032702237521,
+            "mean_width": 153.0681342899005,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "1",
+            "n": 175,
+            "coverage": 0.8571428571428571,
+            "miss_below_rate": 0.06285714285714286,
+            "miss_above_rate": 0.08,
+            "mean_width": 103.09617873474008,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "2",
+            "n": 1588,
+            "coverage": 0.8091939546599496,
+            "miss_below_rate": 0.09319899244332494,
+            "miss_above_rate": 0.09760705289672544,
+            "mean_width": 103.61388814452803,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "3",
+            "n": 5970,
+            "coverage": 0.8147403685092127,
+            "miss_below_rate": 0.10234505862646566,
+            "miss_above_rate": 0.0829145728643216,
+            "mean_width": 122.06859246274678,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "4",
+            "n": 3509,
+            "coverage": 0.8201766885152465,
+            "miss_below_rate": 0.09489883157594756,
+            "miss_above_rate": 0.08492447990880593,
+            "mean_width": 98.9116082914113,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "5",
+            "n": 468,
+            "coverage": 0.8098290598290598,
+            "miss_below_rate": 0.1047008547008547,
+            "miss_above_rate": 0.08547008547008547,
+            "mean_width": 103.9947275954922,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "7",
+            "n": 613,
+            "coverage": 0.799347471451876,
+            "miss_below_rate": 0.10766721044045677,
+            "miss_above_rate": 0.0929853181076672,
+            "mean_width": 163.27991951673133,
+            "note": "",
+            "group_criterion_applies": true
+          },
+          {
+            "slice": "unknown",
+            "n": 3465,
+            "coverage": 0.8135642135642136,
+            "miss_below_rate": 0.10793650793650794,
+            "miss_above_rate": 0.0784992784992785,
+            "mean_width": 132.38975464978486,
+            "note": "",
+            "group_criterion_applies": true
+          }
+        ],
+        "worst_triage_group": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.799347471451876,
+          "meets": true
+        },
+        "by_hospital": {
+          "n_hospitals": 195,
+          "min": 0.0,
+          "p10": 0.5746868820039552,
+          "median": 0.8571428571428571,
+          "p90": 0.9701782178217822,
+          "max": 1.0,
+          "share_below_floor": 0.12307692307692308,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "note": "per-hospital coverage is noisy at this many rows per hospital; read the spread, not single hospitals"
+        },
+        "width": {
+          "mean": 119.42294735241211,
+          "median": 109.45827365426771,
+          "mean_ratio_vs_additive": 1.3831596032259719,
+          "median_ratio_vs_additive": 1.3742173341716906,
+          "median_of_row_ratios": 1.3539117365156623
+        },
+        "interval_score": {
+          "mean": 207.57401062055803,
+          "ci_low": 185.98859041003166,
+          "ci_high": 231.71424926465323,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        }
+      }
+    }
+  },
+  "aci_replay": {
+    "secondary_analysis": true,
+    "note": "SECONDARY analysis, exactly as in V1 (25% hold-out design); it is NOT the section 7.4 measure (Amendment V4-1 (ii))",
+    "methods": {
+      "additive_cqr": {
+        "bounded": false,
+        "n_visits": 16369,
+        "coverage": 0.8057914350296291,
+        "coverage_ci_low": 0.8023700620865665,
+        "coverage_ci_high": 0.809303772671425,
+        "bound_hits": 219,
+        "bound_hits_per_1000_visits": 13.378948011485123,
+        "share_of_hospitals_with_a_hit": 0.1282051282051282,
+        "alpha_t_min_seen": -0.05000000000000003,
+        "alpha_t_max_seen": 0.6000000000000004,
+        "mean_width": 101.06968292837762,
+        "note": "counts the visits on which the UNBOUNDED V3 update would have left [alpha_t_min, alpha_t_max]",
+        "secondary_analysis": true
+      },
+      "pooled_log_cqr": {
+        "bounded": true,
+        "n_visits": 16369,
+        "coverage": 0.8043252489461787,
+        "coverage_ci_low": 0.8004553215750587,
+        "coverage_ci_high": 0.8083000200648778,
+        "bound_hits": 136,
+        "bound_hits_per_1000_visits": 8.308387806219073,
+        "share_of_hospitals_with_a_hit": 0.17435897435897435,
+        "alpha_t_min_seen": 0.02,
+        "alpha_t_max_seen": 0.5,
+        "mean_width": 127.78818701417225,
+        "note": "counts the visits on which the update was clipped at a bound",
+        "secondary_analysis": true
+      },
+      "mondrian_log_cqr": {
+        "bounded": true,
+        "n_visits": 16369,
+        "coverage": 0.8035921559044535,
+        "coverage_ci_low": 0.7947150431474218,
+        "coverage_ci_high": 0.8120740555275265,
+        "bound_hits": 168,
+        "bound_hits_per_1000_visits": 10.263302584152973,
+        "share_of_hospitals_with_a_hit": 0.18461538461538463,
+        "alpha_t_min_seen": 0.02,
+        "alpha_t_max_seen": 0.5,
+        "mean_width": 123.90215998830725,
+        "share_of_visits_on_group_path": 0.9631009835664976,
+        "note": "counts the visits on which the update was clipped at a bound",
+        "secondary_analysis": true
+      }
+    }
+  },
+  "verdict_7_4": {
+    "v1_check": {
+      "worst_triage_group": {
+        "value": 0.7438825448613376,
+        "slice": "7",
+        "n": 613,
+        "threshold": 0.75,
+        "rule": ">= threshold (groups with n >= 100)",
+        "met": false
+      },
+      "marginal_coverage": {
+        "value": 0.7746960718431181,
+        "band": [
+          0.78,
+          0.85
+        ],
+        "rule": "within band",
+        "met": false
+      },
+      "hospitals_below_floor": {
+        "value": 0.14871794871794872,
+        "threshold": 0.1,
+        "floor": 0.6,
+        "median_rows_per_hospital": 92.0,
+        "rule": "<= threshold",
+        "met": false
+      },
+      "n_criteria": 3,
+      "n_failed": 3,
+      "verdict": "NOT MET (3 of 3)",
+      "accepted": false,
+      "reading": "'(k of 3)' is the number of the three section 7.4 criteria that failed; MET means all three hold",
+      "source": "results/v4/calibration_check.json (V1, arm (c) MondrianCQR by triage), read, not rewritten"
+    },
+    "arms": {
+      "additive_cqr": {
+        "worst_triage_group": {
+          "value": 0.6998368678629691,
+          "slice": "7",
+          "n": 613,
+          "threshold": 0.75,
+          "rule": ">= threshold (groups with n >= 100)",
+          "met": false
+        },
+        "marginal_coverage": {
+          "value": 0.7726800659783738,
+          "band": [
+            0.78,
+            0.85
+          ],
+          "rule": "within band",
+          "met": false
+        },
+        "hospitals_below_floor": {
+          "value": 0.2,
+          "threshold": 0.1,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "rule": "<= threshold",
+          "met": false
+        },
+        "n_criteria": 3,
+        "n_failed": 3,
+        "verdict": "NOT MET (3 of 3)",
+        "accepted": false,
+        "reading": "'(k of 3)' is the number of the three section 7.4 criteria that failed; MET means all three hold"
+      },
+      "pooled_log_cqr": {
+        "worst_triage_group": {
+          "value": 0.7435456110154905,
+          "slice": "0",
+          "n": 581,
+          "threshold": 0.75,
+          "rule": ">= threshold (groups with n >= 100)",
+          "met": false
+        },
+        "marginal_coverage": {
+          "value": 0.7719469729366485,
+          "band": [
+            0.78,
+            0.85
+          ],
+          "rule": "within band",
+          "met": false
+        },
+        "hospitals_below_floor": {
+          "value": 0.16923076923076924,
+          "threshold": 0.1,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "rule": "<= threshold",
+          "met": false
+        },
+        "n_criteria": 3,
+        "n_failed": 3,
+        "verdict": "NOT MET (3 of 3)",
+        "accepted": false,
+        "reading": "'(k of 3)' is the number of the three section 7.4 criteria that failed; MET means all three hold"
+      },
+      "mondrian_log_cqr": {
+        "worst_triage_group": {
+          "value": 0.7438825448613376,
+          "slice": "7",
+          "n": 613,
+          "threshold": 0.75,
+          "rule": ">= threshold (groups with n >= 100)",
+          "met": false
+        },
+        "marginal_coverage": {
+          "value": 0.7746960718431181,
+          "band": [
+            0.78,
+            0.85
+          ],
+          "rule": "within band",
+          "met": false
+        },
+        "hospitals_below_floor": {
+          "value": 0.14871794871794872,
+          "threshold": 0.1,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "rule": "<= threshold",
+          "met": false
+        },
+        "n_criteria": 3,
+        "n_failed": 3,
+        "verdict": "NOT MET (3 of 3)",
+        "accepted": false,
+        "reading": "'(k of 3)' is the number of the three section 7.4 criteria that failed; MET means all three hold"
+      },
+      "cc_pooled_log_cqr": {
+        "worst_triage_group": {
+          "value": 0.766721044045677,
+          "slice": "7",
+          "n": 613,
+          "threshold": 0.75,
+          "rule": ">= threshold (groups with n >= 100)",
+          "met": true
+        },
+        "marginal_coverage": {
+          "value": 0.8162380108742134,
+          "band": [
+            0.78,
+            0.85
+          ],
+          "rule": "within band",
+          "met": true
+        },
+        "hospitals_below_floor": {
+          "value": 0.11794871794871795,
+          "threshold": 0.1,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "rule": "<= threshold",
+          "met": false
+        },
+        "n_criteria": 3,
+        "n_failed": 1,
+        "verdict": "NOT MET (1 of 3)",
+        "accepted": false,
+        "reading": "'(k of 3)' is the number of the three section 7.4 criteria that failed; MET means all three hold"
+      },
+      "cc_mondrian_log_cqr": {
+        "worst_triage_group": {
+          "value": 0.799347471451876,
+          "slice": "7",
+          "n": 613,
+          "threshold": 0.75,
+          "rule": ">= threshold (groups with n >= 100)",
+          "met": true
+        },
+        "marginal_coverage": {
+          "value": 0.8149550980511944,
+          "band": [
+            0.78,
+            0.85
+          ],
+          "rule": "within band",
+          "met": true
+        },
+        "hospitals_below_floor": {
+          "value": 0.12307692307692308,
+          "threshold": 0.1,
+          "floor": 0.6,
+          "median_rows_per_hospital": 92.0,
+          "rule": "<= threshold",
+          "met": false
+        },
+        "n_criteria": 3,
+        "n_failed": 1,
+        "verdict": "NOT MET (1 of 3)",
+        "accepted": false,
+        "reading": "'(k of 3)' is the number of the three section 7.4 criteria that failed; MET means all three hold"
+      }
+    }
+  },
+  "stage_accepted": {
+    "by_arm": {
+      "additive_cqr": false,
+      "pooled_log_cqr": false,
+      "mondrian_log_cqr": false,
+      "cc_pooled_log_cqr": false,
+      "cc_mondrian_log_cqr": false
+    },
+    "stage_accepted": false,
+    "rule": "an arm is accepted only when ALL THREE section 7.4 criteria hold (worst triage group, hospitals below 0.60, marginal coverage); the stage is accepted when a cross-conformal arm (d) is",
+    "includes_all_three_criteria": true
+  },
+  "s2_diag": {
+    "purpose": "diagnostic only (Amendment V4-1 (v)): outer folds unchanged; calibration-hospital draws of the 25% hold-out design; nothing here is an acceptance measure or is used to choose anything",
+    "n_draws": 20,
+    "seeds": [
+      20261128,
+      20261129,
+      20261130,
+      20261131,
+      20261132,
+      20261133,
+      20261134,
+      20261135,
+      20261136,
+      20261137,
+      20261138,
+      20261139,
+      20261140,
+      20261141,
+      20261142,
+      20261143,
+      20261144,
+      20261145,
+      20261146,
+      20261147
+    ],
+    "draws": [
+      {
+        "draw": 0,
+        "seed": 20261128,
+        "marginal_additive_cqr": 0.7726800659783738,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6998368678629691
+        },
+        "marginal_pooled_log_cqr": 0.7719469729366485,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7435456110154905
+        },
+        "marginal_mondrian_log_cqr": 0.7746960718431181,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7438825448613376
+        }
+      },
+      {
+        "draw": 1,
+        "seed": 20261129,
+        "marginal_additive_cqr": 0.8091514448042031,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7128874388254486
+        },
+        "marginal_pooled_log_cqr": 0.8114118150161891,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7781402936378466
+        },
+        "marginal_mondrian_log_cqr": 0.8048750687274726,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7128874388254486
+        }
+      },
+      {
+        "draw": 2,
+        "seed": 20261130,
+        "marginal_additive_cqr": 0.7955281324454762,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6296900489396411
+        },
+        "marginal_pooled_log_cqr": 0.7968721363553057,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7226753670473083
+        },
+        "marginal_mondrian_log_cqr": 0.7982161402651353,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "3",
+          "n": 5970,
+          "coverage": 0.7750418760469012
+        }
+      },
+      {
+        "draw": 3,
+        "seed": 20261131,
+        "marginal_additive_cqr": 0.821797299773963,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7308319738988581
+        },
+        "marginal_pooled_log_cqr": 0.8192925652147351,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7814029363784666
+        },
+        "marginal_mondrian_log_cqr": 0.8133667297941231,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "2",
+          "n": 1588,
+          "coverage": 0.7814861460957179
+        }
+      },
+      {
+        "draw": 4,
+        "seed": 20261132,
+        "marginal_additive_cqr": 0.7961390433135805,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6639477977161501
+        },
+        "marginal_pooled_log_cqr": 0.7936953998411632,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7210440456769984
+        },
+        "marginal_mondrian_log_cqr": 0.7931455800598692,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "2",
+          "n": 1588,
+          "coverage": 0.7619647355163728
+        }
+      },
+      {
+        "draw": 5,
+        "seed": 20261133,
+        "marginal_additive_cqr": 0.8043863400329891,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7079934747145188
+        },
+        "marginal_pooled_log_cqr": 0.8024925163418657,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7487091222030982
+        },
+        "marginal_mondrian_log_cqr": 0.7991935976541023,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7624784853700516
+        }
+      },
+      {
+        "draw": 6,
+        "seed": 20261134,
+        "marginal_additive_cqr": 0.7822102755208015,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6982055464926591
+        },
+        "marginal_pooled_log_cqr": 0.783126641822958,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7332185886402753
+        },
+        "marginal_mondrian_log_cqr": 0.7811717270450241,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "unknown",
+          "n": 3465,
+          "coverage": 0.746897546897547
+        }
+      },
+      {
+        "draw": 7,
+        "seed": 20261135,
+        "marginal_additive_cqr": 0.7920459404972815,
+        "worst_triage_additive_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7228915662650602
+        },
+        "marginal_pooled_log_cqr": 0.7865477426843424,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7228915662650602
+        },
+        "marginal_mondrian_log_cqr": 0.7892357505040015,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7469879518072289
+        }
+      },
+      {
+        "draw": 8,
+        "seed": 20261136,
+        "marginal_additive_cqr": 0.8209420245586169,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7014681892332789
+        },
+        "marginal_pooled_log_cqr": 0.8149550980511944,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.768352365415987
+        },
+        "marginal_mondrian_log_cqr": 0.8107398130612744,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "3",
+          "n": 5970,
+          "coverage": 0.8068676716917923
+        }
+      },
+      {
+        "draw": 9,
+        "seed": 20261137,
+        "marginal_additive_cqr": 0.8039587024253162,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6916802610114192
+        },
+        "marginal_pooled_log_cqr": 0.8149550980511944,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7406199021207178
+        },
+        "marginal_mondrian_log_cqr": 0.8148940069643839,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.768352365415987
+        }
+      },
+      {
+        "draw": 10,
+        "seed": 20261138,
+        "marginal_additive_cqr": 0.7921070315840919,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7047308319738989
+        },
+        "marginal_pooled_log_cqr": 0.8006597837375526,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7555938037865749
+        },
+        "marginal_mondrian_log_cqr": 0.8013317856924674,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7732463295269169
+        }
+      },
+      {
+        "draw": 11,
+        "seed": 20261139,
+        "marginal_additive_cqr": 0.811106359582137,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6737357259380098
+        },
+        "marginal_pooled_log_cqr": 0.8114729061029996,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6982055464926591
+        },
+        "marginal_mondrian_log_cqr": 0.8090292626305822,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "1",
+          "n": 175,
+          "coverage": 0.7771428571428571
+        }
+      },
+      {
+        "draw": 12,
+        "seed": 20261140,
+        "marginal_additive_cqr": 0.8053027063351457,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7226753670473083
+        },
+        "marginal_pooled_log_cqr": 0.8131223654468813,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7748776508972267
+        },
+        "marginal_mondrian_log_cqr": 0.8145274604435213,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "unknown",
+          "n": 3465,
+          "coverage": 0.7875901875901876
+        }
+      },
+      {
+        "draw": 13,
+        "seed": 20261141,
+        "marginal_additive_cqr": 0.8021870609078136,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6150081566068516
+        },
+        "marginal_pooled_log_cqr": 0.8040197935121266,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6900489396411092
+        },
+        "marginal_mondrian_log_cqr": 0.8027979717759179,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7699836867862969
+        }
+      },
+      {
+        "draw": 14,
+        "seed": 20261142,
+        "marginal_additive_cqr": 0.8113507239293787,
+        "worst_triage_additive_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7142857142857143
+        },
+        "marginal_pooled_log_cqr": 0.8097623556723074,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7469879518072289
+        },
+        "marginal_mondrian_log_cqr": 0.8038365202516953,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7862969004893964
+        }
+      },
+      {
+        "draw": 15,
+        "seed": 20261143,
+        "marginal_additive_cqr": 0.8114118150161891,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7063621533442088
+        },
+        "marginal_pooled_log_cqr": 0.8049972509010935,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.763458401305057
+        },
+        "marginal_mondrian_log_cqr": 0.8042030667725579,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "2",
+          "n": 1588,
+          "coverage": 0.7821158690176322
+        }
+      },
+      {
+        "draw": 16,
+        "seed": 20261144,
+        "marginal_additive_cqr": 0.7940619463620258,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.6835236541598695
+        },
+        "marginal_pooled_log_cqr": 0.7899077524589162,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7438825448613376
+        },
+        "marginal_mondrian_log_cqr": 0.7904575722402102,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "unknown",
+          "n": 3465,
+          "coverage": 0.7743145743145743
+        }
+      },
+      {
+        "draw": 17,
+        "seed": 20261145,
+        "marginal_additive_cqr": 0.8206976602113751,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7128874388254486
+        },
+        "marginal_pooled_log_cqr": 0.8072576211130796,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7585644371941273
+        },
+        "marginal_mondrian_log_cqr": 0.7976663204838415,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "unknown",
+          "n": 3465,
+          "coverage": 0.7659451659451659
+        }
+      },
+      {
+        "draw": 18,
+        "seed": 20261146,
+        "marginal_additive_cqr": 0.8115950882766204,
+        "worst_triage_additive_cqr": {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.7145187601957586
+        },
+        "marginal_pooled_log_cqr": 0.80872380719653,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7504302925989673
+        },
+        "marginal_mondrian_log_cqr": 0.7976052293970309,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "unknown",
+          "n": 3465,
+          "coverage": 0.7696969696969697
+        }
+      },
+      {
+        "draw": 19,
+        "seed": 20261147,
+        "marginal_additive_cqr": 0.8027368806891074,
+        "worst_triage_additive_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.6919104991394148
+        },
+        "marginal_pooled_log_cqr": 0.805485979595577,
+        "worst_triage_pooled_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.7211703958691911
+        },
+        "marginal_mondrian_log_cqr": 0.7973608650497892,
+        "worst_triage_mondrian_log_cqr": {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.729776247848537
+        }
+      }
+    ],
+    "summary_over_draws": {
+      "additive_cqr": {
+        "marginal_coverage": {
+          "mean": 0.8030698271122244,
+          "sd": 0.012748807277167457,
+          "min": 0.7726800659783738,
+          "max": 0.821797299773963,
+          "n_draws": 20,
+          "sd_note": "sample SD (ddof = 1) over draws"
+        },
+        "worst_triage_coverage": {
+          "mean": 0.6949535733238243,
+          "sd": 0.02984299811406202,
+          "min": 0.6150081566068516,
+          "max": 0.7308319738988581,
+          "n_draws": 20,
+          "sd_note": "sample SD (ddof = 1) over draws"
+        }
+      },
+      "pooled_log_cqr": {
+        "marginal_coverage": {
+          "mean": 0.802535280102633,
+          "sd": 0.012206557870289639,
+          "min": 0.7719469729366485,
+          "max": 0.8192925652147351,
+          "n_draws": 20,
+          "sd_note": "sample SD (ddof = 1) over draws"
+        },
+        "worst_triage_coverage": {
+          "mean": 0.7431909881427364,
+          "sd": 0.025110013544275632,
+          "min": 0.6900489396411092,
+          "max": 0.7814029363784666,
+          "n_draws": 20,
+          "sd_note": "sample SD (ddof = 1) over draws"
+        }
+      },
+      "mondrian_log_cqr": {
+        "marginal_coverage": {
+          "mean": 0.7999175270328058,
+          "sd": 0.010624493970523822,
+          "min": 0.7746960718431181,
+          "max": 0.8148940069643839,
+          "n_draws": 20,
+          "sd_note": "sample SD (ddof = 1) over draws"
+        },
+        "worst_triage_coverage": {
+          "mean": 0.766147777544346,
+          "sd": 0.021505615744922477,
+          "min": 0.7128874388254486,
+          "max": 0.8068676716917923,
+          "n_draws": 20,
+          "sd_note": "sample SD (ddof = 1) over draws"
+        }
+      }
+    },
+    "per_fold_pairs": [
+      {
+        "draw": 0,
+        "seed": 20261128,
+        "fold": 1,
+        "log_q_hat": 0.15963837657437652,
+        "additive_q_hat": 1.4150253570596032,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7792048929663609,
+        "coverage_pooled_log_cqr": 0.7605504587155963,
+        "coverage_mondrian_log_cqr": 0.7648318042813456
+      },
+      {
+        "draw": 0,
+        "seed": 20261128,
+        "fold": 2,
+        "log_q_hat": 0.33342125764372144,
+        "additive_q_hat": 2.337954624232511,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.713806766229808,
+        "coverage_pooled_log_cqr": 0.7555623285583664,
+        "coverage_mondrian_log_cqr": 0.7586101798232247
+      },
+      {
+        "draw": 0,
+        "seed": 20261128,
+        "fold": 3,
+        "log_q_hat": 0.28777389713772106,
+        "additive_q_hat": 2.518484007068487,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8419768151311775,
+        "coverage_pooled_log_cqr": 0.8099450884685784,
+        "coverage_mondrian_log_cqr": 0.8148261134838316
+      },
+      {
+        "draw": 0,
+        "seed": 20261128,
+        "fold": 4,
+        "log_q_hat": 0.19664825917039508,
+        "additive_q_hat": 1.4927512765024176,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7927239376337512,
+        "coverage_pooled_log_cqr": 0.7991439926627942,
+        "coverage_mondrian_log_cqr": 0.7970039743197799
+      },
+      {
+        "draw": 0,
+        "seed": 20261128,
+        "fold": 5,
+        "log_q_hat": 0.05337172204249341,
+        "additive_q_hat": 0.3432741411977265,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7356989905169776,
+        "coverage_pooled_log_cqr": 0.734475374732334,
+        "coverage_mondrian_log_cqr": 0.7381462220862649
+      },
+      {
+        "draw": 1,
+        "seed": 20261129,
+        "fold": 1,
+        "log_q_hat": 0.3429975207645404,
+        "additive_q_hat": 3.156093851963359,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8342507645259939,
+        "coverage_pooled_log_cqr": 0.8122324159021407,
+        "coverage_mondrian_log_cqr": 0.7957186544342507
+      },
+      {
+        "draw": 1,
+        "seed": 20261129,
+        "fold": 2,
+        "log_q_hat": 0.3549349396504078,
+        "additive_q_hat": 1.859622961900854,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.750990551661079,
+        "coverage_pooled_log_cqr": 0.7991466016458397,
+        "coverage_mondrian_log_cqr": 0.7915269734836939
+      },
+      {
+        "draw": 1,
+        "seed": 20261129,
+        "fold": 3,
+        "log_q_hat": 0.31694336840651927,
+        "additive_q_hat": 2.7714253150999877,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.837705918242831,
+        "coverage_pooled_log_cqr": 0.8160463697376449,
+        "coverage_mondrian_log_cqr": 0.8078096400244051
+      },
+      {
+        "draw": 1,
+        "seed": 20261129,
+        "fold": 4,
+        "log_q_hat": 0.43485986432439994,
+        "additive_q_hat": 3.0020156804803264,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8184041577499236,
+        "coverage_pooled_log_cqr": 0.8379700397431978,
+        "coverage_mondrian_log_cqr": 0.8361357383063284
+      },
+      {
+        "draw": 1,
+        "seed": 20261129,
+        "fold": 5,
+        "log_q_hat": 0.22819836082113154,
+        "additive_q_hat": 1.5106791235779085,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8045273784031814,
+        "coverage_pooled_log_cqr": 0.7916794126644233,
+        "coverage_mondrian_log_cqr": 0.7932089323952279
+      },
+      {
+        "draw": 2,
+        "seed": 20261130,
+        "fold": 1,
+        "log_q_hat": 0.3618160088612332,
+        "additive_q_hat": 1.9851143919160652,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7865443425076453,
+        "coverage_pooled_log_cqr": 0.8027522935779816,
+        "coverage_mondrian_log_cqr": 0.7996941896024465
+      },
+      {
+        "draw": 2,
+        "seed": 20261130,
+        "fold": 2,
+        "log_q_hat": 0.39803825220910927,
+        "additive_q_hat": 2.7753036161288147,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7848217007010058,
+        "coverage_pooled_log_cqr": 0.8125571472112161,
+        "coverage_mondrian_log_cqr": 0.8061566595550137
+      },
+      {
+        "draw": 2,
+        "seed": 20261130,
+        "fold": 3,
+        "log_q_hat": 0.09938051021956174,
+        "additive_q_hat": 0.6074972341665497,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7834045149481391,
+        "coverage_pooled_log_cqr": 0.7733374008541793,
+        "coverage_mondrian_log_cqr": 0.7843197071384991
+      },
+      {
+        "draw": 2,
+        "seed": 20261130,
+        "fold": 4,
+        "log_q_hat": 0.22096674502382196,
+        "additive_q_hat": 1.5776744615751053,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7942525221644757,
+        "coverage_pooled_log_cqr": 0.8061754815041272,
+        "coverage_mondrian_log_cqr": 0.8132069703454601
+      },
+      {
+        "draw": 2,
+        "seed": 20261130,
+        "fold": 5,
+        "log_q_hat": 0.30498185518031806,
+        "additive_q_hat": 2.6621765444759333,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.828693790149893,
+        "coverage_pooled_log_cqr": 0.7895380850412971,
+        "coverage_mondrian_log_cqr": 0.7877026613643316
+      },
+      {
+        "draw": 3,
+        "seed": 20261131,
+        "fold": 1,
+        "log_q_hat": 0.3267260286706488,
+        "additive_q_hat": 1.8580391982938327,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8131498470948012,
+        "coverage_pooled_log_cqr": 0.8180428134556575,
+        "coverage_mondrian_log_cqr": 0.8165137614678899
+      },
+      {
+        "draw": 3,
+        "seed": 20261131,
+        "fold": 2,
+        "log_q_hat": 0.41980048385446,
+        "additive_q_hat": 2.533299191350988,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7997561718988113,
+        "coverage_pooled_log_cqr": 0.8399878085949406,
+        "coverage_mondrian_log_cqr": 0.8433404449862847
+      },
+      {
+        "draw": 3,
+        "seed": 20261131,
+        "fold": 3,
+        "log_q_hat": 0.1402905420207663,
+        "additive_q_hat": 1.3160852008270183,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8288590604026845,
+        "coverage_pooled_log_cqr": 0.7965222696766321,
+        "coverage_mondrian_log_cqr": 0.7834045149481391
+      },
+      {
+        "draw": 3,
+        "seed": 20261131,
+        "fold": 4,
+        "log_q_hat": 0.36899359705901547,
+        "additive_q_hat": 3.0817098895841717,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8242127789666769,
+        "coverage_pooled_log_cqr": 0.8404157749923571,
+        "coverage_mondrian_log_cqr": 0.8297156832772853
+      },
+      {
+        "draw": 3,
+        "seed": 20261131,
+        "fold": 5,
+        "log_q_hat": 0.3735740318288281,
+        "additive_q_hat": 3.3915611199160463,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8430712756194555,
+        "coverage_pooled_log_cqr": 0.8014683389415723,
+        "coverage_mondrian_log_cqr": 0.7938207402875497
+      },
+      {
+        "draw": 4,
+        "seed": 20261132,
+        "fold": 1,
+        "log_q_hat": 0.2722748699277986,
+        "additive_q_hat": 1.537801040740348,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7510703363914373,
+        "coverage_pooled_log_cqr": 0.7672782874617737,
+        "coverage_mondrian_log_cqr": 0.7767584097859327
+      },
+      {
+        "draw": 4,
+        "seed": 20261132,
+        "fold": 2,
+        "log_q_hat": 0.2585984219903269,
+        "additive_q_hat": 1.602172418438844,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7671441633648278,
+        "coverage_pooled_log_cqr": 0.7906126181042366,
+        "coverage_mondrian_log_cqr": 0.7964035355074672
+      },
+      {
+        "draw": 4,
+        "seed": 20261132,
+        "fold": 3,
+        "log_q_hat": 0.1889736095516954,
+        "additive_q_hat": 1.6268928401462475,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8239780353874313,
+        "coverage_pooled_log_cqr": 0.7937766931055522,
+        "coverage_mondrian_log_cqr": 0.788895668090299
+      },
+      {
+        "draw": 4,
+        "seed": 20261132,
+        "fold": 4,
+        "log_q_hat": 0.21938353151615253,
+        "additive_q_hat": 1.3930281817734773,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8018954448180985,
+        "coverage_pooled_log_cqr": 0.8171812901253439,
+        "coverage_mondrian_log_cqr": 0.8211556099052277
+      },
+      {
+        "draw": 4,
+        "seed": 20261132,
+        "fold": 5,
+        "log_q_hat": 0.4059825896524032,
+        "additive_q_hat": 3.0997805348363006,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8366472927500764,
+        "coverage_pooled_log_cqr": 0.7996329152646069,
+        "coverage_mondrian_log_cqr": 0.7825022942795962
+      },
+      {
+        "draw": 5,
+        "seed": 20261133,
+        "fold": 1,
+        "log_q_hat": 0.4392792760265012,
+        "additive_q_hat": 3.9424233656831653,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8348623853211009,
+        "coverage_pooled_log_cqr": 0.8229357798165138,
+        "coverage_mondrian_log_cqr": 0.8281345565749235
+      },
+      {
+        "draw": 5,
+        "seed": 20261133,
+        "fold": 2,
+        "log_q_hat": 0.22388155729356995,
+        "additive_q_hat": 1.751281348660111,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7689728741237427,
+        "coverage_pooled_log_cqr": 0.7802499238037184,
+        "coverage_mondrian_log_cqr": 0.7802499238037184
+      },
+      {
+        "draw": 5,
+        "seed": 20261133,
+        "fold": 3,
+        "log_q_hat": 0.5678031028146632,
+        "additive_q_hat": 4.456460400537004,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.863941427699817,
+        "coverage_pooled_log_cqr": 0.8730933496034167,
+        "coverage_mondrian_log_cqr": 0.8764490543014033
+      },
+      {
+        "draw": 5,
+        "seed": 20261133,
+        "fold": 4,
+        "log_q_hat": 0.006486857578916538,
+        "additive_q_hat": 0.01957768770867574,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7496178538673188,
+        "coverage_pooled_log_cqr": 0.7514521553041883,
+        "coverage_mondrian_log_cqr": 0.7511464383980434
+      },
+      {
+        "draw": 5,
+        "seed": 20261133,
+        "fold": 5,
+        "log_q_hat": 0.23004706698701827,
+        "additive_q_hat": 2.1421694648896157,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8045273784031814,
+        "coverage_pooled_log_cqr": 0.7846436219027225,
+        "coverage_mondrian_log_cqr": 0.7598654022636891
+      },
+      {
+        "draw": 6,
+        "seed": 20261134,
+        "fold": 1,
+        "log_q_hat": 0.38720649019606784,
+        "additive_q_hat": 2.364878073697213,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7703363914373089,
+        "coverage_pooled_log_cqr": 0.7782874617737003,
+        "coverage_mondrian_log_cqr": 0.7752293577981652
+      },
+      {
+        "draw": 6,
+        "seed": 20261134,
+        "fold": 2,
+        "log_q_hat": 0.12358926900681792,
+        "additive_q_hat": 1.2118263154084445,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7601341054556537,
+        "coverage_pooled_log_cqr": 0.7570862541907954,
+        "coverage_mondrian_log_cqr": 0.7586101798232247
+      },
+      {
+        "draw": 6,
+        "seed": 20261134,
+        "fold": 3,
+        "log_q_hat": 0.1874128090266256,
+        "additive_q_hat": 1.8059155464975447,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8007931665649787,
+        "coverage_pooled_log_cqr": 0.7693715680292862,
+        "coverage_mondrian_log_cqr": 0.7763880414887127
+      },
+      {
+        "draw": 6,
+        "seed": 20261134,
+        "fold": 4,
+        "log_q_hat": 0.38024748394290636,
+        "additive_q_hat": 2.183025076726828,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7957811066952002,
+        "coverage_pooled_log_cqr": 0.837052889024763,
+        "coverage_mondrian_log_cqr": 0.8184041577499236
+      },
+      {
+        "draw": 6,
+        "seed": 20261134,
+        "fold": 5,
+        "log_q_hat": 0.22105487677703906,
+        "additive_q_hat": 1.5664063102319954,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7840318140104008,
+        "coverage_pooled_log_cqr": 0.7739369837870909,
+        "coverage_mondrian_log_cqr": 0.7773019271948608
+      },
+      {
+        "draw": 7,
+        "seed": 20261135,
+        "fold": 1,
+        "log_q_hat": 0.3598817532264733,
+        "additive_q_hat": 3.3506501080154756,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8107033639143731,
+        "coverage_pooled_log_cqr": 0.7871559633027523,
+        "coverage_mondrian_log_cqr": 0.7908256880733945
+      },
+      {
+        "draw": 7,
+        "seed": 20261135,
+        "fold": 2,
+        "log_q_hat": 0.2390201218433443,
+        "additive_q_hat": 1.935025407547359,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7912221883572081,
+        "coverage_pooled_log_cqr": 0.8024992380371838,
+        "coverage_mondrian_log_cqr": 0.8049375190490704
+      },
+      {
+        "draw": 7,
+        "seed": 20261135,
+        "fold": 3,
+        "log_q_hat": 0.07565138391537962,
+        "additive_q_hat": 0.65627112651031,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7876754118364857,
+        "coverage_pooled_log_cqr": 0.7754728492983527,
+        "coverage_mondrian_log_cqr": 0.7745576571079926
+      },
+      {
+        "draw": 7,
+        "seed": 20261135,
+        "fold": 4,
+        "log_q_hat": 0.22723684364526564,
+        "additive_q_hat": 1.461280648597464,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8064811984102721,
+        "coverage_pooled_log_cqr": 0.8171812901253439,
+        "coverage_mondrian_log_cqr": 0.823907062060532
+      },
+      {
+        "draw": 7,
+        "seed": 20261135,
+        "fold": 5,
+        "log_q_hat": 0.07809781821484474,
+        "additive_q_hat": 0.7180161205750153,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7641480575099419,
+        "coverage_pooled_log_cqr": 0.7503823799327012,
+        "coverage_mondrian_log_cqr": 0.7519118996635057
+      },
+      {
+        "draw": 8,
+        "seed": 20261136,
+        "fold": 1,
+        "log_q_hat": 0.44756390273107716,
+        "additive_q_hat": 3.801806000310373,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8226299694189603,
+        "coverage_pooled_log_cqr": 0.8143730886850153,
+        "coverage_mondrian_log_cqr": 0.8159021406727829
+      },
+      {
+        "draw": 8,
+        "seed": 20261136,
+        "fold": 2,
+        "log_q_hat": 0.4180201622411266,
+        "additive_q_hat": 2.79024251012458,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8028040231636696,
+        "coverage_pooled_log_cqr": 0.8369399573300823,
+        "coverage_mondrian_log_cqr": 0.8345016763181957
+      },
+      {
+        "draw": 8,
+        "seed": 20261136,
+        "fold": 3,
+        "log_q_hat": 0.2434918767350971,
+        "additive_q_hat": 2.2229352825701376,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.825503355704698,
+        "coverage_pooled_log_cqr": 0.8032336790726052,
+        "coverage_mondrian_log_cqr": 0.8041488712629652
+      },
+      {
+        "draw": 8,
+        "seed": 20261136,
+        "fold": 4,
+        "log_q_hat": 0.1989803583080294,
+        "additive_q_hat": 1.0346655352543035,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7752980739834913,
+        "coverage_pooled_log_cqr": 0.8028125955365332,
+        "coverage_mondrian_log_cqr": 0.7970039743197799
+      },
+      {
+        "draw": 8,
+        "seed": 20261136,
+        "fold": 5,
+        "log_q_hat": 0.4473339862461212,
+        "additive_q_hat": 6.4276694169582385,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8785561333741205,
+        "coverage_pooled_log_cqr": 0.8173753441419395,
+        "coverage_mondrian_log_cqr": 0.8020801468338942
+      },
+      {
+        "draw": 9,
+        "seed": 20261137,
+        "fold": 1,
+        "log_q_hat": 0.23144401699929995,
+        "additive_q_hat": 1.6752636679042894,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.763302752293578,
+        "coverage_pooled_log_cqr": 0.7605504587155963,
+        "coverage_mondrian_log_cqr": 0.753822629969419
+      },
+      {
+        "draw": 9,
+        "seed": 20261137,
+        "fold": 2,
+        "log_q_hat": 0.3341886292298063,
+        "additive_q_hat": 2.021466251127002,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7936604693690947,
+        "coverage_pooled_log_cqr": 0.8277964035355074,
+        "coverage_mondrian_log_cqr": 0.8284059737884791
+      },
+      {
+        "draw": 9,
+        "seed": 20261137,
+        "fold": 3,
+        "log_q_hat": 0.3762986181029595,
+        "additive_q_hat": 3.150379513942955,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8456375838926175,
+        "coverage_pooled_log_cqr": 0.839536302623551,
+        "coverage_mondrian_log_cqr": 0.8438071995118975
+      },
+      {
+        "draw": 9,
+        "seed": 20261137,
+        "fold": 4,
+        "log_q_hat": 0.4079107438983782,
+        "additive_q_hat": 2.1425582503254343,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8180984408437787,
+        "coverage_pooled_log_cqr": 0.8572302048303271,
+        "coverage_mondrian_log_cqr": 0.8599816569856313
+      },
+      {
+        "draw": 9,
+        "seed": 20261137,
+        "fold": 5,
+        "log_q_hat": 0.30177363585333183,
+        "additive_q_hat": 2.0852855257439025,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7990211073722852,
+        "coverage_pooled_log_cqr": 0.7895380850412971,
+        "coverage_mondrian_log_cqr": 0.7883144692566534
+      },
+      {
+        "draw": 10,
+        "seed": 20261138,
+        "fold": 1,
+        "log_q_hat": 0.32636557422208856,
+        "additive_q_hat": 1.9505723787649973,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8027522935779816,
+        "coverage_pooled_log_cqr": 0.8036697247706422,
+        "coverage_mondrian_log_cqr": 0.808868501529052
+      },
+      {
+        "draw": 10,
+        "seed": 20261138,
+        "fold": 2,
+        "log_q_hat": 0.25489650395971264,
+        "additive_q_hat": 1.520167924637943,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7668393782383419,
+        "coverage_pooled_log_cqr": 0.7918317586101798,
+        "coverage_mondrian_log_cqr": 0.7900030478512649
+      },
+      {
+        "draw": 10,
+        "seed": 20261138,
+        "fold": 3,
+        "log_q_hat": 0.2416070778824958,
+        "additive_q_hat": 2.084334391850799,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8197071384990848,
+        "coverage_pooled_log_cqr": 0.8065893837705919,
+        "coverage_mondrian_log_cqr": 0.8108602806589383
+      },
+      {
+        "draw": 10,
+        "seed": 20261138,
+        "fold": 4,
+        "log_q_hat": 0.3085243431335989,
+        "additive_q_hat": 1.7078560217762924,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8003668602873739,
+        "coverage_pooled_log_cqr": 0.8346071537756038,
+        "coverage_mondrian_log_cqr": 0.8379700397431978
+      },
+      {
+        "draw": 10,
+        "seed": 20261138,
+        "fold": 5,
+        "log_q_hat": 0.2914376236609486,
+        "additive_q_hat": 1.7927197231912535,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7708779443254818,
+        "coverage_pooled_log_cqr": 0.7665952890792291,
+        "coverage_mondrian_log_cqr": 0.7589476904252065
+      },
+      {
+        "draw": 11,
+        "seed": 20261139,
+        "fold": 1,
+        "log_q_hat": 0.4039814614473034,
+        "additive_q_hat": 2.7628159450331538,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8146788990825689,
+        "coverage_pooled_log_cqr": 0.808256880733945,
+        "coverage_mondrian_log_cqr": 0.8033639143730887
+      },
+      {
+        "draw": 11,
+        "seed": 20261139,
+        "fold": 2,
+        "log_q_hat": 0.41500938475090354,
+        "additive_q_hat": 2.5754469602348475,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7683633038707711,
+        "coverage_pooled_log_cqr": 0.8140810728436453,
+        "coverage_mondrian_log_cqr": 0.8183480646144469
+      },
+      {
+        "draw": 11,
+        "seed": 20261139,
+        "fold": 3,
+        "log_q_hat": 0.3681507524430474,
+        "additive_q_hat": 2.035263320703331,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8364856619890177,
+        "coverage_pooled_log_cqr": 0.8374008541793777,
+        "coverage_mondrian_log_cqr": 0.8355704697986577
+      },
+      {
+        "draw": 11,
+        "seed": 20261139,
+        "fold": 4,
+        "log_q_hat": 0.29685216817131277,
+        "additive_q_hat": 5.788232539175027,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8532558850504433,
+        "coverage_pooled_log_cqr": 0.8190155915622134,
+        "coverage_mondrian_log_cqr": 0.8284928156527056
+      },
+      {
+        "draw": 11,
+        "seed": 20261139,
+        "fold": 5,
+        "log_q_hat": 0.2798875252042822,
+        "additive_q_hat": 1.9371046006877286,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7828081982257571,
+        "coverage_pooled_log_cqr": 0.7785255429795044,
+        "coverage_mondrian_log_cqr": 0.7592535943713674
+      },
+      {
+        "draw": 12,
+        "seed": 20261140,
+        "fold": 1,
+        "log_q_hat": 0.32451997551014955,
+        "additive_q_hat": 1.7032521859689567,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7660550458715596,
+        "coverage_pooled_log_cqr": 0.7785932721712538,
+        "coverage_mondrian_log_cqr": 0.7819571865443425
+      },
+      {
+        "draw": 12,
+        "seed": 20261140,
+        "fold": 2,
+        "log_q_hat": 0.4158390041137263,
+        "additive_q_hat": 2.0108621645770626,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7811642791831759,
+        "coverage_pooled_log_cqr": 0.8399878085949406,
+        "coverage_mondrian_log_cqr": 0.8360256019506248
+      },
+      {
+        "draw": 12,
+        "seed": 20261140,
+        "fold": 3,
+        "log_q_hat": 0.29685840503949645,
+        "additive_q_hat": 1.8658737875008207,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8428920073215376,
+        "coverage_pooled_log_cqr": 0.8270286760219646,
+        "coverage_mondrian_log_cqr": 0.8282489322757779
+      },
+      {
+        "draw": 12,
+        "seed": 20261140,
+        "fold": 4,
+        "log_q_hat": 0.32972711006774014,
+        "additive_q_hat": 1.8277379275747734,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8018954448180985,
+        "coverage_pooled_log_cqr": 0.8294099663711403,
+        "coverage_mondrian_log_cqr": 0.8294099663711403
+      },
+      {
+        "draw": 12,
+        "seed": 20261140,
+        "fold": 5,
+        "log_q_hat": 0.2665385407402949,
+        "additive_q_hat": 2.5117945799039596,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8345059651269502,
+        "coverage_pooled_log_cqr": 0.7904557968797797,
+        "coverage_mondrian_log_cqr": 0.7968797797491588
+      },
+      {
+        "draw": 13,
+        "seed": 20261141,
+        "fold": 1,
+        "log_q_hat": 0.31118579428771564,
+        "additive_q_hat": 1.9181998696887703,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7795107033639144,
+        "coverage_pooled_log_cqr": 0.7837920489296636,
+        "coverage_mondrian_log_cqr": 0.7932721712538227
+      },
+      {
+        "draw": 13,
+        "seed": 20261141,
+        "fold": 2,
+        "log_q_hat": 0.40538467037746195,
+        "additive_q_hat": 2.6647486226027226,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8095092959463578,
+        "coverage_pooled_log_cqr": 0.846388296251143,
+        "coverage_mondrian_log_cqr": 0.8454739408716855
+      },
+      {
+        "draw": 13,
+        "seed": 20261141,
+        "fold": 3,
+        "log_q_hat": 0.045606055058565076,
+        "additive_q_hat": 0.4225920029668586,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7815741305674192,
+        "coverage_pooled_log_cqr": 0.7684563758389261,
+        "coverage_mondrian_log_cqr": 0.7629652226967664
+      },
+      {
+        "draw": 13,
+        "seed": 20261141,
+        "fold": 4,
+        "log_q_hat": 0.3975533760326595,
+        "additive_q_hat": 3.3383602447999188,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8141241210638949,
+        "coverage_pooled_log_cqr": 0.8297156832772853,
+        "coverage_mondrian_log_cqr": 0.83063283399572
+      },
+      {
+        "draw": 13,
+        "seed": 20261141,
+        "fold": 5,
+        "log_q_hat": 0.3798292272833286,
+        "additive_q_hat": 2.9819273916054154,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8262465585806057,
+        "coverage_pooled_log_cqr": 0.7916794126644233,
+        "coverage_mondrian_log_cqr": 0.7815845824411135
+      },
+      {
+        "draw": 14,
+        "seed": 20261142,
+        "fold": 1,
+        "log_q_hat": 0.2954083986438909,
+        "additive_q_hat": 2.3109612835968285,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8122324159021407,
+        "coverage_pooled_log_cqr": 0.7981651376146789,
+        "coverage_mondrian_log_cqr": 0.8018348623853211
+      },
+      {
+        "draw": 14,
+        "seed": 20261142,
+        "fold": 2,
+        "log_q_hat": 0.31561400694223574,
+        "additive_q_hat": 1.8539199760738914,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7772020725388601,
+        "coverage_pooled_log_cqr": 0.8113380067052728,
+        "coverage_mondrian_log_cqr": 0.8043279487960987
+      },
+      {
+        "draw": 14,
+        "seed": 20261142,
+        "fold": 3,
+        "log_q_hat": 0.32134347335781754,
+        "additive_q_hat": 1.895292795109338,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8291641244661379,
+        "coverage_pooled_log_cqr": 0.8175716900549115,
+        "coverage_mondrian_log_cqr": 0.8221476510067114
+      },
+      {
+        "draw": 14,
+        "seed": 20261142,
+        "fold": 4,
+        "log_q_hat": 0.350992665116868,
+        "additive_q_hat": 3.0765937260460845,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8275756649342708,
+        "coverage_pooled_log_cqr": 0.8419443595230817,
+        "coverage_mondrian_log_cqr": 0.8343014368694589
+      },
+      {
+        "draw": 14,
+        "seed": 20261142,
+        "fold": 5,
+        "log_q_hat": 0.21221188631704166,
+        "additive_q_hat": 1.9015407985495116,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8106454573263995,
+        "coverage_pooled_log_cqr": 0.7797491587641481,
+        "coverage_mondrian_log_cqr": 0.7565004588559192
+      },
+      {
+        "draw": 15,
+        "seed": 20261143,
+        "fold": 1,
+        "log_q_hat": 0.3419754798746901,
+        "additive_q_hat": 2.204188477037743,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7513761467889908,
+        "coverage_pooled_log_cqr": 0.7562691131498471,
+        "coverage_mondrian_log_cqr": 0.7599388379204893
+      },
+      {
+        "draw": 15,
+        "seed": 20261143,
+        "fold": 2,
+        "log_q_hat": 0.4563079201576885,
+        "additive_q_hat": 4.053157711977162,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8311490399268515,
+        "coverage_pooled_log_cqr": 0.8537031392868029,
+        "coverage_mondrian_log_cqr": 0.8546174946662602
+      },
+      {
+        "draw": 15,
+        "seed": 20261143,
+        "fold": 3,
+        "log_q_hat": 0.34719931906010615,
+        "additive_q_hat": 2.4140740761389807,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8367907260524711,
+        "coverage_pooled_log_cqr": 0.8184868822452716,
+        "coverage_mondrian_log_cqr": 0.8044539353264185
+      },
+      {
+        "draw": 15,
+        "seed": 20261143,
+        "fold": 4,
+        "log_q_hat": 0.2139081915605292,
+        "additive_q_hat": 1.4952030651555024,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7893610516661571,
+        "coverage_pooled_log_cqr": 0.8025068786303883,
+        "coverage_mondrian_log_cqr": 0.806786915316417
+      },
+      {
+        "draw": 15,
+        "seed": 20261143,
+        "fold": 5,
+        "log_q_hat": 0.34744597796858834,
+        "additive_q_hat": 3.3189256667626665,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8482716427041909,
+        "coverage_pooled_log_cqr": 0.7938207402875497,
+        "coverage_mondrian_log_cqr": 0.7950443560721934
+      },
+      {
+        "draw": 16,
+        "seed": 20261144,
+        "fold": 1,
+        "log_q_hat": 0.28461482898173385,
+        "additive_q_hat": 2.5559130676221358,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8085626911314985,
+        "coverage_pooled_log_cqr": 0.7871559633027523,
+        "coverage_mondrian_log_cqr": 0.7837920489296636
+      },
+      {
+        "draw": 16,
+        "seed": 20261144,
+        "fold": 2,
+        "log_q_hat": 0.367404592584764,
+        "additive_q_hat": 2.515319400088238,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7671441633648278,
+        "coverage_pooled_log_cqr": 0.7979274611398963,
+        "coverage_mondrian_log_cqr": 0.8021944529106979
+      },
+      {
+        "draw": 16,
+        "seed": 20261144,
+        "fold": 3,
+        "log_q_hat": 0.16623715623584712,
+        "additive_q_hat": 1.1387419366669604,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7821842586943258,
+        "coverage_pooled_log_cqr": 0.7785234899328859,
+        "coverage_mondrian_log_cqr": 0.775777913361806
+      },
+      {
+        "draw": 16,
+        "seed": 20261144,
+        "fold": 4,
+        "log_q_hat": 0.3025872797174447,
+        "additive_q_hat": 2.3014877971986287,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8083154998471416,
+        "coverage_pooled_log_cqr": 0.8187098746560685,
+        "coverage_mondrian_log_cqr": 0.8156527055946193
+      },
+      {
+        "draw": 16,
+        "seed": 20261144,
+        "fold": 5,
+        "log_q_hat": 0.27348552073405075,
+        "additive_q_hat": 2.222436603547383,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8042214744570205,
+        "coverage_pooled_log_cqr": 0.767207096971551,
+        "coverage_mondrian_log_cqr": 0.7748546956255735
+      },
+      {
+        "draw": 17,
+        "seed": 20261145,
+        "fold": 1,
+        "log_q_hat": 0.33393763421410516,
+        "additive_q_hat": 4.055079554911886,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8642201834862385,
+        "coverage_pooled_log_cqr": 0.8110091743119267,
+        "coverage_mondrian_log_cqr": 0.8204892966360856
+      },
+      {
+        "draw": 17,
+        "seed": 20261145,
+        "fold": 2,
+        "log_q_hat": 0.36689852843057924,
+        "additive_q_hat": 3.2079454112396277,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7964035355074672,
+        "coverage_pooled_log_cqr": 0.821395915879305,
+        "coverage_mondrian_log_cqr": 0.8125571472112161
+      },
+      {
+        "draw": 17,
+        "seed": 20261145,
+        "fold": 3,
+        "log_q_hat": 0.37637344953143836,
+        "additive_q_hat": 3.881185116790018,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8654667480170836,
+        "coverage_pooled_log_cqr": 0.8392312385600976,
+        "coverage_mondrian_log_cqr": 0.8053691275167785
+      },
+      {
+        "draw": 17,
+        "seed": 20261145,
+        "fold": 4,
+        "log_q_hat": 0.042053387482140714,
+        "additive_q_hat": 0.3247051385370625,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7768266585142158,
+        "coverage_pooled_log_cqr": 0.7808009782940997,
+        "coverage_mondrian_log_cqr": 0.7756037908896362
+      },
+      {
+        "draw": 17,
+        "seed": 20261145,
+        "fold": 5,
+        "log_q_hat": 0.29616225756355985,
+        "additive_q_hat": 2.129108441990752,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8005506271030897,
+        "coverage_pooled_log_cqr": 0.7837259100642399,
+        "coverage_mondrian_log_cqr": 0.7742428877332518
+      },
+      {
+        "draw": 18,
+        "seed": 20261146,
+        "fold": 1,
+        "log_q_hat": 0.24394862951029683,
+        "additive_q_hat": 1.776619989355586,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7859327217125383,
+        "coverage_pooled_log_cqr": 0.7865443425076453,
+        "coverage_mondrian_log_cqr": 0.7675840978593272
+      },
+      {
+        "draw": 18,
+        "seed": 20261146,
+        "fold": 2,
+        "log_q_hat": 0.2962003250990435,
+        "additive_q_hat": 1.9836729110330058,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7790307832977751,
+        "coverage_pooled_log_cqr": 0.8070710149344712,
+        "coverage_mondrian_log_cqr": 0.8067662298079854
+      },
+      {
+        "draw": 18,
+        "seed": 20261146,
+        "fold": 3,
+        "log_q_hat": 0.3942598882309998,
+        "additive_q_hat": 2.7057715408127407,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.850823672971324,
+        "coverage_pooled_log_cqr": 0.8380109823062843,
+        "coverage_mondrian_log_cqr": 0.8166564978645515
+      },
+      {
+        "draw": 18,
+        "seed": 20261146,
+        "fold": 4,
+        "log_q_hat": 0.3445926793429157,
+        "additive_q_hat": 2.712656499443817,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.823601345154387,
+        "coverage_pooled_log_cqr": 0.8248242127789667,
+        "coverage_mondrian_log_cqr": 0.8113726689085906
+      },
+      {
+        "draw": 18,
+        "seed": 20261146,
+        "fold": 5,
+        "log_q_hat": 0.30123161169659607,
+        "additive_q_hat": 2.534450785029918,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.818598959926583,
+        "coverage_pooled_log_cqr": 0.7870908534720098,
+        "coverage_mondrian_log_cqr": 0.7855613337412053
+      },
+      {
+        "draw": 19,
+        "seed": 20261147,
+        "fold": 1,
+        "log_q_hat": 0.2885361155385391,
+        "additive_q_hat": 1.759979379535471,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7987767584097859,
+        "coverage_pooled_log_cqr": 0.7978593272171254,
+        "coverage_mondrian_log_cqr": 0.7914373088685015
+      },
+      {
+        "draw": 19,
+        "seed": 20261147,
+        "fold": 2,
+        "log_q_hat": 0.31435821531141706,
+        "additive_q_hat": 1.603406874960184,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.7799451386772326,
+        "coverage_pooled_log_cqr": 0.8201767753733618,
+        "coverage_mondrian_log_cqr": 0.8070710149344712
+      },
+      {
+        "draw": 19,
+        "seed": 20261147,
+        "fold": 3,
+        "log_q_hat": 0.3313357950936995,
+        "additive_q_hat": 2.2242714843790523,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.8203172666259915,
+        "coverage_pooled_log_cqr": 0.8212324588163514,
+        "coverage_mondrian_log_cqr": 0.8120805369127517
+      },
+      {
+        "draw": 19,
+        "seed": 20261147,
+        "fold": 4,
+        "log_q_hat": 0.32339795009969075,
+        "additive_q_hat": 3.1605865798562007,
+        "n_calibration_hospitals": 40,
+        "coverage_additive_cqr": 0.8297156832772853,
+        "coverage_pooled_log_cqr": 0.8303271170895751,
+        "coverage_mondrian_log_cqr": 0.8287985325588505
+      },
+      {
+        "draw": 19,
+        "seed": 20261147,
+        "fold": 5,
+        "log_q_hat": 0.16444649230622232,
+        "additive_q_hat": 1.3207613745217746,
+        "n_calibration_hospitals": 39,
+        "coverage_additive_cqr": 0.7849495258488834,
+        "coverage_pooled_log_cqr": 0.7577240746405629,
+        "coverage_mondrian_log_cqr": 0.7473233404710921
+      }
+    ],
+    "per_fold_log_q_hat_range_over_draws": {
+      "1": {
+        "min": 0.15963837657437652,
+        "max": 0.44756390273107716,
+        "mean": 0.32416510681042654
+      },
+      "2": {
+        "min": 0.12358926900681792,
+        "max": 0.4563079201576885,
+        "mean": 0.3355703123345112
+      },
+      "3": {
+        "min": 0.045606055058565076,
+        "max": 0.5678031028146632,
+        "mean": 0.2686495544932251
+      },
+      "4": {
+        "min": 0.006486857578916538,
+        "max": 0.43485986432439994,
+        "mean": 0.2785951717596091
+      },
+      "5": {
+        "min": 0.05337172204249341,
+        "max": 0.4473339862461212,
+        "mean": 0.2728546303539221
+      }
+    },
+    "corr_log_q_hat_vs_fold_coverage_pooled": {
+      "all_pairs": 0.7072427829207192,
+      "by_fold_over_draws": {
+        "1": 0.625283262661171,
+        "2": 0.7710180305746582,
+        "3": 0.9569956291867643,
+        "4": 0.9429103755017043,
+        "5": 0.88994940785219
+      }
+    },
+    "control": {
+      "design": "random split of the VISITS of the calibration hospitals into two halves (seed 20261128); calibrate on one half, test on the other, both directions",
+      "coverage": {
+        "additive_cqr": 0.7990760739140869,
+        "pooled_log_cqr": 0.800755939524838,
+        "mondrian_log_cqr": 0.8030957523398128
+      },
+      "n_test_rows": 16668,
+      "lowest_coverage": 0.7990760739140869,
+      "cutoff": 0.78,
+      "below_cutoff": false,
+      "per_fold": [
+        {
+          "fold": 1,
+          "n_calibration_hospital_rows": 3530,
+          "first_half_calibrates": {
+            "n_calibrate": 1765,
+            "n_test": 1765,
+            "log_q_hat": 0.13772433190653133,
+            "coverage_additive_cqr": 0.7898016997167139,
+            "coverage_pooled_log_cqr": 0.7932011331444759,
+            "coverage_mondrian_log_cqr": 0.7886685552407932
+          },
+          "second_half_calibrates": {
+            "n_calibrate": 1765,
+            "n_test": 1765,
+            "log_q_hat": 0.17000155591581123,
+            "coverage_additive_cqr": 0.8084985835694051,
+            "coverage_pooled_log_cqr": 0.8096317280453258,
+            "coverage_mondrian_log_cqr": 0.8073654390934845
+          }
+        },
+        {
+          "fold": 2,
+          "n_calibration_hospital_rows": 3198,
+          "first_half_calibrates": {
+            "n_calibrate": 1599,
+            "n_test": 1599,
+            "log_q_hat": 0.32394177075694985,
+            "coverage_additive_cqr": 0.797373358348968,
+            "coverage_pooled_log_cqr": 0.7979987492182614,
+            "coverage_mondrian_log_cqr": 0.8055034396497811
+          },
+          "second_half_calibrates": {
+            "n_calibrate": 1599,
+            "n_test": 1599,
+            "log_q_hat": 0.34397423332114885,
+            "coverage_additive_cqr": 0.8036272670419012,
+            "coverage_pooled_log_cqr": 0.8048780487804879,
+            "coverage_mondrian_log_cqr": 0.815509693558474
+          }
+        },
+        {
+          "fold": 3,
+          "n_calibration_hospital_rows": 3276,
+          "first_half_calibrates": {
+            "n_calibrate": 1638,
+            "n_test": 1638,
+            "log_q_hat": 0.3255223588665077,
+            "coverage_additive_cqr": 0.8125763125763126,
+            "coverage_pooled_log_cqr": 0.815018315018315,
+            "coverage_mondrian_log_cqr": 0.8095238095238095
+          },
+          "second_half_calibrates": {
+            "n_calibrate": 1638,
+            "n_test": 1638,
+            "log_q_hat": 0.2776004726945991,
+            "coverage_additive_cqr": 0.7893772893772893,
+            "coverage_pooled_log_cqr": 0.7936507936507936,
+            "coverage_mondrian_log_cqr": 0.7973137973137974
+          }
+        },
+        {
+          "fold": 4,
+          "n_calibration_hospital_rows": 3208,
+          "first_half_calibrates": {
+            "n_calibrate": 1604,
+            "n_test": 1604,
+            "log_q_hat": 0.1816745770203596,
+            "coverage_additive_cqr": 0.7899002493765586,
+            "coverage_pooled_log_cqr": 0.7961346633416458,
+            "coverage_mondrian_log_cqr": 0.7992518703241895
+          },
+          "second_half_calibrates": {
+            "n_calibrate": 1604,
+            "n_test": 1604,
+            "log_q_hat": 0.19845161291293056,
+            "coverage_additive_cqr": 0.8054862842892768,
+            "coverage_pooled_log_cqr": 0.8036159600997507,
+            "coverage_mondrian_log_cqr": 0.8036159600997507
+          }
+        },
+        {
+          "fold": 5,
+          "n_calibration_hospital_rows": 3456,
+          "first_half_calibrates": {
+            "n_calibrate": 1728,
+            "n_test": 1728,
+            "log_q_hat": -0.05084556024870679,
+            "coverage_additive_cqr": 0.7511574074074074,
+            "coverage_pooled_log_cqr": 0.7471064814814815,
+            "coverage_mondrian_log_cqr": 0.7546296296296297
+          },
+          "second_half_calibrates": {
+            "n_calibrate": 1728,
+            "n_test": 1728,
+            "log_q_hat": 0.14014242461233906,
+            "coverage_additive_cqr": 0.8431712962962963,
+            "coverage_pooled_log_cqr": 0.8466435185185185,
+            "coverage_mondrian_log_cqr": 0.8506944444444444
+          }
+        }
+      ],
+      "reading": "a control coverage below 0.78 counts as 'below 0.80' (code defect); diagnostic only"
+    },
+    "reading_rule": {
+      "outcome": "MEAN_NEAR_080_WIDE_SPREAD",
+      "meaning": "mean over draws near 0.80 with wide spread: the 25% design was the cause",
+      "cutoffs": {
+        "control_below": 0.78,
+        "mean_near_080_at_least": 0.7875,
+        "wide_spread_sd_at_least": 0.01,
+        "note": "diagnostic only: these cut-offs read the S2-diag; they are not acceptance thresholds and no criterion of 7.4 uses them"
+      },
+      "applied_to": "pooled LogCQR marginal coverage over draws",
+      "control_lowest_coverage": 0.7990760739140869,
+      "mean": 0.802535280102633,
+      "sd": 0.012206557870289639,
+      "mean_near_080": true,
+      "wide_spread": true
+    },
+    "draw0_matches_registered_seed": true
+  },
+  "consistency_with_v1": {
+    "raw": {
+      "v1_marginal_coverage": 0.7106115217789725,
+      "v2_marginal_coverage": 0.7106115217789725,
+      "equal": true
+    },
+    "additive_cqr": {
+      "v1_marginal_coverage": 0.7726800659783738,
+      "v2_marginal_coverage": 0.7726800659783738,
+      "equal": true
+    },
+    "pooled_log_cqr": {
+      "v1_marginal_coverage": 0.7719469729366485,
+      "v2_marginal_coverage": 0.7719469729366485,
+      "equal": true
+    },
+    "mondrian_log_cqr": {
+      "v1_marginal_coverage": 0.7746960718431181,
+      "v2_marginal_coverage": 0.7746960718431181,
+      "equal": true
+    }
+  },
+  "notes": [
+    "Folds: GroupKFold by hospital; the seed fixes the calibration-hospital split, the inner folds and the bootstrap.",
+    "Hospital-cluster bootstrap intervals are CONDITIONAL ON THE FITTED CALIBRATION DRAW: they resample test hospitals only and understate the uncertainty that comes from which hospitals calibrated (Amendment V4-1 (vi)).",
+    "Section 7.4's reference values exclude the 39 V3 final hospitals and are NOT comparable with the 195-hospital numbers here (Amendment V4-1 (vi)).",
+    "Coverage by true-wait band is conditional on the outcome: it shows where misses sit, it is not a calibration test, and no conformal method can guarantee it (Barber et al.).",
+    "Metrics are unweighted (individual waits); no survey weights."
+  ]
+}

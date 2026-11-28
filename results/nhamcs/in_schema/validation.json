@@ -1,0 +1,20 @@
+{
+  "rows": 16369,
+  "default_check_issues": [
+    "wait_min: out_of_range - outside [0.5, 600] (769 rows)"
+  ],
+  "default_wait_out_of_range_rows": 769,
+  "wait_range_used": [
+    0,
+    1440
+  ],
+  "issues_with_dataset_range": [],
+  "waits_above_200": 509,
+  "waits_above_600": 52,
+  "waits_equal_0": 717,
+  "waits_below_0_5": 717,
+  "wait_max": 1440.0,
+  "label": "REAL US emergency-department waits; five input columns, department and wing are SYNTHETIC/proxy",
+  "valid_with_dataset_range": true,
+  "handling": "src/opd/data/schema.py is unchanged (HARD_RANGES wait = 0.5-600). This data set uses its own wait range [0, 1440] through opd.data.nhamcs_schema.validate_in_schema; zero-minute waits are real and kept."
+}

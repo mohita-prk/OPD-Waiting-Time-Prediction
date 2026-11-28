@@ -1,0 +1,70 @@
+{
+  "label": "REAL US emergency-department waits; five input columns, department and wing are SYNTHETIC/proxy",
+  "typo_rule": {
+    "threshold_min": 200,
+    "divisor": 10
+  },
+  "rows": 16369,
+  "waits_the_typo_rule_would_wrongly_change": 509,
+  "share_of_rows": 0.03109536318651109,
+  "all_changed_rows_are_real_waits_above_threshold": true,
+  "wait_summary_original": {
+    "mean": 39.17423177958336,
+    "median": 15.0,
+    "p99": 342.6399999999994,
+    "max": 1440.0
+  },
+  "wait_summary_after_typo_rule": {
+    "mean": 29.357804386340035,
+    "median": 15.0,
+    "p99": 174.0,
+    "max": 200.0
+  },
+  "largest_examples": [
+    {
+      "record_id": "N008661",
+      "original": 1440.0,
+      "after_rule": 144.0
+    },
+    {
+      "record_id": "N016525",
+      "original": 1173.0,
+      "after_rule": 117.3
+    },
+    {
+      "record_id": "N002990",
+      "original": 1156.0,
+      "after_rule": 115.6
+    },
+    {
+      "record_id": "N001508",
+      "original": 1140.0,
+      "after_rule": 114.0
+    },
+    {
+      "record_id": "N014292",
+      "original": 1062.0,
+      "after_rule": 106.2
+    }
+  ],
+  "steps_with_typo_rule": {
+    "rows_before": 16369,
+    "rows_after": 16369,
+    "units": 0,
+    "sentinels": 0,
+    "stuck": 0,
+    "target": 509,
+    "duplicates": 0
+  },
+  "steps_used_labelled_false": {
+    "rows_before": 16369,
+    "rows_after": 16369,
+    "units": 0,
+    "sentinels": 0,
+    "stuck": 0,
+    "duplicates": 0
+  },
+  "used": "labelled=False (no target-typo rule)",
+  "wait_unchanged_when_labelled_false": true,
+  "rows_unchanged_when_labelled_false": true
+}

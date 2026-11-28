@@ -1,0 +1,15 @@
+[
+  {
+    "time_utc": "2026-11-27T23:14:03+00:00",
+    "event": "dev_run",
+    "protocol_sha256": "f2ca570eea3eb023386295ef826f1d5ac481c75669bff1fc873e5b4b08863d72",
+    "selected": "ridge_log"
+  },
+  {
+    "time_utc": "2026-11-27T23:14:44+00:00",
+    "event": "final_test_run",
+    "protocol_sha256": "f2ca570eea3eb023386295ef826f1d5ac481c75669bff1fc873e5b4b08863d72",
+    "reason": "first and only planned run",
+    "selected": "ridge_log"
+  }
+]

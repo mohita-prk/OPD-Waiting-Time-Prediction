@@ -1,0 +1,47 @@
+{
+  "r": 0.6546527859653201,
+  "name": "r = tau^2 / sigma^2 (variance-component ratio of the unit log residuals)",
+  "frozen_for": "S5 and S7 (frozen: the unit offsets use this value from now on; it is not re-estimated)",
+  "development_data_statement": "r = tau^2/sigma^2 was estimated on NHAMCS 2019 development data only (out-of-fold log residuals of all 195 development hospitals); no 2020-2022 data and no synth_v2 data were read",
+  "label": "REAL DATA: US emergency departments, CDC NHAMCS 2019, development data (not an Indian outpatient clinic, not any specific hospital)",
+  "year": 2019,
+  "estimated_on": "the outer out-of-fold residuals of all development hospitals (each hospital's residuals come from a model that never saw that hospital)",
+  "components": {
+    "n_units": 195,
+    "n_residuals": 16369,
+    "n0": 83.87954034310518,
+    "msw": 1.1373729706264113,
+    "msb": 63.59276883899981,
+    "sigma2": 1.1373729706264113,
+    "tau2": 0.7445843839022322,
+    "r": 0.6546527859653201,
+    "rows_per_unit_median": 92.0,
+    "method": "one-way random effects, method of moments, unbalanced n0 correction, r floored at 0"
+  },
+  "per_fold_r": [
+    {
+      "fold": 1,
+      "r": 0.6868414949870345
+    },
+    {
+      "fold": 2,
+      "r": 0.6543805408816177
+    },
+    {
+      "fold": 3,
+      "r": 0.5493671029135427
+    },
+    {
+      "fold": 4,
+      "r": 0.733705030328592
+    },
+    {
+      "fold": 5,
+      "r": 0.561654888676531
+    }
+  ],
+  "per_fold_note": "each fold's r was estimated from that fold's training hospitals only and was used to replay that fold's test hospitals",
+  "created_utc": "2026-11-28T08:04:37+00:00",
+  "source": "src/opd/cli/v4_offset_replay.py",
+  "ledger_event": "shrinkage_r_frozen (appended after this file was written; it records this file's sha256)"
+}
