@@ -1,0 +1,69 @@
+{
+  "record": {
+    "bias_minutes": 0.0,
+    "estimate": 49.625705789537356,
+    "inputs": "{\"arrival_hour\": 10, \"avg_consult_min\": 12.0, \"department\": \"General\", \"distance_km\": 12.0, \"doctors_on_duty\": 4, \"lab_tests_pending\": 8, \"patients_ahead\": 40, \"visit_date\": \"2026-03-02\", \"wing\": \"New Wing\"}",
+    "model_kind": "hybrid",
+    "model_version": "test-1",
+    "p10": 42.47482401357465,
+    "p10_raw": 43.85777807566281,
+    "p50": 47.901787035590395,
+    "p50_raw": 47.901787035590395,
+    "p90": 54.79746205137824,
+    "p90_raw": 53.41450798929008,
+    "request_id": "golden-request-0001",
+    "wing": "New Wing"
+  },
+  "response": {
+    "baseline_minutes": 44.8,
+    "drivers": [
+      {
+        "factor": "Lab backlog",
+        "key": "lab",
+        "minutes": -5.14
+      },
+      {
+        "factor": "Wing",
+        "key": "wing",
+        "minutes": 4.9
+      },
+      {
+        "factor": "Queue pressure (patients ahead, doctors, consultation time)",
+        "key": "queue",
+        "minutes": 3.45
+      },
+      {
+        "factor": "Distance from the hospital",
+        "key": "distance",
+        "minutes": -0.23
+      },
+      {
+        "factor": "Time of day and calendar",
+        "key": "time",
+        "minutes": 0.06
+      },
+      {
+        "factor": "Department",
+        "key": "department",
+        "minutes": 0.05
+      },
+      {
+        "factor": "Safety margin (leans towards the longer wait)",
+        "key": "safety_margin",
+        "minutes": 1.72
+      }
+    ],
+    "estimate": 49.6,
+    "median": 47.9,
+    "model_kind": "hybrid",
+    "model_version": "test-1",
+    "range": {
+      "confidence": 0.8,
+      "high": 54.8,
+      "low": 42.5
+    },
+    "request_id": "golden-request-0001",
+    "status": "ready",
+    "warnings": []
+  }
+}
