@@ -1,0 +1,87 @@
+{
+  "artifact": "model.joblib",
+  "artifact_sha256": "9e51bbd570cff1f6d7cca61091c21292085c1395d96de4f9a71b4f3425daaada",
+  "calibration": "calibration_set.csv",
+  "calibration_sha256": "3ba6d8993997f5c29a419a2780e95a19cab7b83ce78d8692aafcc6a073a52f6a",
+  "config": {
+    "baseline_kind": "simple",
+    "gate_passed": true,
+    "held_out_rows": 159,
+    "hgb": {
+      "l2_regularization": 1.0,
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "max_leaf_nodes": 4,
+      "min_samples_leaf": 20
+    },
+    "linear_coefficients": {
+      "arrival_hour": 1.4182522271817388,
+      "avg_consult_min": 0.17923755038091893,
+      "department=Orthopaedics": 9.777216821257998,
+      "department=Paediatrics": -8.292541606039446,
+      "distance_km": 0.3647779671043563,
+      "doctors_on_duty": -3.104972998067634,
+      "intercept": 18.876179250187825,
+      "lab_tests_pending": 0.4228721824284909,
+      "patients_ahead": 0.8545194277682004,
+      "wing=Annexe": 1.415448772158338,
+      "wing=New Wing": 4.977946676714582
+    },
+    "linear_terms_dropped_by_sign_guard": [],
+    "train_rows": 1141,
+    "use_calendar": false
+  },
+  "created_at": "2026-11-28T13:05:29Z",
+  "data_sha256": "49acea512302c60bc668b22f5e671eb740196e7481795c4fff697e904f3862fe",
+  "environment": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "python": "3.12.13",
+    "sklearn": "1.9.1"
+  },
+  "exceedance": "exceedance.joblib",
+  "exceedance_sha256": "b122293a9ad46c38375d2d4aa2a1d08ef91081f98369d0820c2d6f3c1a085767",
+  "fallback": "fallback.joblib",
+  "fallback_calibration": "calibration_fallback.csv",
+  "fallback_sha256": "5b9c40eede9a19b5db9f86b22bea0d6c2942ec725bbe9ee9eeee51f3c9fd94d0",
+  "feature_ranges": {
+    "arrival_hour": [
+      8.0,
+      18.0
+    ],
+    "avg_consult_min": [
+      4.0,
+      20.0
+    ],
+    "distance_km": [
+      0.5,
+      40.0
+    ],
+    "doctors_on_duty": [
+      1.0,
+      10.0
+    ],
+    "lab_tests_pending": [
+      0.0,
+      40.0
+    ],
+    "patients_ahead": [
+      0.0,
+      113.0
+    ]
+  },
+  "gate_passed": true,
+  "kind": "hybrid",
+  "metrics": {
+    "bias": -2.5391912444965583,
+    "coverage": 0.6586538461538461,
+    "high_wait_mae": 37.153841667008464,
+    "mae": 6.289461626083971,
+    "mean_width_min": 11.86332729211673,
+    "pinball": 2.3032677745076247,
+    "rmse": 10.772380658580321,
+    "underestimation_rate": 0.0625
+  },
+  "version": "3.0.0"
+}
