@@ -1,0 +1,22 @@
+{
+  "target": "docker container (api + postgres)",
+  "requests_sequential": 400,
+  "sequential_ms": {
+    "mean": 54.0952360000847,
+    "p50": 52.430050001930795,
+    "p95": 65.43274499817925,
+    "p99": 76.12725899831274,
+    "max": 290.3365999991365
+  },
+  "sequential_errors": 0,
+  "concurrency": 8,
+  "concurrent_ms": {
+    "mean": 484.2263890000413,
+    "p50": 480.48055000072054,
+    "p95": 694.7906099998361,
+    "p99": 833.8693160005273,
+    "max": 948.6157999999705
+  },
+  "concurrent_errors": 0,
+  "throughput_rps": 16.139359365559276
+}

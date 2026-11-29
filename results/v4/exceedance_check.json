@@ -1,0 +1,933 @@
+{
+  "thresholds": {
+    "gt_60": {
+      "threshold_minutes": 60.0,
+      "configured": true,
+      "n": 16369,
+      "n_positive": 2821,
+      "base_rate": 0.17233795589223533,
+      "auc_raw": {
+        "value": 0.5663965202773454,
+        "ci_low": 0.5206238283016628,
+        "ci_high": 0.6106315251638272,
+        "n_resamples_used": 10000,
+        "n_unique_scores": 190
+      },
+      "auc_clamped": {
+        "value": 0.5768243038236467,
+        "ci_low": 0.5324121650351265,
+        "ci_high": 0.6198408382713668,
+        "n_resamples_used": 10000,
+        "n_unique_scores": 216
+      },
+      "brier": {
+        "raw": {
+          "mean": 0.1491131872169966,
+          "ci_low": 0.13095035849471104,
+          "ci_high": 0.167966097573005,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        },
+        "clamped": {
+          "mean": 0.14881917225008243,
+          "ci_low": 0.13056483268175784,
+          "ci_high": 0.16780445183277087,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        },
+        "reference_train_base_rate": {
+          "mean": 0.14281118121783545,
+          "ci_low": 0.12572367524527903,
+          "ci_high": 0.16076018818921967,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        }
+      },
+      "brier_skill_raw": {
+        "value": -0.0441282394376985,
+        "ci_low": -0.10927224065363084,
+        "ci_high": 0.007338351007035393
+      },
+      "brier_skill_clamped": {
+        "value": -0.04206947229911062,
+        "ci_low": -0.10752354517095974,
+        "ci_high": 0.009771584505461894
+      },
+      "clamp_changed_share": 0.15816482375221455,
+      "mean_predicted_raw": 0.18718196258975173,
+      "mean_predicted_clamped": 0.183560581540618,
+      "reliability_clamped": [
+        {
+          "decile": 1,
+          "n": 1637,
+          "mean_predicted": 0.0863995757767556,
+          "observed_rate": 0.1117898594990837,
+          "min_predicted": 0.0,
+          "max_predicted": 0.1
+        },
+        {
+          "decile": 2,
+          "n": 1637,
+          "mean_predicted": 0.09999999999999999,
+          "observed_rate": 0.14905314599877825,
+          "min_predicted": 0.1,
+          "max_predicted": 0.1
+        },
+        {
+          "decile": 3,
+          "n": 1637,
+          "mean_predicted": 0.11863849034847888,
+          "observed_rate": 0.14111178985949907,
+          "min_predicted": 0.1,
+          "max_predicted": 0.12113174182139694
+        },
+        {
+          "decile": 4,
+          "n": 1637,
+          "mean_predicted": 0.13363267543477841,
+          "observed_rate": 0.16982284667073916,
+          "min_predicted": 0.12113174182139694,
+          "max_predicted": 0.1408982521971463
+        },
+        {
+          "decile": 5,
+          "n": 1637,
+          "mean_predicted": 0.14407683973690927,
+          "observed_rate": 0.13622480146609653,
+          "min_predicted": 0.14241148170487528,
+          "max_predicted": 0.14736842105263157
+        },
+        {
+          "decile": 6,
+          "n": 1636,
+          "mean_predicted": 0.1702556308349205,
+          "observed_rate": 0.17298288508557458,
+          "min_predicted": 0.14736842105263157,
+          "max_predicted": 0.1906934306569343
+        },
+        {
+          "decile": 7,
+          "n": 1637,
+          "mean_predicted": 0.19069343065693428,
+          "observed_rate": 0.16982284667073916,
+          "min_predicted": 0.1906934306569343,
+          "max_predicted": 0.1906934306569343
+        },
+        {
+          "decile": 8,
+          "n": 1637,
+          "mean_predicted": 0.19937873994375788,
+          "observed_rate": 0.17898594990836897,
+          "min_predicted": 0.1906934306569343,
+          "max_predicted": 0.20512820512820512
+        },
+        {
+          "decile": 9,
+          "n": 1637,
+          "mean_predicted": 0.23968077116920244,
+          "observed_rate": 0.2217470983506414,
+          "min_predicted": 0.20512820512820512,
+          "max_predicted": 0.30736842105263157
+        },
+        {
+          "decile": 10,
+          "n": 1637,
+          "mean_predicted": 0.45284153386198334,
+          "observed_rate": 0.27183872938301773,
+          "min_predicted": 0.30736842105263157,
+          "max_predicted": 1.0
+        }
+      ],
+      "reliability_raw": [
+        {
+          "decile": 1,
+          "n": 1637,
+          "mean_predicted": 0.08879752534707407,
+          "observed_rate": 0.12583995113011606,
+          "min_predicted": 0.0,
+          "max_predicted": 0.12113174182139694
+        },
+        {
+          "decile": 2,
+          "n": 1637,
+          "mean_predicted": 0.12113174182139692,
+          "observed_rate": 0.18265119120342088,
+          "min_predicted": 0.12113174182139694,
+          "max_predicted": 0.12113174182139694
+        },
+        {
+          "decile": 3,
+          "n": 1637,
+          "mean_predicted": 0.1276151430017233,
+          "observed_rate": 0.13989004276114844,
+          "min_predicted": 0.12113174182139694,
+          "max_predicted": 0.13265306122448978
+        },
+        {
+          "decile": 4,
+          "n": 1637,
+          "mean_predicted": 0.14003007763759504,
+          "observed_rate": 0.13072693952351863,
+          "min_predicted": 0.13265306122448978,
+          "max_predicted": 0.14253048780487804
+        },
+        {
+          "decile": 5,
+          "n": 1637,
+          "mean_predicted": 0.14540697949027942,
+          "observed_rate": 0.14905314599877825,
+          "min_predicted": 0.14253048780487804,
+          "max_predicted": 0.1583710407239819
+        },
+        {
+          "decile": 6,
+          "n": 1636,
+          "mean_predicted": 0.17460912679071317,
+          "observed_rate": 0.171760391198044,
+          "min_predicted": 0.1583710407239819,
+          "max_predicted": 0.1906934306569343
+        },
+        {
+          "decile": 7,
+          "n": 1637,
+          "mean_predicted": 0.19069343065693428,
+          "observed_rate": 0.15271838729383017,
+          "min_predicted": 0.1906934306569343,
+          "max_predicted": 0.1906934306569343
+        },
+        {
+          "decile": 8,
+          "n": 1637,
+          "mean_predicted": 0.19901611089788532,
+          "observed_rate": 0.18509468540012217,
+          "min_predicted": 0.1906934306569343,
+          "max_predicted": 0.20512820512820512
+        },
+        {
+          "decile": 9,
+          "n": 1637,
+          "mean_predicted": 0.23294087095628832,
+          "observed_rate": 0.2235797189981674,
+          "min_predicted": 0.20512820512820512,
+          "max_predicted": 0.29411764705882354
+        },
+        {
+          "decile": 10,
+          "n": 1637,
+          "mean_predicted": 0.4515709388847996,
+          "observed_rate": 0.2620647525962126,
+          "min_predicted": 0.29411764705882354,
+          "max_predicted": 1.0
+        }
+      ]
+    },
+    "gt_120": {
+      "threshold_minutes": 120.0,
+      "configured": true,
+      "n": 16369,
+      "n_positive": 1245,
+      "base_rate": 0.07605840307899077,
+      "auc_raw": {
+        "value": 0.5918445801189418,
+        "ci_low": 0.541650951434895,
+        "ci_high": 0.6397933376539271,
+        "n_resamples_used": 10000,
+        "n_unique_scores": 121
+      },
+      "auc_clamped": {
+        "value": 0.5922195791895432,
+        "ci_low": 0.542361479557252,
+        "ci_high": 0.64033725083489,
+        "n_resamples_used": 10000,
+        "n_unique_scores": 134
+      },
+      "brier": {
+        "raw": {
+          "mean": 0.07188272383394484,
+          "ci_low": 0.05958212619359798,
+          "ci_high": 0.08491879820140052,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        },
+        "clamped": {
+          "mean": 0.07174806158191911,
+          "ci_low": 0.05938855938881155,
+          "ci_high": 0.08480217252085122,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        },
+        "reference_train_base_rate": {
+          "mean": 0.07033263106814981,
+          "ci_low": 0.057463197512036254,
+          "ci_high": 0.08404418514077247,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        }
+      },
+      "brier_skill_raw": {
+        "value": -0.022039453696721223,
+        "ci_low": -0.06949590290355734,
+        "ci_high": 0.017173704590053962
+      },
+      "brier_skill_clamped": {
+        "value": -0.020124805403594737,
+        "ci_low": -0.06570796245108101,
+        "ci_high": 0.017906539731763926
+      },
+      "clamp_changed_share": 0.05534852465025353,
+      "mean_predicted_raw": 0.08706989831980651,
+      "mean_predicted_clamped": 0.08555520546456984,
+      "reliability_clamped": [
+        {
+          "decile": 1,
+          "n": 1637,
+          "mean_predicted": 0.024246761386940888,
+          "observed_rate": 0.02687843616371411,
+          "min_predicted": 0.0,
+          "max_predicted": 0.03832752613240418
+        },
+        {
+          "decile": 2,
+          "n": 1637,
+          "mean_predicted": 0.04396776165848283,
+          "observed_rate": 0.064752596212584,
+          "min_predicted": 0.03832752613240418,
+          "max_predicted": 0.047186932849364795
+        },
+        {
+          "decile": 3,
+          "n": 1637,
+          "mean_predicted": 0.05167321314829194,
+          "observed_rate": 0.06841783750763591,
+          "min_predicted": 0.047186932849364795,
+          "max_predicted": 0.05466237942122187
+        },
+        {
+          "decile": 4,
+          "n": 1637,
+          "mean_predicted": 0.056912807145171586,
+          "observed_rate": 0.0824679291386683,
+          "min_predicted": 0.05466237942122187,
+          "max_predicted": 0.057971014492753624
+        },
+        {
+          "decile": 5,
+          "n": 1637,
+          "mean_predicted": 0.06529680154675888,
+          "observed_rate": 0.055589492974954184,
+          "min_predicted": 0.057971014492753624,
+          "max_predicted": 0.07771535580524344
+        },
+        {
+          "decile": 6,
+          "n": 1636,
+          "mean_predicted": 0.07818067405474106,
+          "observed_rate": 0.07946210268948656,
+          "min_predicted": 0.07771535580524344,
+          "max_predicted": 0.07855107855107857
+        },
+        {
+          "decile": 7,
+          "n": 1637,
+          "mean_predicted": 0.07855107855107857,
+          "observed_rate": 0.08063530849114234,
+          "min_predicted": 0.07855107855107857,
+          "max_predicted": 0.07855107855107857
+        },
+        {
+          "decile": 8,
+          "n": 1637,
+          "mean_predicted": 0.08797225387739246,
+          "observed_rate": 0.06536346976175932,
+          "min_predicted": 0.07855107855107857,
+          "max_predicted": 0.09307875894988067
+        },
+        {
+          "decile": 9,
+          "n": 1637,
+          "mean_predicted": 0.11276317577765647,
+          "observed_rate": 0.09712889431887599,
+          "min_predicted": 0.09307875894988067,
+          "max_predicted": 0.135
+        },
+        {
+          "decile": 10,
+          "n": 1637,
+          "mean_predicted": 0.2559830225930078,
+          "observed_rate": 0.13989004276114844,
+          "min_predicted": 0.135,
+          "max_predicted": 0.4444444444444444
+        }
+      ],
+      "reliability_raw": [
+        {
+          "decile": 1,
+          "n": 1637,
+          "mean_predicted": 0.02373471282221001,
+          "observed_rate": 0.02687843616371411,
+          "min_predicted": 0.0,
+          "max_predicted": 0.03832752613240418
+        },
+        {
+          "decile": 2,
+          "n": 1637,
+          "mean_predicted": 0.043960549474914165,
+          "observed_rate": 0.06536346976175932,
+          "min_predicted": 0.03832752613240418,
+          "max_predicted": 0.047186932849364795
+        },
+        {
+          "decile": 3,
+          "n": 1637,
+          "mean_predicted": 0.051658529296520934,
+          "observed_rate": 0.06719609040928527,
+          "min_predicted": 0.047186932849364795,
+          "max_predicted": 0.05466237942122187
+        },
+        {
+          "decile": 4,
+          "n": 1637,
+          "mean_predicted": 0.05690348004497607,
+          "observed_rate": 0.08368967623701894,
+          "min_predicted": 0.05466237942122187,
+          "max_predicted": 0.057971014492753624
+        },
+        {
+          "decile": 5,
+          "n": 1637,
+          "mean_predicted": 0.0651521896993179,
+          "observed_rate": 0.056200366524129505,
+          "min_predicted": 0.057971014492753624,
+          "max_predicted": 0.07771535580524344
+        },
+        {
+          "decile": 6,
+          "n": 1636,
+          "mean_predicted": 0.07816287121112299,
+          "observed_rate": 0.08068459657701711,
+          "min_predicted": 0.07771535580524344,
+          "max_predicted": 0.07855107855107857
+        },
+        {
+          "decile": 7,
+          "n": 1637,
+          "mean_predicted": 0.07855107855107857,
+          "observed_rate": 0.08063530849114234,
+          "min_predicted": 0.07855107855107857,
+          "max_predicted": 0.07855107855107857
+        },
+        {
+          "decile": 8,
+          "n": 1637,
+          "mean_predicted": 0.0875582581887192,
+          "observed_rate": 0.06291997556505803,
+          "min_predicted": 0.07855107855107857,
+          "max_predicted": 0.09307875894988067
+        },
+        {
+          "decile": 9,
+          "n": 1637,
+          "mean_predicted": 0.12379758846817594,
+          "observed_rate": 0.0916310323762981,
+          "min_predicted": 0.09307875894988067,
+          "max_predicted": 0.13953488372093023
+        },
+        {
+          "decile": 10,
+          "n": 1637,
+          "mean_predicted": 0.26121428437376687,
+          "observed_rate": 0.14538790470372634,
+          "min_predicted": 0.13953488372093023,
+          "max_predicted": 0.4444444444444444
+        }
+      ]
+    },
+    "gt_200": {
+      "threshold_minutes": 200.0,
+      "configured": false,
+      "n": 16369,
+      "n_positive": 509,
+      "base_rate": 0.03109536318651109,
+      "auc_raw": {
+        "value": 0.6240152661921479,
+        "ci_low": 0.5653090369169272,
+        "ci_high": 0.6774909340369627,
+        "n_resamples_used": 10000,
+        "n_unique_scores": 98
+      },
+      "auc_clamped": {
+        "value": 0.624055834821882,
+        "ci_low": 0.5653141430770282,
+        "ci_high": 0.6776203810039751,
+        "n_resamples_used": 10000,
+        "n_unique_scores": 97
+      },
+      "brier": {
+        "raw": {
+          "mean": 0.030602185599278593,
+          "ci_low": 0.023164637070778312,
+          "ci_high": 0.03888787356117754,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        },
+        "clamped": {
+          "mean": 0.030476481074927054,
+          "ci_low": 0.02304194045470483,
+          "ci_high": 0.03874787268333179,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        },
+        "reference_train_base_rate": {
+          "mean": 0.03014459585504941,
+          "ci_low": 0.022586934710754132,
+          "ci_high": 0.03850358737336881,
+          "n_rows": 16369,
+          "n_hospitals": 195
+        }
+      },
+      "brier_skill_raw": {
+        "value": -0.015179826806420937,
+        "ci_low": -0.03535973641934986,
+        "ci_high": -0.0005643693632579883
+      },
+      "brier_skill_clamped": {
+        "value": -0.011009775067927219,
+        "ci_low": -0.028533686002408132,
+        "ci_high": 0.0017671450838866454
+      },
+      "clamp_changed_share": 0.012279308448897306,
+      "mean_predicted_raw": 0.03411276157434124,
+      "mean_predicted_clamped": 0.033484740697606596,
+      "reliability_clamped": [
+        {
+          "decile": 1,
+          "n": 1637,
+          "mean_predicted": 0.006984800734802601,
+          "observed_rate": 0.010995723885155772,
+          "min_predicted": 0.0,
+          "max_predicted": 0.014084507042253521
+        },
+        {
+          "decile": 2,
+          "n": 1637,
+          "mean_predicted": 0.016081574036041348,
+          "observed_rate": 0.0177153329260843,
+          "min_predicted": 0.014084507042253521,
+          "max_predicted": 0.01800720288115246
+        },
+        {
+          "decile": 3,
+          "n": 1637,
+          "mean_predicted": 0.019813224218590025,
+          "observed_rate": 0.023824068417837508,
+          "min_predicted": 0.01800720288115246,
+          "max_predicted": 0.020892687559354226
+        },
+        {
+          "decile": 4,
+          "n": 1637,
+          "mean_predicted": 0.024500908677811774,
+          "observed_rate": 0.01588271227855834,
+          "min_predicted": 0.020892687559354226,
+          "max_predicted": 0.0249888442659527
+        },
+        {
+          "decile": 5,
+          "n": 1637,
+          "mean_predicted": 0.02614746071815658,
+          "observed_rate": 0.028711056811240074,
+          "min_predicted": 0.0249888442659527,
+          "max_predicted": 0.029548989113530325
+        },
+        {
+          "decile": 6,
+          "n": 1636,
+          "mean_predicted": 0.030721850670489197,
+          "observed_rate": 0.03300733496332518,
+          "min_predicted": 0.029548989113530325,
+          "max_predicted": 0.031746031746031744
+        },
+        {
+          "decile": 7,
+          "n": 1637,
+          "mean_predicted": 0.033478066447447684,
+          "observed_rate": 0.038485033598045205,
+          "min_predicted": 0.031746031746031744,
+          "max_predicted": 0.03537414965986395
+        },
+        {
+          "decile": 8,
+          "n": 1637,
+          "mean_predicted": 0.036206568469207424,
+          "observed_rate": 0.04092852779474649,
+          "min_predicted": 0.03537414965986395,
+          "max_predicted": 0.0367504835589942
+        },
+        {
+          "decile": 9,
+          "n": 1637,
+          "mean_predicted": 0.04234546739678141,
+          "observed_rate": 0.056811240073304826,
+          "min_predicted": 0.0367504835589942,
+          "max_predicted": 0.05652173913043478
+        },
+        {
+          "decile": 10,
+          "n": 1637,
+          "mean_predicted": 0.09856579783030109,
+          "observed_rate": 0.04459376908979841,
+          "min_predicted": 0.05652173913043478,
+          "max_predicted": 0.23529411764705882
+        }
+      ],
+      "reliability_raw": [
+        {
+          "decile": 1,
+          "n": 1637,
+          "mean_predicted": 0.006984800734802601,
+          "observed_rate": 0.010995723885155772,
+          "min_predicted": 0.0,
+          "max_predicted": 0.014084507042253521
+        },
+        {
+          "decile": 2,
+          "n": 1637,
+          "mean_predicted": 0.016081574036041348,
+          "observed_rate": 0.0177153329260843,
+          "min_predicted": 0.014084507042253521,
+          "max_predicted": 0.01800720288115246
+        },
+        {
+          "decile": 3,
+          "n": 1637,
+          "mean_predicted": 0.019813224218590025,
+          "observed_rate": 0.023824068417837508,
+          "min_predicted": 0.01800720288115246,
+          "max_predicted": 0.020892687559354226
+        },
+        {
+          "decile": 4,
+          "n": 1637,
+          "mean_predicted": 0.024500908677811774,
+          "observed_rate": 0.01588271227855834,
+          "min_predicted": 0.020892687559354226,
+          "max_predicted": 0.0249888442659527
+        },
+        {
+          "decile": 5,
+          "n": 1637,
+          "mean_predicted": 0.02614746071815658,
+          "observed_rate": 0.028711056811240074,
+          "min_predicted": 0.0249888442659527,
+          "max_predicted": 0.029548989113530325
+        },
+        {
+          "decile": 6,
+          "n": 1636,
+          "mean_predicted": 0.030721850670489197,
+          "observed_rate": 0.03300733496332518,
+          "min_predicted": 0.029548989113530325,
+          "max_predicted": 0.031746031746031744
+        },
+        {
+          "decile": 7,
+          "n": 1637,
+          "mean_predicted": 0.033478066447447684,
+          "observed_rate": 0.038485033598045205,
+          "min_predicted": 0.031746031746031744,
+          "max_predicted": 0.03537414965986395
+        },
+        {
+          "decile": 8,
+          "n": 1637,
+          "mean_predicted": 0.036206568469207424,
+          "observed_rate": 0.04092852779474649,
+          "min_predicted": 0.03537414965986395,
+          "max_predicted": 0.0367504835589942
+        },
+        {
+          "decile": 9,
+          "n": 1637,
+          "mean_predicted": 0.04234546739678141,
+          "observed_rate": 0.056811240073304826,
+          "min_predicted": 0.0367504835589942,
+          "max_predicted": 0.05652173913043478
+        },
+        {
+          "decile": 10,
+          "n": 1637,
+          "mean_predicted": 0.10484562295630552,
+          "observed_rate": 0.04459376908979841,
+          "min_predicted": 0.05652173913043478,
+          "max_predicted": 0.23529411764705882
+        }
+      ]
+    }
+  },
+  "long_wait_warning": {
+    "rule": "P(wait > 120) >= 0.2 (clamped probability)",
+    "threshold_minutes": 120.0,
+    "probability_threshold": 0.2,
+    "n": 16369,
+    "n_flagged": 1009,
+    "warning_rate": {
+      "value": 0.061640906591728266,
+      "ci_low": 0.03485442785160388,
+      "ci_high": 0.09135077834868732,
+      "numerator": 1009.0,
+      "denominator": 16369.0
+    },
+    "by_true_wait": {
+      "gt_120": {
+        "true_wait_minutes": 120.0,
+        "n_true_long": 1245,
+        "n_flagged": 1009,
+        "n_true_positive": 161,
+        "n_missed": 1084,
+        "n_false_alarm": 848,
+        "prevalence": 0.07605840307899077,
+        "sensitivity": {
+          "value": 0.12931726907630522,
+          "ci_low": 0.05973536120792469,
+          "ci_high": 0.20646126247541335,
+          "numerator": 161.0,
+          "denominator": 1245.0
+        },
+        "ppv": {
+          "value": 0.1595639246778989,
+          "ci_low": 0.08755744608421012,
+          "ci_high": 0.24636565757298393,
+          "numerator": 161.0,
+          "denominator": 1009.0
+        }
+      },
+      "gt_200": {
+        "true_wait_minutes": 200.0,
+        "n_true_long": 509,
+        "n_flagged": 1009,
+        "n_true_positive": 68,
+        "n_missed": 441,
+        "n_false_alarm": 941,
+        "prevalence": 0.03109536318651109,
+        "sensitivity": {
+          "value": 0.13359528487229863,
+          "ci_low": 0.04187114825731187,
+          "ci_high": 0.23507038107471628,
+          "numerator": 68.0,
+          "denominator": 509.0
+        },
+        "ppv": {
+          "value": 0.06739345887016848,
+          "ci_low": 0.023255813953488372,
+          "ci_high": 0.1283464328201337,
+          "numerator": 68.0,
+          "denominator": 1009.0
+        }
+      }
+    }
+  },
+  "n_rows": 16369,
+  "n_hospitals": 195,
+  "bootstrap": {
+    "reps": 10000,
+    "seed": 20261128,
+    "label": "conditional on the fitted calibration draw (hospital-cluster bootstrap; the hospitals held back for calibration are not resampled)"
+  },
+  "stage": "run",
+  "label": "REAL DATA: US emergency departments, CDC NHAMCS 2019, development data (not an Indian outpatient clinic, not any specific hospital)",
+  "created_utc": "2026-11-28T01:20:08+00:00",
+  "year": 2019,
+  "settings": {
+    "n_splits": 5,
+    "seed": 20261128,
+    "calibration_hospital_share": 0.25,
+    "bootstrap": {
+      "reps": 10000,
+      "seed": 20261128
+    },
+    "thresholds": [
+      60.0,
+      120.0,
+      200.0
+    ],
+    "configured_thresholds": [
+      60.0,
+      120.0
+    ],
+    "extra_thresholds": [
+      200.0
+    ],
+    "hgb": {
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "max_leaf_nodes": 4,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    "alpha": 0.2,
+    "log_offset": 1.0,
+    "min_group_n": 100,
+    "long_wait": {
+      "threshold_minutes": 120.0,
+      "probability_threshold": 0.2
+    },
+    "truth_thresholds": [
+      120.0,
+      200.0
+    ],
+    "native": {
+      "features": {
+        "numeric": [
+          "age",
+          "arrival_hour",
+          "hour_sin",
+          "hour_cos",
+          "month"
+        ],
+        "categorical": [
+          "region",
+          "metro",
+          "weekday",
+          "sex",
+          "ambulance",
+          "triage",
+          "injury"
+        ]
+      },
+      "models": {
+        "ridge_alpha": 10.0,
+        "hgb": {
+          "max_iter": 200,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 40,
+          "l2_regularization": 1.0
+        },
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ]
+      },
+      "seed": 20261128
+    }
+  },
+  "source_sha256": {
+    "config/v4/serving.yaml": "83538c4214e746587129b50e9941846fae5db8d7db7c142399a7da42e4f5870a",
+    "config/v4/candidates.yaml": "8b6ecf0b5dca60b710e5506c2933020a305653f45f1798e484052d37737a0006",
+    "config/v4/evaluation.yaml": "0a5a98a12c8b31cfd499285d5e46d772acae4c4b25141f428c81a060864e17b7",
+    "config/nhamcs_native.yaml": "2a30d19fecf13154f0570977b10543c5296d96fe3f5385a31688c0070e31ad15",
+    "src/opd/models/exceedance.py": "6d63465ec6d5613bec7bceb2d381e4b1b3b90cef4422d46f751758f48fecce53",
+    "src/opd/cli/v4_exceedance_check.py": "10b8abad175df1c2cf903f176200580f2dcb5e9ce98d7a27834e2a9c417466b8"
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_train_rows": 13099,
+      "n_test_rows": 3270,
+      "n_test_hospitals": 40,
+      "n_fit_hospitals": 115,
+      "n_calibration_hospitals": 40,
+      "n_calibration_rows": 3530,
+      "head_kinds": {
+        "gt_60": "calibrated",
+        "gt_120": "calibrated",
+        "gt_200": "calibrated"
+      },
+      "train_base_rate": {
+        "gt_60": 0.17512787235666843,
+        "gt_120": 0.07779219787770059,
+        "gt_200": 0.031758149477059315
+      }
+    },
+    {
+      "fold": 2,
+      "n_train_rows": 13088,
+      "n_test_rows": 3281,
+      "n_test_hospitals": 38,
+      "n_fit_hospitals": 117,
+      "n_calibration_hospitals": 40,
+      "n_calibration_rows": 3198,
+      "head_kinds": {
+        "gt_60": "calibrated",
+        "gt_120": "calibrated",
+        "gt_200": "calibrated"
+      },
+      "train_base_rate": {
+        "gt_60": 0.16541870415647922,
+        "gt_120": 0.07258557457212714,
+        "gt_200": 0.030715158924205378
+      }
+    },
+    {
+      "fold": 3,
+      "n_train_rows": 13091,
+      "n_test_rows": 3278,
+      "n_test_hospitals": 38,
+      "n_fit_hospitals": 118,
+      "n_calibration_hospitals": 39,
+      "n_calibration_rows": 3276,
+      "head_kinds": {
+        "gt_60": "calibrated",
+        "gt_120": "calibrated",
+        "gt_200": "calibrated"
+      },
+      "train_base_rate": {
+        "gt_60": 0.17347796195859752,
+        "gt_120": 0.07340921243602475,
+        "gt_200": 0.028722022763730808
+      }
+    },
+    {
+      "fold": 4,
+      "n_train_rows": 13098,
+      "n_test_rows": 3271,
+      "n_test_hospitals": 38,
+      "n_fit_hospitals": 117,
+      "n_calibration_hospitals": 40,
+      "n_calibration_rows": 3208,
+      "head_kinds": {
+        "gt_60": "calibrated",
+        "gt_120": "calibrated",
+        "gt_200": "calibrated"
+      },
+      "train_base_rate": {
+        "gt_60": 0.16964422049167813,
+        "gt_120": 0.07749274698427241,
+        "gt_200": 0.03267674454115132
+      }
+    },
+    {
+      "fold": 5,
+      "n_train_rows": 13100,
+      "n_test_rows": 3269,
+      "n_test_hospitals": 41,
+      "n_fit_hospitals": 115,
+      "n_calibration_hospitals": 39,
+      "n_calibration_rows": 3456,
+      "head_kinds": {
+        "gt_60": "calibrated",
+        "gt_120": "calibrated",
+        "gt_200": "calibrated"
+      },
+      "train_base_rate": {
+        "gt_60": 0.1780152671755725,
+        "gt_120": 0.07900763358778626,
+        "gt_200": 0.031603053435114506
+      }
+    }
+  ],
+  "wait_summary": {
+    "n": 16369,
+    "mean": 39.17423177958336,
+    "median": 15.0,
+    "sd": 74.66895540619205,
+    "p90": 97.0,
+    "p99": 342.6399999999994,
+    "max": 1440.0,
+    "skew": 5.971191066104821,
+    "share_zero": 0.043802309243081435
+  },
+  "unweighted": true,
+  "note": "metrics are unweighted (individual waits); national estimates would need PATWT"
+}

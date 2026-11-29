@@ -1,0 +1,350 @@
+{
+  "dataset": "real",
+  "synthetic": false,
+  "months": [
+    8
+  ],
+  "deployed": {
+    "name": "v2_g0.05",
+    "recipe": "v2",
+    "gamma": 0.05
+  },
+  "models": {
+    "champion": {
+      "n": 159,
+      "mae": 7.674607212772538,
+      "mae_ci": [
+        6.931831306388929,
+        8.415314842835375
+      ],
+      "underestimation_rate": 0.0440251572327044,
+      "coverage": 0.7987421383647799,
+      "coverage_ci": [
+        0.7450955882352941,
+        0.8601398601398601
+      ],
+      "mean_width_min": 25.568352609407675
+    },
+    "v2_as_shipped": {
+      "n": 159,
+      "mae": 8.181084755758189,
+      "mae_ci": [
+        7.537510726163628,
+        8.875601818238163
+      ],
+      "underestimation_rate": 0.031446540880503145,
+      "coverage": 0.9433962264150944,
+      "coverage_ci": [
+        0.9053254437869822,
+        0.9814814814814815
+      ],
+      "mean_width_min": 37.77707531643219
+    },
+    "hgb": {
+      "n": 159,
+      "mae": 7.032144819747954,
+      "mae_ci": [
+        6.190489742648973,
+        7.821776990235225
+      ],
+      "underestimation_rate": 0.0880503144654088
+    },
+    "rf": {
+      "n": 159,
+      "mae": 8.338500791079406,
+      "mae_ci": [
+        7.059796928123477,
+        9.460880140760533
+      ],
+      "underestimation_rate": 0.11949685534591195
+    },
+    "ridge_scaled": {
+      "n": 159,
+      "mae": 8.934034431600558,
+      "mae_ci": [
+        7.300585719746253,
+        10.52345577376051
+      ],
+      "underestimation_rate": 0.1509433962264151
+    },
+    "prev_month_wing_mean": {
+      "n": 159,
+      "mae": 25.4468360298549,
+      "mae_ci": [
+        23.409945790657705,
+        27.381297113439974
+      ],
+      "underestimation_rate": 0.4088050314465409
+    },
+    "train_median": {
+      "n": 159,
+      "mae": 39.76100628930818,
+      "mae_ci": [
+        35.33773349315753,
+        43.09580838323353
+      ],
+      "underestimation_rate": 0.7295597484276729
+    }
+  },
+  "verdicts": {
+    "champion_vs_hgb": {
+      "mae_a": 7.67460721277254,
+      "mae_b": 7.032144819747954,
+      "delta": 0.642462393024587,
+      "ci_low": -0.4901625676352026,
+      "ci_high": 1.749970864498332,
+      "ci_half_width": 1.1200667160667672,
+      "relative_improvement": -0.09136080235725484,
+      "verdict": "NO DETECTABLE DIFFERENCE",
+      "n_rows": 159,
+      "n_days": 31,
+      "block_days": 3
+    },
+    "champion_vs_rf": {
+      "mae_a": 7.67460721277254,
+      "mae_b": 8.338500791079406,
+      "delta": -0.6638935783068666,
+      "ci_low": -1.8083693825663993,
+      "ci_high": 0.5683474790391728,
+      "ci_half_width": 1.1883584308027861,
+      "relative_improvement": 0.07961785876630303,
+      "verdict": "NO DETECTABLE DIFFERENCE",
+      "n_rows": 159,
+      "n_days": 31,
+      "block_days": 3
+    },
+    "champion_vs_ridge_scaled": {
+      "mae_a": 7.67460721277254,
+      "mae_b": 8.93403443160056,
+      "delta": -1.259427218828022,
+      "ci_low": -2.7992886367881344,
+      "ci_high": 0.29199160076964253,
+      "ci_half_width": 1.5456401187788884,
+      "relative_improvement": 0.14096959536816894,
+      "verdict": "NO DETECTABLE DIFFERENCE",
+      "n_rows": 159,
+      "n_days": 31,
+      "block_days": 3
+    },
+    "champion_vs_prev_month_wing_mean": {
+      "mae_a": 7.67460721277254,
+      "mae_b": 25.446836029854893,
+      "delta": -17.772228817082354,
+      "ci_low": -19.42615597455698,
+      "ci_high": -16.047594707384565,
+      "ci_half_width": 1.6892806335862076,
+      "relative_improvement": 0.6984062300016989,
+      "verdict": "BETTER",
+      "n_rows": 159,
+      "n_days": 31,
+      "block_days": 3
+    },
+    "champion_vs_train_median": {
+      "mae_a": 7.67460721277254,
+      "mae_b": 39.76100628930818,
+      "delta": -32.086399076535635,
+      "ci_low": -35.276829486804274,
+      "ci_high": -27.92380983621871,
+      "ci_half_width": 3.676509825292783,
+      "relative_improvement": 0.8069815648796529,
+      "verdict": "BETTER",
+      "n_rows": 159,
+      "n_days": 31,
+      "block_days": 3
+    },
+    "v2_as_shipped_vs_hgb": {
+      "mae_a": 8.181084755758187,
+      "mae_b": 7.032144819747954,
+      "delta": 1.1489399360102353,
+      "ci_low": 0.10117145256425027,
+      "ci_high": 2.2600979324854475,
+      "ci_half_width": 1.0794632399605986,
+      "relative_improvement": -0.16338399812013735,
+      "verdict": "WORSE",
+      "n_rows": 159,
+      "n_days": 31,
+      "block_days": 3
+    }
+  },
+  "slices": {
+    "wing": [
+      {
+        "wing": "Annexe",
+        "n": 45,
+        "mae": 6.669022743217205,
+        "coverage": 0.8444444444444444,
+        "note": ""
+      },
+      {
+        "wing": "New Wing",
+        "n": 28,
+        "mae": 12.142845727959797,
+        "coverage": 0.5714285714285714,
+        "note": "insufficient evidence (n < 30)"
+      },
+      {
+        "wing": "Old Wing",
+        "n": 86,
+        "mae": 6.746009802362618,
+        "coverage": 0.8488372093023255,
+        "note": ""
+      }
+    ],
+    "department": [
+      {
+        "department": "General",
+        "n": 26,
+        "mae": 7.815888987865383,
+        "coverage": 0.7692307692307693,
+        "note": "insufficient evidence (n < 30)"
+      },
+      {
+        "department": "Orthopaedics",
+        "n": 75,
+        "mae": 7.664826209237274,
+        "coverage": 0.7733333333333333,
+        "note": ""
+      },
+      {
+        "department": "Paediatrics",
+        "n": 58,
+        "mae": 7.623921852647211,
+        "coverage": 0.8448275862068966,
+        "note": ""
+      }
+    ]
+  },
+  "sensitivity": {
+    "runs": {
+      "1": {
+        "ci_low": -0.7737036307609249,
+        "ci_high": 2.002795572838975,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      },
+      "3": {
+        "ci_low": -0.4901625676352026,
+        "ci_high": 1.749970864498332,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      },
+      "7": {
+        "ci_low": -0.2902635575692212,
+        "ci_high": 1.4392321801141916,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      }
+    },
+    "robust": true
+  },
+  "criteria": {
+    "a_not_worse_than_hgb": {
+      "pass": true,
+      "detail": "NO DETECTABLE DIFFERENCE"
+    },
+    "b_better_than_previous_month_wing_mean": {
+      "pass": true,
+      "detail": "BETTER"
+    },
+    "c_coverage_in_band_and_last_select_month_ok": {
+      "pass": true,
+      "detail": "final 0.799, last select month 0.7801418439716312"
+    },
+    "d_no_wing_below_floor": {
+      "pass": true,
+      "detail": []
+    }
+  },
+  "all_criteria_pass": true,
+  "v2_statement": "v2 FAILS against the old model on the final month.",
+  "worst_errors": [
+    {
+      "record_id": "R20243",
+      "date": "2026-08-23",
+      "wing": "New Wing",
+      "department": "Paediatrics",
+      "actual": 68.0,
+      "p50": 93.31937637798211,
+      "error": 28.388520275524073
+    },
+    {
+      "record_id": "R20227",
+      "date": "2026-08-20",
+      "wing": "New Wing",
+      "department": "Paediatrics",
+      "actual": 67.0,
+      "p50": 91.34228722892006,
+      "error": 27.44309847343581
+    },
+    {
+      "record_id": "R20238",
+      "date": "2026-08-22",
+      "wing": "New Wing",
+      "department": "Paediatrics",
+      "actual": 189.0,
+      "p50": 161.72508124589618,
+      "error": -23.398672209973228
+    },
+    {
+      "record_id": "R20144",
+      "date": "2026-08-01",
+      "wing": "New Wing",
+      "department": "Orthopaedics",
+      "actual": 121.0,
+      "p50": 93.38979393823334,
+      "error": -20.773534671824763
+    },
+    {
+      "record_id": "R20233",
+      "date": "2026-08-21",
+      "wing": "New Wing",
+      "department": "General",
+      "actual": 99.0,
+      "p50": 114.40873037045633,
+      "error": 18.448314217162974
+    },
+    {
+      "record_id": "R20146",
+      "date": "2026-08-01",
+      "wing": "New Wing",
+      "department": "Paediatrics",
+      "actual": 107.0,
+      "p50": 81.92826803675443,
+      "error": -18.053421826862262
+    },
+    {
+      "record_id": "R20275",
+      "date": "2026-08-28",
+      "wing": "New Wing",
+      "department": "General",
+      "actual": 94.0,
+      "p50": 108.52979519361318,
+      "error": 17.783084517876603
+    },
+    {
+      "record_id": "R20167",
+      "date": "2026-08-08",
+      "wing": "New Wing",
+      "department": "Paediatrics",
+      "actual": 186.0,
+      "p50": 165.66945185602643,
+      "error": -17.668556553173744
+    },
+    {
+      "record_id": "R20182",
+      "date": "2026-08-10",
+      "wing": "Annexe",
+      "department": "Orthopaedics",
+      "actual": 160.0,
+      "p50": 140.43480630357715,
+      "error": -17.087794300591582
+    },
+    {
+      "record_id": "R20252",
+      "date": "2026-08-24",
+      "wing": "Old Wing",
+      "department": "Orthopaedics",
+      "actual": 187.0,
+      "p50": 165.91211059628665,
+      "error": -16.703579402536377
+    }
+  ],
+  "limits": "August was already seen by earlier decisions (previously-seen, single-use final month), not an independent test."
+}

@@ -1,0 +1,904 @@
+{
+  "stage": "v4_offset_replay",
+  "amendment": "V4-1 (iii)",
+  "secondary_analysis": true,
+  "label": "REAL DATA: US emergency departments, CDC NHAMCS 2019, development data (not an Indian outpatient clinic, not any specific hospital)",
+  "year": 2019,
+  "created_utc": "2026-11-28T08:04:37+00:00",
+  "data": {
+    "n_rows": 16369,
+    "n_hospitals": 195,
+    "development_data_only": true,
+    "sealed_years_read": false,
+    "synth_v2_used": false
+  },
+  "settings": {
+    "evaluation": {
+      "split": "hospital_group_kfold",
+      "n_splits": 5,
+      "seed": 20261128,
+      "calibration_hospital_share": 0.25,
+      "bootstrap": {
+        "kind": "hospital_cluster",
+        "resamples": 10000,
+        "seed": 20261128
+      }
+    },
+    "endpoints": {
+      "primary": "mae_median",
+      "underestimate_margin_min": 15,
+      "coverage_band": [
+        0.78,
+        0.85
+      ],
+      "group_min_n": 100,
+      "hospital_coverage_floor": 0.6,
+      "insufficient_evidence_n": 30,
+      "wait_bands": [
+        [
+          0,
+          15
+        ],
+        [
+          16,
+          60
+        ],
+        [
+          61,
+          200
+        ],
+        [
+          201,
+          1440
+        ]
+      ]
+    },
+    "acceptance": {
+      "worst_group_coverage_min": 0.75,
+      "share_below_floor_max": 0.1
+    },
+    "calibration": {
+      "alpha": 0.2,
+      "mondrian": {
+        "min_group_n": 100,
+        "pooled_fallback": true
+      },
+      "aci": {
+        "gamma": 0.05,
+        "alpha_t_min": 0.02,
+        "alpha_t_max": 0.5,
+        "log_bound_hits": true
+      },
+      "log_transform": {
+        "offset": 1.0
+      },
+      "shrinkage": {
+        "r_tau2_over_sigma2": null,
+        "estimate_from": "development_only",
+        "note": "r is estimated from development data only by cli/v4_dev.py and written to results/v4/shrinkage_r.json with a ledger entry before any final read; it is then frozen; the plan expects about 0.59"
+      },
+      "conformal_window": 300
+    },
+    "design": {
+      "scheme": "cross_conformal_grouped",
+      "inner_n_splits": 5,
+      "inner_seed": 20261128,
+      "c1_keeps_holdout_design": true,
+      "diag_draws": 20,
+      "diag_seed_base": 20261128,
+      "diag_control_arm": true
+    },
+    "native": {
+      "features": {
+        "numeric": [
+          "age",
+          "arrival_hour",
+          "hour_sin",
+          "hour_cos",
+          "month"
+        ],
+        "categorical": [
+          "region",
+          "metro",
+          "weekday",
+          "sex",
+          "ambulance",
+          "triage",
+          "injury"
+        ]
+      },
+      "models": {
+        "ridge_alpha": 10.0,
+        "hgb": {
+          "max_iter": 200,
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15,
+          "min_samples_leaf": 40,
+          "l2_regularization": 1.0
+        },
+        "quantiles": [
+          0.1,
+          0.5,
+          0.9
+        ]
+      },
+      "seed": 20261128
+    },
+    "serving": {
+      "bias_lambda": 0.1
+    },
+    "verdict": {
+      "min_relative_gain": 0.05
+    },
+    "sources": {
+      "config/v4/evaluation.yaml": "0a5a98a12c8b31cfd499285d5e46d772acae4c4b25141f428c81a060864e17b7",
+      "config/v4/calibration.yaml": "aba1cd878f5648448a0038a2d2b6cca39f9241f9af072f20556190ba4f21521a",
+      "config/nhamcs_native.yaml": "2a30d19fecf13154f0570977b10543c5296d96fe3f5385a31688c0070e31ad15",
+      "src/opd/calibration/mondrian.py": "57305c39dd65dae8dd9b24da79a8fffa0726a8c08d765ea37741575063333d5a",
+      "src/opd/cli/v4_calibration_check.py": "942aa766c8542df29d6e65c66b30d5901665d1c720eca6a0bab7004872a90c81",
+      "config/v4/serving.yaml": "83538c4214e746587129b50e9941846fae5db8d7db7c142399a7da42e4f5870a",
+      "src/opd/calibration/shrinkage.py": "3dcdd9619955fac5081fc8f45c01f220e637dbe33fc081b559737eabb6a70b51",
+      "src/opd/cli/v4_offset_replay.py": "33f37f18bbbe4c6c9387ecf4fc05a1c0e0d2d14b6d47d2bca82f1b88099d332f"
+    }
+  },
+  "replay_order": {
+    "seed": 20261128,
+    "description": "outer folds: GroupKFold by hospital; within a fold the test hospitals are taken in ascending code and each one's visits in a seeded random order; the hospital's state starts empty (a cold start)"
+  },
+  "r": {
+    "all_development": 0.6546527859653201,
+    "all_development_components": {
+      "n_units": 195,
+      "n_residuals": 16369,
+      "n0": 83.87954034310518,
+      "msw": 1.1373729706264113,
+      "msb": 63.59276883899981,
+      "sigma2": 1.1373729706264113,
+      "tau2": 0.7445843839022322,
+      "r": 0.6546527859653201,
+      "rows_per_unit_median": 92.0,
+      "method": "one-way random effects, method of moments, unbalanced n0 correction, r floored at 0"
+    },
+    "all_development_basis": "the outer out-of-fold residuals of all development hospitals (each hospital's residuals come from a model that never saw that hospital)",
+    "per_fold": [
+      {
+        "fold": 1,
+        "r": 0.6868414949870345,
+        "n_training_hospitals": 155,
+        "n_training_residuals": 13099,
+        "tau2": 0.7664503766413882,
+        "sigma2": 1.1159057544359,
+        "n0": 84.4332272811546,
+        "n_test_hospitals": 40,
+        "n_test_rows": 3270,
+        "estimated_from": "the training hospitals' out-of-fold log residuals only (never the test hospitals)"
+      },
+      {
+        "fold": 2,
+        "r": 0.6543805408816177,
+        "n_training_hospitals": 157,
+        "n_training_residuals": 13088,
+        "tau2": 0.7445411759652822,
+        "sigma2": 1.1377801286117022,
+        "n0": 83.27959355996488,
+        "n_test_hospitals": 38,
+        "n_test_rows": 3281,
+        "estimated_from": "the training hospitals' out-of-fold log residuals only (never the test hospitals)"
+      },
+      {
+        "fold": 3,
+        "r": 0.5493671029135427,
+        "n_training_hospitals": 157,
+        "n_training_residuals": 13091,
+        "tau2": 0.6500095920240309,
+        "sigma2": 1.1831971528268355,
+        "n0": 83.29869513014421,
+        "n_test_hospitals": 38,
+        "n_test_rows": 3278,
+        "estimated_from": "the training hospitals' out-of-fold log residuals only (never the test hospitals)"
+      },
+      {
+        "fold": 4,
+        "r": 0.733705030328592,
+        "n_training_hospitals": 157,
+        "n_training_residuals": 13098,
+        "tau2": 0.8378149452541194,
+        "sigma2": 1.1418961443932059,
+        "n0": 83.34379490311693,
+        "n_test_hospitals": 38,
+        "n_test_rows": 3271,
+        "estimated_from": "the training hospitals' out-of-fold log residuals only (never the test hospitals)"
+      },
+      {
+        "fold": 5,
+        "r": 0.561654888676531,
+        "n_training_hospitals": 154,
+        "n_training_residuals": 13100,
+        "tau2": 0.6427987040763748,
+        "sigma2": 1.1444727305606635,
+        "n0": 84.99079778476276,
+        "n_test_hospitals": 41,
+        "n_test_rows": 3269,
+        "estimated_from": "the training hospitals' out-of-fold log residuals only (never the test hospitals)"
+      }
+    ],
+    "frozen_value_for_S5_S7": 0.6546527859653201
+  },
+  "arms": {
+    "i_static_no_offsets": {
+      "marginal": {
+        "coverage": 0.8149550980511944,
+        "ci_low": 0.7905762759717759,
+        "ci_high": 0.8380362484547522,
+        "in_band": true,
+        "miss_below_rate": 0.10110574867126886,
+        "miss_above_rate": 0.0839391532775368
+      },
+      "by_true_wait_band": [
+        {
+          "slice": "<= 15",
+          "n": 8292,
+          "coverage": 0.800168837433671,
+          "miss_below_rate": 0.19958996623251327,
+          "miss_above_rate": 0.000241196333815726,
+          "mean_width": 112.84467721472932,
+          "note": ""
+        },
+        {
+          "slice": "16-60",
+          "n": 5256,
+          "coverage": 0.9866818873668188,
+          "miss_below_rate": 0.0,
+          "miss_above_rate": 0.013318112633181126,
+          "mean_width": 121.38644499760173,
+          "note": ""
+        },
+        {
+          "slice": "61-200",
+          "n": 2312,
+          "coverage": 0.6453287197231834,
+          "miss_below_rate": 0.0,
+          "miss_above_rate": 0.3546712802768166,
+          "mean_width": 133.76484703729702,
+          "note": ""
+        },
+        {
+          "slice": "> 200",
+          "n": 509,
+          "coverage": 0.05304518664047151,
+          "miss_below_rate": 0.0,
+          "miss_above_rate": 0.9469548133595285,
+          "mean_width": 141.16833102057583,
+          "note": ""
+        }
+      ],
+      "by_triage": [
+        {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.8175559380378657,
+          "miss_below_rate": 0.10843373493975904,
+          "miss_above_rate": 0.07401032702237521,
+          "mean_width": 153.0681342899005,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "1",
+          "n": 175,
+          "coverage": 0.8571428571428571,
+          "miss_below_rate": 0.06285714285714286,
+          "miss_above_rate": 0.08,
+          "mean_width": 103.09617873474008,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "2",
+          "n": 1588,
+          "coverage": 0.8091939546599496,
+          "miss_below_rate": 0.09319899244332494,
+          "miss_above_rate": 0.09760705289672544,
+          "mean_width": 103.61388814452803,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "3",
+          "n": 5970,
+          "coverage": 0.8147403685092127,
+          "miss_below_rate": 0.10234505862646566,
+          "miss_above_rate": 0.0829145728643216,
+          "mean_width": 122.06859246274678,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "4",
+          "n": 3509,
+          "coverage": 0.8201766885152465,
+          "miss_below_rate": 0.09489883157594756,
+          "miss_above_rate": 0.08492447990880593,
+          "mean_width": 98.9116082914113,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "5",
+          "n": 468,
+          "coverage": 0.8098290598290598,
+          "miss_below_rate": 0.1047008547008547,
+          "miss_above_rate": 0.08547008547008547,
+          "mean_width": 103.9947275954922,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.799347471451876,
+          "miss_below_rate": 0.10766721044045677,
+          "miss_above_rate": 0.0929853181076672,
+          "mean_width": 163.27991951673133,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "unknown",
+          "n": 3465,
+          "coverage": 0.8135642135642136,
+          "miss_below_rate": 0.10793650793650794,
+          "miss_above_rate": 0.0784992784992785,
+          "mean_width": 132.38975464978486,
+          "note": "",
+          "group_criterion_applies": true
+        }
+      ],
+      "worst_triage_group": {
+        "slice": "7",
+        "n": 613,
+        "coverage": 0.799347471451876,
+        "meets": true
+      },
+      "by_hospital": {
+        "n_hospitals": 195,
+        "min": 0.0,
+        "p10": 0.5746868820039552,
+        "median": 0.8571428571428571,
+        "p90": 0.9701782178217822,
+        "max": 1.0,
+        "share_below_floor": 0.12307692307692308,
+        "floor": 0.6,
+        "median_rows_per_hospital": 92.0,
+        "note": "per-hospital coverage is noisy at this many rows per hospital; read the spread, not single hospitals"
+      },
+      "interval_score": {
+        "mean": 207.57401062055803,
+        "ci_low": 185.98859041003166,
+        "ci_high": 231.71424926465323,
+        "n_rows": 16369,
+        "n_hospitals": 195
+      },
+      "width": {
+        "mean": 119.42294735241211,
+        "median": 109.45827365426771,
+        "mean_ratio_vs_arm_i": 1.0,
+        "median_ratio_vs_arm_i": 1.0
+      },
+      "name": "(i) Mondrian by triage, cross-conformal, no offsets (static)",
+      "mae_minutes": {
+        "mean": 33.50788997601795,
+        "ci_low": 29.52470174328249,
+        "ci_high": 37.836962461536665,
+        "n_rows": 16369,
+        "n_hospitals": 195
+      },
+      "paired_vs_arm_i": null,
+      "by_prior_visits_at_hospital": [
+        {
+          "bin": "0",
+          "n": 195,
+          "coverage": 0.8,
+          "mean_width": 118.44413879674707
+        },
+        {
+          "bin": "1-4",
+          "n": 762,
+          "coverage": 0.8228346456692913,
+          "mean_width": 119.90518687698955
+        },
+        {
+          "bin": "5-19",
+          "n": 2813,
+          "coverage": 0.8112335584784928,
+          "mean_width": 119.3987585732623
+        },
+        {
+          "bin": "20+",
+          "n": 12599,
+          "coverage": 0.81554091594571,
+          "mean_width": 119.41433112782089
+        }
+      ],
+      "against_7_4_numbers": {
+        "worst_triage_group_coverage": 0.799347471451876,
+        "worst_triage_group_met": true,
+        "marginal_coverage": 0.8149550980511944,
+        "marginal_in_band": true,
+        "share_hospitals_below_floor": 0.12307692307692308,
+        "hospital_criterion_max": 0.1,
+        "hospital_criterion_met": false,
+        "note": "reported factually; this secondary analysis is NOT the 7.4 verdict (Amendment V4-1 (ii), (iii))"
+      }
+    },
+    "ii_static_with_offsets": {
+      "marginal": {
+        "coverage": 0.8908913189565643,
+        "ci_low": 0.8757880170008014,
+        "ci_high": 0.904971642788895,
+        "in_band": false,
+        "miss_below_rate": 0.060357993768709144,
+        "miss_above_rate": 0.04875068727472662
+      },
+      "by_true_wait_band": [
+        {
+          "slice": "<= 15",
+          "n": 8292,
+          "coverage": 0.8808490110950313,
+          "miss_below_rate": 0.1173420164013507,
+          "miss_above_rate": 0.001808972503617945,
+          "mean_width": 101.8062043635251,
+          "note": ""
+        },
+        {
+          "slice": "16-60",
+          "n": 5256,
+          "coverage": 0.9701293759512938,
+          "miss_below_rate": 0.0028538812785388126,
+          "miss_above_rate": 0.027016742770167426,
+          "mean_width": 183.82076639593927,
+          "note": ""
+        },
+        {
+          "slice": "61-200",
+          "n": 2312,
+          "coverage": 0.8334775086505191,
+          "miss_below_rate": 0.0,
+          "miss_above_rate": 0.16652249134948097,
+          "mean_width": 273.6101141527033,
+          "note": ""
+        },
+        {
+          "slice": "> 200",
+          "n": 509,
+          "coverage": 0.49705304518664045,
+          "miss_below_rate": 0.0,
+          "miss_above_rate": 0.5029469548133595,
+          "mean_width": 357.2339618218173,
+          "note": ""
+        }
+      ],
+      "by_triage": [
+        {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.8605851979345955,
+          "miss_below_rate": 0.08950086058519793,
+          "miss_above_rate": 0.04991394148020654,
+          "mean_width": 200.79731707736585,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "1",
+          "n": 175,
+          "coverage": 0.8628571428571429,
+          "miss_below_rate": 0.09142857142857143,
+          "miss_above_rate": 0.045714285714285714,
+          "mean_width": 148.9890188101444,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "2",
+          "n": 1588,
+          "coverage": 0.8866498740554156,
+          "miss_below_rate": 0.07241813602015114,
+          "miss_above_rate": 0.04093198992443325,
+          "mean_width": 151.30207028025333,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "3",
+          "n": 5970,
+          "coverage": 0.9020100502512562,
+          "miss_below_rate": 0.051926298157453935,
+          "miss_above_rate": 0.046063651591289785,
+          "mean_width": 167.6280550731096,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "4",
+          "n": 3509,
+          "coverage": 0.8925619834710744,
+          "miss_below_rate": 0.057566258193217444,
+          "miss_above_rate": 0.04987175833570818,
+          "mean_width": 132.87093414017076,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "5",
+          "n": 468,
+          "coverage": 0.8846153846153846,
+          "miss_below_rate": 0.0641025641025641,
+          "miss_above_rate": 0.05128205128205128,
+          "mean_width": 143.03463993589298,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.8433931484502447,
+          "miss_below_rate": 0.0864600326264274,
+          "miss_above_rate": 0.0701468189233279,
+          "mean_width": 183.59055851723173,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "unknown",
+          "n": 3465,
+          "coverage": 0.8877344877344877,
+          "miss_below_rate": 0.06060606060606061,
+          "miss_above_rate": 0.05165945165945166,
+          "mean_width": 171.80053032716035,
+          "note": "",
+          "group_criterion_applies": true
+        }
+      ],
+      "worst_triage_group": {
+        "slice": "7",
+        "n": 613,
+        "coverage": 0.8433931484502447,
+        "meets": true
+      },
+      "by_hospital": {
+        "n_hospitals": 195,
+        "min": 0.0,
+        "p10": 0.7394782608695651,
+        "median": 0.9166666666666666,
+        "p90": 0.9832450377904923,
+        "max": 1.0,
+        "share_below_floor": 0.03076923076923077,
+        "floor": 0.6,
+        "median_rows_per_hospital": 92.0,
+        "note": "per-hospital coverage is noisy at this many rows per hospital; read the spread, not single hospitals"
+      },
+      "interval_score": {
+        "mean": 208.10494078302327,
+        "ci_low": 182.59228418028704,
+        "ci_high": 235.75782732302838,
+        "n_rows": 16369,
+        "n_hospitals": 195
+      },
+      "width": {
+        "mean": 160.34929838400404,
+        "median": 107.14372667007768,
+        "mean_ratio_vs_arm_i": 1.3427008957568263,
+        "median_ratio_vs_arm_i": 0.9788545268720324
+      },
+      "name": "(ii) the same with unit offsets (static margins, offsets updated online)",
+      "mae_minutes": {
+        "mean": 28.92377850346511,
+        "ci_low": 25.437783728867846,
+        "ci_high": 32.5962398610108,
+        "n_rows": 16369,
+        "n_hospitals": 195
+      },
+      "paired_vs_arm_i": {
+        "mae_a": 28.92377850346511,
+        "mae_b": 33.50788997601795,
+        "delta": -4.584111472552838,
+        "ci_low": -5.769938539219541,
+        "ci_high": -3.5198018772313215,
+        "ci_half_width": 1.1250683309941096,
+        "relative_improvement": 0.13680692743809747,
+        "verdict": "BETTER"
+      },
+      "by_prior_visits_at_hospital": [
+        {
+          "bin": "0",
+          "n": 195,
+          "coverage": 0.8,
+          "mean_width": 118.44413879674707,
+          "mean_abs_log_offset": 0.0
+        },
+        {
+          "bin": "1-4",
+          "n": 762,
+          "coverage": 0.8700787401574803,
+          "mean_width": 147.2340295831416,
+          "mean_abs_log_offset": 0.526401882857783
+        },
+        {
+          "bin": "5-19",
+          "n": 2813,
+          "coverage": 0.8809100604337007,
+          "mean_width": 159.3559111512637,
+          "mean_abs_log_offset": 0.6471379849939931
+        },
+        {
+          "bin": "20+",
+          "n": 12599,
+          "coverage": 0.895785379792047,
+          "mean_width": 162.01290178359693,
+          "mean_abs_log_offset": 0.6895041112365154
+        }
+      ],
+      "against_7_4_numbers": {
+        "worst_triage_group_coverage": 0.8433931484502447,
+        "worst_triage_group_met": true,
+        "marginal_coverage": 0.8908913189565643,
+        "marginal_in_band": false,
+        "share_hospitals_below_floor": 0.03076923076923077,
+        "hospital_criterion_max": 0.1,
+        "hospital_criterion_met": true,
+        "note": "reported factually; this secondary analysis is NOT the 7.4 verdict (Amendment V4-1 (ii), (iii))"
+      }
+    },
+    "iii_offsets_with_aci": {
+      "marginal": {
+        "coverage": 0.8541755757834932,
+        "ci_low": 0.8465663153111936,
+        "ci_high": 0.861715804298759,
+        "in_band": false,
+        "miss_below_rate": 0.08112896328425682,
+        "miss_above_rate": 0.06469546093224998
+      },
+      "by_true_wait_band": [
+        {
+          "slice": "<= 15",
+          "n": 8292,
+          "coverage": 0.8411722141823444,
+          "miss_below_rate": 0.15472744814278824,
+          "miss_above_rate": 0.004100337674867342,
+          "mean_width": 85.85805979981292,
+          "note": ""
+        },
+        {
+          "slice": "16-60",
+          "n": 5256,
+          "coverage": 0.9408295281582952,
+          "miss_below_rate": 0.008561643835616438,
+          "miss_above_rate": 0.05060882800608828,
+          "mean_width": 145.06247590049156,
+          "note": ""
+        },
+        {
+          "slice": "61-200",
+          "n": 2312,
+          "coverage": 0.7949826989619377,
+          "miss_below_rate": 0.0,
+          "miss_above_rate": 0.2050173010380623,
+          "mean_width": 223.39056887773356,
+          "note": ""
+        },
+        {
+          "slice": "> 200",
+          "n": 509,
+          "coverage": 0.4400785854616896,
+          "miss_below_rate": 0.0,
+          "miss_above_rate": 0.5599214145383105,
+          "mean_width": 317.86814285443137,
+          "note": ""
+        }
+      ],
+      "by_triage": [
+        {
+          "slice": "0",
+          "n": 581,
+          "coverage": 0.8278829604130808,
+          "miss_below_rate": 0.11015490533562823,
+          "miss_above_rate": 0.06196213425129088,
+          "mean_width": 168.5819425819347,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "1",
+          "n": 175,
+          "coverage": 0.8514285714285714,
+          "miss_below_rate": 0.08571428571428572,
+          "miss_above_rate": 0.06285714285714286,
+          "mean_width": 144.21775442309752,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "2",
+          "n": 1588,
+          "coverage": 0.8772040302267002,
+          "miss_below_rate": 0.07556675062972293,
+          "miss_above_rate": 0.04722921914357683,
+          "mean_width": 146.13408020052012,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "3",
+          "n": 5970,
+          "coverage": 0.8520938023450586,
+          "miss_below_rate": 0.08190954773869347,
+          "miss_above_rate": 0.0659966499162479,
+          "mean_width": 128.68565284987233,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "4",
+          "n": 3509,
+          "coverage": 0.8754630948988316,
+          "miss_below_rate": 0.06754060986035908,
+          "miss_above_rate": 0.05699629524080935,
+          "mean_width": 117.93436851445765,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "5",
+          "n": 468,
+          "coverage": 0.8760683760683761,
+          "miss_below_rate": 0.06837606837606838,
+          "miss_above_rate": 0.05555555555555555,
+          "mean_width": 137.6559801352032,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "7",
+          "n": 613,
+          "coverage": 0.8205546492659054,
+          "miss_below_rate": 0.08482871125611746,
+          "miss_above_rate": 0.09461663947797716,
+          "mean_width": 131.36850411342755,
+          "note": "",
+          "group_criterion_applies": true
+        },
+        {
+          "slice": "unknown",
+          "n": 3465,
+          "coverage": 0.8331890331890331,
+          "miss_below_rate": 0.09206349206349207,
+          "miss_above_rate": 0.07474747474747474,
+          "mean_width": 135.7504218680837,
+          "note": "",
+          "group_criterion_applies": true
+        }
+      ],
+      "worst_triage_group": {
+        "slice": "7",
+        "n": 613,
+        "coverage": 0.8205546492659054,
+        "meets": true
+      },
+      "by_hospital": {
+        "n_hospitals": 195,
+        "min": 0.0,
+        "p10": 0.7860952380952381,
+        "median": 0.8541666666666666,
+        "p90": 0.9344446849967525,
+        "max": 1.0,
+        "share_below_floor": 0.015384615384615385,
+        "floor": 0.6,
+        "median_rows_per_hospital": 92.0,
+        "note": "per-hospital coverage is noisy at this many rows per hospital; read the spread, not single hospitals"
+      },
+      "interval_score": {
+        "mean": 185.73776854421075,
+        "ci_low": 162.69914268432086,
+        "ci_high": 210.27333901415707,
+        "n_rows": 16369,
+        "n_hospitals": 195
+      },
+      "width": {
+        "mean": 131.50817308028945,
+        "median": 87.19673558903663,
+        "mean_ratio_vs_arm_i": 1.1011968469695723,
+        "median_ratio_vs_arm_i": 0.7966207823124833
+      },
+      "name": "(iii) offsets + bounded ACI replay (serving window)",
+      "mae_minutes": {
+        "mean": 28.92377850346511,
+        "ci_low": 25.437783728867846,
+        "ci_high": 32.5962398610108,
+        "n_rows": 16369,
+        "n_hospitals": 195
+      },
+      "paired_vs_arm_i": {
+        "mae_a": 28.92377850346511,
+        "mae_b": 33.50788997601795,
+        "delta": -4.584111472552838,
+        "ci_low": -5.769938539219541,
+        "ci_high": -3.5198018772313215,
+        "ci_half_width": 1.1250683309941096,
+        "relative_improvement": 0.13680692743809747,
+        "verdict": "BETTER"
+      },
+      "by_prior_visits_at_hospital": [
+        {
+          "bin": "0",
+          "n": 195,
+          "coverage": 0.8,
+          "mean_width": 122.1982166592031,
+          "mean_abs_log_offset": 0.0
+        },
+        {
+          "bin": "1-4",
+          "n": 762,
+          "coverage": 0.8779527559055118,
+          "mean_width": 152.19330723140146,
+          "mean_abs_log_offset": 0.526401882857783
+        },
+        {
+          "bin": "5-19",
+          "n": 2813,
+          "coverage": 0.8816210451475294,
+          "mean_width": 151.90433670297443,
+          "mean_abs_log_offset": 0.6471379849939931
+        },
+        {
+          "bin": "20+",
+          "n": 12599,
+          "coverage": 0.8474482101754107,
+          "mean_width": 125.84732388657181,
+          "mean_abs_log_offset": 0.6895041112365154
+        }
+      ],
+      "against_7_4_numbers": {
+        "worst_triage_group_coverage": 0.8205546492659054,
+        "worst_triage_group_met": true,
+        "marginal_coverage": 0.8541755757834932,
+        "marginal_in_band": false,
+        "share_hospitals_below_floor": 0.015384615384615385,
+        "hospital_criterion_max": 0.1,
+        "hospital_criterion_met": true,
+        "note": "reported factually; this secondary analysis is NOT the 7.4 verdict (Amendment V4-1 (ii), (iii))"
+      },
+      "aci": {
+        "bound_hits": 173,
+        "bound_hits_per_1000_visits": 10.568758018205143,
+        "share_of_hospitals_with_a_hit": 0.12307692307692308,
+        "share_of_visits_on_group_path": 1.0
+      }
+    }
+  },
+  "offsets": {
+    "mean_abs_log_offset": 0.6664169884534541,
+    "p50": 0.5619962016061005,
+    "p90": 1.3831808205505052,
+    "p99": 2.131182919165101,
+    "max": 2.7839024649756627,
+    "max_as_factor_on_minutes_plus_1": 16.18204776270011,
+    "share_of_visits_with_zero_offset": 0.0119127619280347,
+    "note": "no cap on the offset is pre-registered and none is applied (see the risk note in the README)"
+  },
+  "hospital_criterion": {
+    "i_static_no_offsets": false,
+    "ii_static_with_offsets": true,
+    "iii_offsets_with_aci": true
+  },
+  "notes": [
+    "This is the Amendment V4-1 (iii) secondary analysis, not the section 7.4 criterion; section 7.4 stays the static, cold-start grouped CV.",
+    "It assumes exchangeable visit order within a hospital (NHAMCS has no day of month). The per-hospital state models ONE deployment per site; the serving calibration keys carry no unit.",
+    "Hospital-cluster bootstrap intervals are CONDITIONAL ON THE FITTED CALIBRATION DRAW: they resample test hospitals only and understate the uncertainty from which hospitals calibrated (Amendment V4-1 (vi)).",
+    "Arms (i) and (ii) use a static calibration set; arm (iii) uses the serving window and updates it, so (iii) vs (ii) mixes the effect of ACI with the effect of the moving window.",
+    "Calibration scores of the training hospitals are computed WITHOUT offsets (they have no replay history); the offset-adjusted score joins the window only for the replayed hospital.",
+    "The median of an arm is its median quantile as shown: arm (i) the model's p50, arms (ii) and (iii) the p50 after the offset. MAE is in minutes.",
+    "No cap on the offset is pre-registered and none is applied: a hospital whose first visits are extreme can move its whole range. The offset size is reported above.",
+    "Metrics are unweighted (individual waits); no survey weights."
+  ]
+}

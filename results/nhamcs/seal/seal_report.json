@@ -1,0 +1,212 @@
+{
+  "generated_utc": "2026-11-28T00:17:34Z",
+  "note": "Only column positions, record counts and record lengths were read. No WAITTIME value, count or statistic was computed or copied from the data or the codebook.",
+  "schema_check_only": true,
+  "waittime_summarised": false,
+  "years": {
+    "2020": {
+      "crlf": true,
+      "files": {
+        "codebook_pdf": {
+          "bytes": 1872639,
+          "file": "raw/doc20-ed-508.pdf",
+          "sha256": "7156d4af7fb80ca5810a9cc257a0bfd9dd522ae9b7c9620f304bc1f95ebc3265",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc20-ed-508.pdf"
+        },
+        "data_file": {
+          "bytes": 35426240,
+          "file": "extracted/ed2020",
+          "sha256": "23fc26ed50d3f50746221914177498bdd1cee5401e665b5193de569cd1ea4aed",
+          "source_url": "unpacked from data_zip"
+        },
+        "data_zip": {
+          "bytes": 1522861,
+          "file": "raw/ed2020.zip",
+          "sha256": "eb63a0ccdcde98271d8afaad330ed98bad3cba4d78b0c0d65da42ecf69b4ddbe",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHAMCS/ed2020.zip"
+        },
+        "dictionary": {
+          "bytes": 21432,
+          "file": "raw/eddict2020.dct",
+          "sha256": "5f6130e28aa0b7ae25fda48aaa779a81812a5825134d16819f82b08ec518a388",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/eddict2020.dct"
+        },
+        "labels": {
+          "bytes": 71987,
+          "file": "raw/ed20lab.txt",
+          "sha256": "9b32b95332887a71fbb0c17a5e1f0b9073b54436258471bcbc6461d7821fd017",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/sas/ed20lab.txt"
+        },
+        "readme": {
+          "bytes": 5129,
+          "file": "raw/readme2020.txt",
+          "sha256": "c1b48b0f8aa642428b51543c35c114b21410dcb392c64df9c72655321567bff7",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/readme2020.txt"
+        }
+      },
+      "folder": "sealed_2020",
+      "mapping_check": {
+        "dictionary_columns": 912,
+        "dictionary_record_length": 2382,
+        "ok": true,
+        "problems": [],
+        "variable_labels": {
+          "AGE": "Patient age in years",
+          "ARREMS": "Arrival by ambulance",
+          "ARRTIME": "Arrival time (military time)",
+          "HOSPCODE": "Hospital number",
+          "IMMEDR": "Immediacy with which patient should be seen (unimputed)",
+          "INJURY": "Is visit related to an injury/trauma, overdose/poisoning, or adverse effect of medical/surgical treatment? - Recoded from INJPOISAD",
+          "MSA": "Metropolitan statistical area status",
+          "PATWT": "Patient visit weight",
+          "REGION": "Geographic region",
+          "SEX": "Patient sex",
+          "VDAYR": "Day of Week of Visit",
+          "VMONTH": "Month of Visit",
+          "WAITTIME": "Wait time to first provider (Physician/APRN/PA) contact, in minutes"
+        }
+      },
+      "record_lengths": {
+        "2382": 14860
+      },
+      "records": 14860,
+      "year": 2020
+    },
+    "2021": {
+      "crlf": true,
+      "files": {
+        "codebook_pdf": {
+          "bytes": 2041043,
+          "file": "raw/doc21-ed-508.pdf",
+          "sha256": "4ca51915129f1624f922c159bd5998167c7b3eea2e97d61daa8a0a61903c79ec",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc21-ed-508.pdf"
+        },
+        "data_file": {
+          "bytes": 38637488,
+          "file": "extracted/ed2021",
+          "sha256": "43031b6c08ecd0dd10ba1136b6849c22ffe9fc1dae68c5538078e4728b9f89b6",
+          "source_url": "unpacked from data_zip"
+        },
+        "data_zip": {
+          "bytes": 1662073,
+          "file": "raw/ed2021.zip",
+          "sha256": "781f4db44abd0710c0ea08c0bd9530955d0f166baf93d9cc11c141babd549d4e",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHAMCS/ed2021.zip"
+        },
+        "dictionary": {
+          "bytes": 21432,
+          "file": "raw/eddict2021.dct",
+          "sha256": "5f6130e28aa0b7ae25fda48aaa779a81812a5825134d16819f82b08ec518a388",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/eddict2021.dct"
+        },
+        "labels": {
+          "bytes": 72014,
+          "file": "raw/ed21lab.txt",
+          "sha256": "6f3e8fe43ccc06a30f6670733b5b39c5ad3f9818acedb0b98653908d6bbe576d",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/sas/ed21lab.txt"
+        },
+        "readme": {
+          "bytes": 5113,
+          "file": "raw/readme2021.txt",
+          "sha256": "7f20b8b53eefd8817ea353ae30f7cb88790a898dffc11d33a910d32f2b0a93af",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/readme2021.txt"
+        }
+      },
+      "folder": "sealed_2021",
+      "mapping_check": {
+        "dictionary_columns": 912,
+        "dictionary_record_length": 2382,
+        "ok": true,
+        "problems": [],
+        "variable_labels": {
+          "AGE": "Patient age in years",
+          "ARREMS": "Arrival by ambulance",
+          "ARRTIME": "Arrival time (military time)",
+          "HOSPCODE": "Hospital number",
+          "IMMEDR": "Immediacy with which patient should be seen (unimputed)",
+          "INJURY": "Is visit related to an injury/trauma, overdose/poisoning, or adverse effect of medical/surgical treatment? - Recoded from INJPOISAD",
+          "MSA": "Metropolitan statistical area status",
+          "PATWT": "Patient visit weight",
+          "REGION": "Geographic region",
+          "SEX": "Patient sex",
+          "VDAYR": "Day of Week of Visit",
+          "VMONTH": "Month of Visit",
+          "WAITTIME": "Wait time to first provider (Physician/APRN/PA) contact, in minutes"
+        }
+      },
+      "record_lengths": {
+        "2382": 16207
+      },
+      "records": 16207,
+      "year": 2021
+    },
+    "2022": {
+      "crlf": true,
+      "files": {
+        "codebook_pdf": {
+          "bytes": 2646922,
+          "file": "raw/doc22-ed-508.pdf",
+          "sha256": "2f79b33f790eb26e7d737ddb49169af66df047503f07e3ba2da07e92f6661490",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc22-ed-508.pdf"
+        },
+        "data_file": {
+          "bytes": 38203600,
+          "file": "extracted/ed2022",
+          "sha256": "6768193a45a8b05ea2494be508c435026c3ad520490dd2c5c89731b1fc4655ff",
+          "source_url": "unpacked from data_zip"
+        },
+        "data_zip": {
+          "bytes": 1666841,
+          "file": "raw/ed2022.zip",
+          "sha256": "a513693ed05b98bf94d2ff48b50de85afe48dd63cd7d43fb0930f914b18a9f25",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHAMCS/ed2022.zip"
+        },
+        "dictionary": {
+          "bytes": 21447,
+          "file": "raw/eddict2022.dct",
+          "sha256": "00f8bf6cf09bfa3f216ee560a68d4309573c6b7ea931fa022a5bbbcae260014f",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/eddict2022.dct"
+        },
+        "labels": {
+          "bytes": 72027,
+          "file": "raw/ed22lab.txt",
+          "sha256": "7bf1fdb247e797fd57c4f7cf2522bc66aba400d8065214bc7261dd265a70aa15",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/sas/ed22lab.txt"
+        },
+        "readme": {
+          "bytes": 5164,
+          "file": "raw/readme2022.txt",
+          "sha256": "5cc1269b3dd4b8aa77cfac6e5c7d22da442956cc2032739743a4067aa2b1d7cc",
+          "source_url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/readme2022.txt"
+        }
+      },
+      "folder": "sealed_2022",
+      "mapping_check": {
+        "dictionary_columns": 913,
+        "dictionary_record_length": 2382,
+        "ok": true,
+        "problems": [],
+        "variable_labels": {
+          "AGE": "Patient age in years",
+          "ARREMS": "Arrival by ambulance",
+          "ARRTIME": "Arrival time (military time)",
+          "HOSPCODE": "Hospital number",
+          "IMMEDR": "Immediacy with which patient should be seen (unimputed)",
+          "INJURY": "Is visit related to an injury/trauma, overdose/poisoning, or adverse effect of medical/surgical treatment? - Recoded from INJPOISAD",
+          "MSA": "Metropolitan statistical area status",
+          "PATWT": "Patient visit weight",
+          "REGION": "Geographic region",
+          "SEX": "Patient sex",
+          "VDAYR": "Day of Week of Visit",
+          "VMONTH": "Month of Visit",
+          "WAITTIME": "Wait time to first provider (Physician/APRN/PA) contact, in minutes"
+        }
+      },
+      "record_lengths": {
+        "2382": 16025
+      },
+      "records": 16025,
+      "year": 2022
+    }
+  }
+}

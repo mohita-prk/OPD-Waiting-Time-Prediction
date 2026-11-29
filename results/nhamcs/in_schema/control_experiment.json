@@ -1,0 +1,413 @@
+{
+  "label": "REAL US emergency-department waits; five input columns, department and wing are SYNTHETIC/proxy",
+  "status": "CONTROL experiment, not a final test; nothing here is the accuracy of a real hospital",
+  "design": {
+    "rows": 16369,
+    "hospitals": 195,
+    "folds": 5,
+    "fold_seed": 20261128,
+    "folds_detail": [
+      {
+        "rows": 3443,
+        "hospitals": 39
+      },
+      {
+        "rows": 3323,
+        "hospitals": 39
+      },
+      {
+        "rows": 3209,
+        "hospitals": 39
+      },
+      {
+        "rows": 2952,
+        "hospitals": 39
+      },
+      {
+        "rows": 3442,
+        "hospitals": 39
+      }
+    ],
+    "bootstrap": {
+      "unit": "hospital (whole hospitals resampled)",
+      "reps": 10000,
+      "seed": 20261128
+    },
+    "verdict_rule": "docs/EVALUATION_PROTOCOL.md 2.3: BETTER if CI upper < 0 and relative improvement >= 5%; WORSE if CI lower > 0; otherwise NO DETECTABLE DIFFERENCE",
+    "point_forecast": "p50 (median head); MAE of p50; pinball = mean over p10, p50, p90",
+    "ridge": "ridge (alpha 1.0) on log(1+wait), quantiles from training residuals",
+    "hgb": "three quantile-loss HistGradientBoosting heads, settings of config/model.yaml model.hgb",
+    "hybrid": "opd.models.hybrid.HybridModel on the 8 schema inputs (calendar off: NHAMCS has no date); without the synthetic columns they are constants",
+    "real_only_inputs": {
+      "ridge_and_hgb": [
+        "arrival_hour",
+        "age",
+        "department",
+        "wing",
+        "triage",
+        "ambulance",
+        "sex",
+        "metro",
+        "weekday",
+        "month",
+        "injury"
+      ],
+      "hybrid": [
+        "arrival_hour",
+        "department",
+        "wing"
+      ]
+    },
+    "synthetic_inputs": [
+      "patients_ahead",
+      "doctors_on_duty",
+      "avg_consult_min",
+      "lab_tests_pending",
+      "distance_km"
+    ]
+  },
+  "preregistration": {
+    "found": true,
+    "file": "docs/NHAMCS_IN_SCHEMA.md",
+    "sha256": "c0788b1f662b1e7006a7b03789eea0e9983c529f8298b11e1cbe2d12cbd2a51f",
+    "text": "**Expectation: adding the synthetic columns gives no detectable gain.**\n\nWhy: the five columns are generated from real covariates (hour, weekday, month, metro, triage, age, ambulance) that the\nreal-only models already see, plus per-hospital random draws and noise that are independent of the waits. They contain no\ninformation about the wait that is not already in the real columns.\n\nDesign, fixed in advance: hospital-grouped 5-fold cross-validation (GroupKFold with shuffle, seed 20261128) on the cleaned in-schema\ndata; models ridge (on log wait, alpha 1.0), HistGradientBoosting quantile heads, and the project's HybridModel; each with\nreal-only inputs and real+synthetic inputs, plus the global-median baseline. Metrics: MAE of the median prediction and mean\npinball loss over p10/p50/p90. Differences by a hospital-block bootstrap (whole hospitals resampled, 10,000 resamples, seed\n20261128), verdicts exactly as in `docs/EVALUATION_PROTOCOL.md` 2.3 (BETTER: CI upper < 0 and relative gain >= 5%; WORSE: CI lower\n> 0; otherwise NO DETECTABLE DIFFERENCE).\n\nPredicted verdicts for real+synthetic versus real-only: NO DETECTABLE DIFFERENCE for every model and metric. A WORSE verdict\nfor a flexible model (extra noise columns) would not surprise us. **A BETTER verdict would be a red flag for leakage, not a\nsuccess**, and would trigger an audit of the generator before anything is reported as a gain.\n\nAlso predicted: models beat the global-median baseline by little at most, because per-visit real columns explain about 3% of\nlog-wait and the rest is hospital-level; this is context, not part of the pre-registered claim.\n\nThis is a control, not a final test. It does not estimate the accuracy of any real hospital."
+  },
+  "scores": {
+    "median|baseline": {
+      "mae": {
+        "value": 33.01997678538701,
+        "ci_low": 28.919624889733825,
+        "ci_high": 37.47848802749716
+      },
+      "pinball": {
+        "value": 12.296041297574684,
+        "ci_low": 10.80201286118841,
+        "ci_high": 13.925995122357428
+      },
+      "coverage_80": {
+        "value": 0.8188649276070621,
+        "ci_low": 0.795146009587632,
+        "ci_high": 0.8419837832107863
+      },
+      "mean_width_min": 94.6592339177714
+    },
+    "ridge|real_only": {
+      "mae": {
+        "value": 33.0163351689208,
+        "ci_low": 28.996460832600594,
+        "ci_high": 37.33834630825723
+      },
+      "pinball": {
+        "value": 12.317816799488098,
+        "ci_low": 10.848267648020238,
+        "ci_high": 13.93984831381153
+      },
+      "coverage_80": {
+        "value": 0.785081556600892,
+        "ci_low": 0.7605783548075559,
+        "ci_high": 0.8082077330647255
+      },
+      "mean_width_min": 95.30772272507791
+    },
+    "ridge|real_plus_synthetic": {
+      "mae": {
+        "value": 33.08935858835507,
+        "ci_low": 29.084483883722804,
+        "ci_high": 37.41606678418046
+      },
+      "pinball": {
+        "value": 12.342226177193258,
+        "ci_low": 10.876971423213845,
+        "ci_high": 13.965468940265687
+      },
+      "coverage_80": {
+        "value": 0.7820880933471807,
+        "ci_low": 0.7573775960908554,
+        "ci_high": 0.8053310429790543
+      },
+      "mean_width_min": 95.0196446966903
+    },
+    "hgb|real_only": {
+      "mae": {
+        "value": 33.22577810139175,
+        "ci_low": 29.23508538660976,
+        "ci_high": 37.48756457323265
+      },
+      "pinball": {
+        "value": 12.315342910825533,
+        "ci_low": 10.835688484036053,
+        "ci_high": 13.921183029974214
+      },
+      "coverage_80": {
+        "value": 0.7649825890402591,
+        "ci_low": 0.7386055985891314,
+        "ci_high": 0.7899329576189874
+      },
+      "mean_width_min": 88.57769612132587
+    },
+    "hgb|real_plus_synthetic": {
+      "mae": {
+        "value": 33.21950577780176,
+        "ci_low": 29.21012565918522,
+        "ci_high": 37.553862271253934
+      },
+      "pinball": {
+        "value": 12.353150434335875,
+        "ci_low": 10.85259319160007,
+        "ci_high": 13.996944051955806
+      },
+      "coverage_80": {
+        "value": 0.7652269533875008,
+        "ci_low": 0.7395020072040925,
+        "ci_high": 0.7902000776906588
+      },
+      "mean_width_min": 86.8747227127617
+    },
+    "hybrid|real_only": {
+      "mae": {
+        "value": 33.09302381845845,
+        "ci_low": 29.050305829797406,
+        "ci_high": 37.46040689599919
+      },
+      "pinball": {
+        "value": 12.232106439116214,
+        "ci_low": 10.77709441895795,
+        "ci_high": 13.831929530730045
+      },
+      "coverage_80": {
+        "value": 0.7913739385423667,
+        "ci_low": 0.7660552346631667,
+        "ci_high": 0.8153077566346246
+      },
+      "mean_width_min": 94.84742089236785
+    },
+    "hybrid|real_plus_synthetic": {
+      "mae": {
+        "value": 33.30366390215229,
+        "ci_low": 29.267927237485523,
+        "ci_high": 37.65641479574358
+      },
+      "pinball": {
+        "value": 12.327325848215745,
+        "ci_low": 10.861051645363256,
+        "ci_high": 13.938646683852324
+      },
+      "coverage_80": {
+        "value": 0.7732909768464781,
+        "ci_low": 0.7479750487229551,
+        "ci_high": 0.7979679842118981
+      },
+      "mean_width_min": 92.86711862483817
+    }
+  },
+  "synthetic_vs_real_only": {
+    "ridge": {
+      "mae": {
+        "loss_a": 33.08935858835507,
+        "loss_b": 33.0163351689208,
+        "delta": 0.07302341943426872,
+        "ci_low": 0.0035930156756887053,
+        "ci_high": 0.1432593236299904,
+        "ci_half_width": 0.06983315397715084,
+        "relative_improvement": -0.002211736071270877,
+        "verdict": "WORSE"
+      },
+      "pinball": {
+        "loss_a": 12.342226177193258,
+        "loss_b": 12.317816799488098,
+        "delta": 0.024409377705158292,
+        "ci_low": -0.013930448205303904,
+        "ci_high": 0.06414910915692475,
+        "ci_half_width": 0.03903977868111433,
+        "relative_improvement": -0.001981631818568234,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      }
+    },
+    "hgb": {
+      "mae": {
+        "loss_a": 33.21950577780176,
+        "loss_b": 33.22577810139175,
+        "delta": -0.006272323589985227,
+        "ci_low": -0.2125012435465544,
+        "ci_high": 0.17378622060934942,
+        "ci_half_width": 0.1931437320779519,
+        "relative_improvement": 0.0001887788322322779,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      },
+      "pinball": {
+        "loss_a": 12.353150434335875,
+        "loss_b": 12.315342910825533,
+        "delta": 0.03780752351034137,
+        "ci_low": -0.0440895472222889,
+        "ci_high": 0.1275214436089321,
+        "ci_half_width": 0.0858054954156105,
+        "relative_improvement": -0.003069952967132388,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      }
+    },
+    "hybrid": {
+      "mae": {
+        "loss_a": 33.30366390215229,
+        "loss_b": 33.09302381845845,
+        "delta": 0.21064008369383308,
+        "ci_low": 0.10566196012901556,
+        "ci_high": 0.3220725303127263,
+        "ci_half_width": 0.10820528509185537,
+        "relative_improvement": -0.0063650902634152596,
+        "verdict": "WORSE"
+      },
+      "pinball": {
+        "loss_a": 12.327325848215745,
+        "loss_b": 12.232106439116214,
+        "delta": 0.09521940909952983,
+        "ci_low": 0.042718619539324765,
+        "ci_high": 0.150366841290416,
+        "ci_half_width": 0.05382411087554562,
+        "relative_improvement": -0.007784383627911845,
+        "verdict": "WORSE"
+      }
+    }
+  },
+  "vs_median": {
+    "ridge|real_only": {
+      "mae": {
+        "loss_a": 33.0163351689208,
+        "loss_b": 33.01997678538701,
+        "delta": -0.0036416164662155287,
+        "ci_low": -0.3961282209063174,
+        "ci_high": 0.38894509386064574,
+        "ci_half_width": 0.39253665738348154,
+        "relative_improvement": 0.00011028525216356343,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      },
+      "pinball": {
+        "loss_a": 12.317816799488098,
+        "loss_b": 12.296041297574684,
+        "delta": 0.02177550191341588,
+        "ci_low": -0.19453667620094475,
+        "ci_high": 0.2461179180380643,
+        "ci_half_width": 0.22032729711950452,
+        "relative_improvement": -0.0017709359773953345,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      }
+    },
+    "ridge|real_plus_synthetic": {
+      "mae": {
+        "loss_a": 33.08935858835507,
+        "loss_b": 33.01997678538701,
+        "delta": 0.06938180296805327,
+        "ci_low": -0.3339231072353549,
+        "ci_high": 0.4727882527159838,
+        "ci_half_width": 0.40335567997566935,
+        "relative_improvement": -0.0021012068972369744,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      },
+      "pinball": {
+        "loss_a": 12.342226177193258,
+        "loss_b": 12.296041297574684,
+        "delta": 0.046184879618574155,
+        "ci_low": -0.17505650922660404,
+        "ci_high": 0.27913758356080093,
+        "ci_half_width": 0.22709704639370248,
+        "relative_improvement": -0.003756077139045022,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      }
+    },
+    "hgb|real_only": {
+      "mae": {
+        "loss_a": 33.22577810139175,
+        "loss_b": 33.01997678538701,
+        "delta": 0.20580131600472956,
+        "ci_low": -0.25428184558360695,
+        "ci_high": 0.6883669850945585,
+        "ci_half_width": 0.47132441533908276,
+        "relative_improvement": -0.006232630547935922,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      },
+      "pinball": {
+        "loss_a": 12.315342910825533,
+        "loss_b": 12.296041297574684,
+        "delta": 0.01930161325084869,
+        "ci_low": -0.18767597292616817,
+        "ci_high": 0.22146139579116056,
+        "ci_half_width": 0.20456868435866438,
+        "relative_improvement": -0.0015697420644363639,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      }
+    },
+    "hgb|real_plus_synthetic": {
+      "mae": {
+        "loss_a": 33.21950577780176,
+        "loss_b": 33.01997678538701,
+        "delta": 0.19952899241474445,
+        "ci_low": -0.17325162400151464,
+        "ci_high": 0.5977571088166775,
+        "ci_half_width": 0.3855043664090961,
+        "relative_improvement": -0.006042675126987069,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      },
+      "pinball": {
+        "loss_a": 12.353150434335875,
+        "loss_b": 12.296041297574684,
+        "delta": 0.05710913676119003,
+        "ci_low": -0.12423308334025691,
+        "ci_high": 0.2370306879879388,
+        "ci_half_width": 0.18063188566409785,
+        "relative_improvement": -0.0046445140658771,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      }
+    },
+    "hybrid|real_only": {
+      "mae": {
+        "loss_a": 33.09302381845845,
+        "loss_b": 33.01997678538701,
+        "delta": 0.07304703307143574,
+        "ci_low": -0.2149276191525828,
+        "ci_high": 0.3724491070432756,
+        "ci_half_width": 0.29368836309792923,
+        "relative_improvement": -0.0022122072812530455,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      },
+      "pinball": {
+        "loss_a": 12.232106439116214,
+        "loss_b": 12.296041297574684,
+        "delta": -0.06393485845846979,
+        "ci_low": -0.23618554849328688,
+        "ci_high": 0.10350875137408247,
+        "ci_half_width": 0.16984714993368466,
+        "relative_improvement": 0.005199629450746965,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      }
+    },
+    "hybrid|real_plus_synthetic": {
+      "mae": {
+        "loss_a": 33.30366390215229,
+        "loss_b": 33.01997678538701,
+        "delta": 0.28368711676526887,
+        "ci_low": -0.05103885288443311,
+        "ci_high": 0.6284838949656338,
+        "ci_half_width": 0.33976137392503347,
+        "relative_improvement": -0.008591378443694864,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      },
+      "pinball": {
+        "loss_a": 12.327325848215745,
+        "loss_b": 12.296041297574684,
+        "delta": 0.03128455064106007,
+        "ci_low": -0.13209062626636356,
+        "ci_high": 0.19667220604623636,
+        "ci_half_width": 0.16438141615629998,
+        "relative_improvement": -0.002544278266797277,
+        "verdict": "NO DETECTABLE DIFFERENCE"
+      }
+    }
+  },
+  "reading": [
+    "ridge mae: adding the synthetic columns -> WORSE (delta +0.073, 95% CI [+0.004, +0.143]); differences smaller than 0.070 cannot be detected",
+    "ridge pinball: adding the synthetic columns -> NO DETECTABLE DIFFERENCE (delta +0.024, 95% CI [-0.014, +0.064]); differences smaller than 0.039 cannot be detected",
+    "hgb mae: adding the synthetic columns -> NO DETECTABLE DIFFERENCE (delta -0.006, 95% CI [-0.213, +0.174]); differences smaller than 0.193 cannot be detected",
+    "hgb pinball: adding the synthetic columns -> NO DETECTABLE DIFFERENCE (delta +0.038, 95% CI [-0.044, +0.128]); differences smaller than 0.086 cannot be detected",
+    "hybrid mae: adding the synthetic columns -> WORSE (delta +0.211, 95% CI [+0.106, +0.322]); differences smaller than 0.108 cannot be detected",
+    "hybrid pinball: adding the synthetic columns -> WORSE (delta +0.095, 95% CI [+0.043, +0.150]); differences smaller than 0.054 cannot be detected"
+  ]
+}

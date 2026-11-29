@@ -1,0 +1,172 @@
+{
+  "label": "REAL US emergency-department waits; five input columns, department and wing are SYNTHETIC/proxy",
+  "generator_seed": 20261128,
+  "guarantees": {
+    "target_in_signature": false,
+    "rejects_a_frame_with_the_wait_column": true,
+    "allowed_inputs": [
+      "hospital",
+      "arrival_hour",
+      "weekday",
+      "month",
+      "region",
+      "metro",
+      "triage",
+      "age",
+      "injury",
+      "ambulance"
+    ],
+    "permutation_test": {
+      "shuffles": 3,
+      "all_bit_identical": true,
+      "runs": [
+        {
+          "bit_identical": true,
+          "share_of_waits_moved": 0.9783737552691062
+        },
+        {
+          "bit_identical": true,
+          "share_of_waits_moved": 0.9793512126580732
+        },
+        {
+          "bit_identical": true,
+          "share_of_waits_moved": 0.9802064878734192
+        }
+      ]
+    }
+  },
+  "spearman_with_wait": {
+    "patients_ahead": {
+      "spearman": 0.03458604794153512,
+      "ci_low": -0.0159208644249763,
+      "ci_high": 0.08204336471011751,
+      "n_rows": 16369,
+      "n_hospitals": 195,
+      "reps": 2000,
+      "built_from": [
+        "hospital_busyness",
+        "hour_wave",
+        "metro",
+        "weekday",
+        "winter"
+      ],
+      "via_real_covariates_spearman": 0.04043277958729711,
+      "remainder_spearman": 0.021389374206043005,
+      "ci_includes_zero": true,
+      "other_seeds": {
+        "n_seeds": 200,
+        "mean": 0.012754289798561249,
+        "sd": 0.02287618348170853,
+        "p2_5": -0.03189221622473694,
+        "p97_5": 0.06003813840724767,
+        "this_seed_inside": true
+      }
+    },
+    "doctors_on_duty": {
+      "spearman": 0.04407639532528057,
+      "ci_low": -0.030244810844151686,
+      "ci_high": 0.11464104966473752,
+      "n_rows": 16369,
+      "n_hospitals": 195,
+      "reps": 2000,
+      "built_from": [
+        "hospital_size",
+        "hour_wave"
+      ],
+      "via_real_covariates_spearman": 0.06252972806798815,
+      "remainder_spearman": 0.0234866389930672,
+      "ci_includes_zero": true,
+      "other_seeds": {
+        "n_seeds": 200,
+        "mean": 0.007683152246501016,
+        "sd": 0.040135693022145945,
+        "p2_5": -0.06921123492887855,
+        "p97_5": 0.07684359864272408,
+        "this_seed_inside": true
+      }
+    },
+    "avg_consult_min": {
+      "spearman": -0.01651314807998782,
+      "ci_low": -0.05210706989924408,
+      "ci_high": 0.019217857640514185,
+      "n_rows": 16369,
+      "n_hospitals": 195,
+      "reps": 2000,
+      "built_from": [
+        "acuity",
+        "age",
+        "hospital_pace"
+      ],
+      "via_real_covariates_spearman": -0.05116181960521668,
+      "remainder_spearman": 0.0029399385510488598,
+      "ci_includes_zero": true,
+      "other_seeds": {
+        "n_seeds": 200,
+        "mean": -0.021182856189468094,
+        "sd": 0.01837378421946413,
+        "p2_5": -0.056873181025472105,
+        "p97_5": 0.014204909493150092,
+        "this_seed_inside": true
+      }
+    },
+    "lab_tests_pending": {
+      "spearman": -0.023438409829489918,
+      "ci_low": -0.06078966048878537,
+      "ci_high": 0.010942244182001681,
+      "n_rows": 16369,
+      "n_hospitals": 195,
+      "reps": 2000,
+      "built_from": [
+        "acuity",
+        "age",
+        "ambulance",
+        "hospital_busyness"
+      ],
+      "via_real_covariates_spearman": -0.07119462906645736,
+      "remainder_spearman": 0.016238736324670905,
+      "ci_includes_zero": true,
+      "other_seeds": {
+        "n_seeds": 200,
+        "mean": -0.04190855088862178,
+        "sd": 0.01484203078226049,
+        "p2_5": -0.06981073474773444,
+        "p97_5": -0.013273056166014898,
+        "this_seed_inside": true
+      }
+    },
+    "distance_km": {
+      "spearman": 0.003040272465351362,
+      "ci_low": -0.040212209114360055,
+      "ci_high": 0.044905369308227236,
+      "n_rows": 16369,
+      "n_hospitals": 195,
+      "reps": 2000,
+      "built_from": [
+        "hospital_catchment",
+        "rural"
+      ],
+      "via_real_covariates_spearman": 0.015760487576510513,
+      "remainder_spearman": 0.010197055408156196,
+      "ci_includes_zero": true,
+      "other_seeds": {
+        "n_seeds": 200,
+        "mean": -0.013090431101983116,
+        "sd": 0.019314647028752505,
+        "p2_5": -0.052966470598778397,
+        "p97_5": 0.024271191817709467,
+        "this_seed_inside": true
+      }
+    }
+  },
+  "reference_real_column": {
+    "arrival_hour": {
+      "spearman": 0.044615921237443956,
+      "ci_low": 0.021406604103344818,
+      "ci_high": 0.06947605893995806,
+      "n_rows": 16369,
+      "n_hospitals": 195,
+      "reps": 2000
+    }
+  },
+  "reading": "A correlation of a synthetic column with the wait can only come from (1) the real covariates it is built from ('via_real_covariates_spearman': the fit of the column on those covariates, no hospital id, no wait), or (2) chance in the per-hospital random draws ('other_seeds': regenerating with other seeds shows how large that chance part is). The wait is never an input."
+}

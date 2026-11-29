@@ -1,0 +1,343 @@
+{
+  "label": "REAL US emergency-department waits; five input columns, department and wing are SYNTHETIC/proxy",
+  "hospitals": {
+    "train": 117,
+    "calibration": 39,
+    "test": 39
+  },
+  "rows": {
+    "train": 10341,
+    "calibration": 2974,
+    "test": 3054
+  },
+  "model": {
+    "kind": "hybrid",
+    "version": "nhamcs-in-schema-1",
+    "artifact_sha256": "036b49ab1fe23723d05ea64b7e3a29ceae3d39040cae42268bd7f5e9b9fc1f8a",
+    "files": [
+      "calibration_set.csv",
+      "fallback.joblib",
+      "manifest.json",
+      "model.joblib"
+    ],
+    "use_calendar": false,
+    "fallback": "fallback.joblib",
+    "metrics": {
+      "mae_p50_test_hospitals": 39.31238247176816,
+      "mae_train_median_test_hospitals": 39.03634577603143
+    }
+  },
+  "pipeline": {
+    "ready": true,
+    "status": "ready",
+    "predictions_logged": 5
+  },
+  "requests": [
+    {
+      "record_id": "N002050",
+      "actual_wait_min": 1.0,
+      "request": {
+        "patients_ahead": 6,
+        "doctors_on_duty": 5,
+        "arrival_hour": 11,
+        "avg_consult_min": 15.2,
+        "lab_tests_pending": 35.0,
+        "distance_km": 39.3,
+        "department": "Orthopaedics",
+        "wing": "Old Wing"
+      },
+      "estimate": 45.4,
+      "range": {
+        "low": 4.0,
+        "high": 121.9,
+        "confidence": 0.8
+      },
+      "median": 19.9,
+      "model_kind": "hybrid",
+      "status": "ready",
+      "warnings": [],
+      "drivers": [
+        {
+          "key": "distance",
+          "factor": "Distance from the hospital",
+          "minutes": 5.83
+        },
+        {
+          "key": "department",
+          "factor": "Department",
+          "minutes": -3.35
+        },
+        {
+          "key": "queue",
+          "factor": "Queue pressure (patients ahead, doctors, consultation time)",
+          "minutes": -2.87
+        },
+        {
+          "key": "time",
+          "factor": "Time of day and calendar",
+          "minutes": -0.45
+        },
+        {
+          "key": "lab",
+          "factor": "Lab backlog",
+          "minutes": -0.37
+        },
+        {
+          "key": "wing",
+          "factor": "Wing",
+          "minutes": 0.0
+        },
+        {
+          "key": "safety_margin",
+          "minutes": 25.5,
+          "factor": "Safety margin (leans towards the longer wait)"
+        }
+      ]
+    },
+    {
+      "record_id": "N006392",
+      "actual_wait_min": 4.0,
+      "request": {
+        "patients_ahead": 39,
+        "doctors_on_duty": 3,
+        "arrival_hour": 6,
+        "avg_consult_min": 13.9,
+        "lab_tests_pending": 26.0,
+        "distance_km": 9.4,
+        "department": "General",
+        "wing": "New Wing"
+      },
+      "estimate": 20.6,
+      "range": {
+        "low": 4.0,
+        "high": 51.9,
+        "confidence": 0.8
+      },
+      "median": 10.1,
+      "model_kind": "hybrid",
+      "status": "ready",
+      "warnings": [],
+      "drivers": [
+        {
+          "key": "wing",
+          "factor": "Wing",
+          "minutes": -8.95
+        },
+        {
+          "key": "time",
+          "factor": "Time of day and calendar",
+          "minutes": -1.58
+        },
+        {
+          "key": "queue",
+          "factor": "Queue pressure (patients ahead, doctors, consultation time)",
+          "minutes": -0.73
+        },
+        {
+          "key": "distance",
+          "factor": "Distance from the hospital",
+          "minutes": 0.34
+        },
+        {
+          "key": "lab",
+          "factor": "Lab backlog",
+          "minutes": -0.1
+        },
+        {
+          "key": "department",
+          "factor": "Department",
+          "minutes": 0.0
+        },
+        {
+          "key": "safety_margin",
+          "minutes": 10.44,
+          "factor": "Safety margin (leans towards the longer wait)"
+        }
+      ]
+    },
+    {
+      "record_id": "N000531",
+      "actual_wait_min": 119.0,
+      "request": {
+        "patients_ahead": 75,
+        "doctors_on_duty": 8,
+        "arrival_hour": 10,
+        "avg_consult_min": 8.6,
+        "lab_tests_pending": 7.0,
+        "distance_km": 13.7,
+        "department": "Orthopaedics",
+        "wing": "Old Wing"
+      },
+      "estimate": 50.3,
+      "range": {
+        "low": 7.8,
+        "high": 130.7,
+        "confidence": 0.8
+      },
+      "median": 23.5,
+      "model_kind": "hybrid",
+      "status": "ready",
+      "warnings": [],
+      "drivers": [
+        {
+          "key": "queue",
+          "factor": "Queue pressure (patients ahead, doctors, consultation time)",
+          "minutes": 3.45
+        },
+        {
+          "key": "department",
+          "factor": "Department",
+          "minutes": -3.19
+        },
+        {
+          "key": "lab",
+          "factor": "Lab backlog",
+          "minutes": 2.33
+        },
+        {
+          "key": "time",
+          "factor": "Time of day and calendar",
+          "minutes": -0.67
+        },
+        {
+          "key": "distance",
+          "factor": "Distance from the hospital",
+          "minutes": 0.39
+        },
+        {
+          "key": "wing",
+          "factor": "Wing",
+          "minutes": 0.0
+        },
+        {
+          "key": "safety_margin",
+          "minutes": 26.8,
+          "factor": "Safety margin (leans towards the longer wait)"
+        }
+      ]
+    },
+    {
+      "record_id": "N009212",
+      "actual_wait_min": 27.0,
+      "request": {
+        "patients_ahead": 48,
+        "doctors_on_duty": 10,
+        "arrival_hour": 15,
+        "avg_consult_min": 11.5,
+        "lab_tests_pending": 1.0,
+        "distance_km": 30.9,
+        "department": "General",
+        "wing": "Annexe"
+      },
+      "estimate": 32.3,
+      "range": {
+        "low": 5.2,
+        "high": 84.1,
+        "confidence": 0.8
+      },
+      "median": 15.0,
+      "model_kind": "hybrid",
+      "status": "ready",
+      "warnings": [],
+      "drivers": [
+        {
+          "key": "wing",
+          "factor": "Wing",
+          "minutes": -9.99
+        },
+        {
+          "key": "lab",
+          "factor": "Lab backlog",
+          "minutes": 1.48
+        },
+        {
+          "key": "distance",
+          "factor": "Distance from the hospital",
+          "minutes": 1.45
+        },
+        {
+          "key": "queue",
+          "factor": "Queue pressure (patients ahead, doctors, consultation time)",
+          "minutes": 0.78
+        },
+        {
+          "key": "time",
+          "factor": "Time of day and calendar",
+          "minutes": 0.15
+        },
+        {
+          "key": "department",
+          "factor": "Department",
+          "minutes": 0.0
+        },
+        {
+          "key": "safety_margin",
+          "minutes": 17.26,
+          "factor": "Safety margin (leans towards the longer wait)"
+        }
+      ]
+    },
+    {
+      "record_id": "N011939",
+      "actual_wait_min": 1.0,
+      "request": {
+        "patients_ahead": 53,
+        "doctors_on_duty": 6,
+        "arrival_hour": 20,
+        "avg_consult_min": 11.2,
+        "lab_tests_pending": 16.0,
+        "distance_km": 16.7,
+        "department": "Orthopaedics",
+        "wing": "Annexe"
+      },
+      "estimate": 33.2,
+      "range": {
+        "low": 6.3,
+        "high": 87.3,
+        "confidence": 0.8
+      },
+      "median": 15.1,
+      "model_kind": "hybrid",
+      "status": "ready",
+      "warnings": [],
+      "drivers": [
+        {
+          "key": "wing",
+          "factor": "Wing",
+          "minutes": -5.43
+        },
+        {
+          "key": "department",
+          "factor": "Department",
+          "minutes": -2.12
+        },
+        {
+          "key": "queue",
+          "factor": "Queue pressure (patients ahead, doctors, consultation time)",
+          "minutes": 1.29
+        },
+        {
+          "key": "time",
+          "factor": "Time of day and calendar",
+          "minutes": 0.21
+        },
+        {
+          "key": "lab",
+          "factor": "Lab backlog",
+          "minutes": 0.02
+        },
+        {
+          "key": "distance",
+          "factor": "Distance from the hospital",
+          "minutes": 0.02
+        },
+        {
+          "key": "safety_margin",
+          "minutes": 18.03,
+          "factor": "Safety margin (leans towards the longer wait)"
+        }
+      ]
+    }
+  ],
+  "reading": "The wiring works end to end on real waits. The five rows are a demonstration, not an evaluation: the model sees synthetic inputs, so these numbers say nothing about a real hospital."
+}

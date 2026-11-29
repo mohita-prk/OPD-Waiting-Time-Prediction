@@ -1,0 +1,290 @@
+{
+  "synthetic": true,
+  "variant": "v2: realistic noise SHAPE under a stated assumption (not realistic about outpatient clinics)",
+  "seed": 20261128,
+  "start_date": "2024-01-01",
+  "rows_clean": 14668,
+  "rows_raw": 14712,
+  "clean_sha256": "5de624ea47ba6b9255ed8d1acba1742854dac39ac6861efb52b4d4a3b62cec7c",
+  "raw_sha256": "c0a120bc0ad3b5562b5d6d0cab725ef41bc073401cd968dfaa6b4b4fcae952b0",
+  "no_model_trained": true,
+  "reserved": "months of this set are reserved for a future pre-registered experiment; only fidelity statistics were computed",
+  "assumption": "NHAMCS waits are US ED waits (median 15 min); only the dimensionless shape was borrowed, never the scale; applying it to outpatient-like waits is an ASSUMPTION",
+  "noise_model": {
+    "zero_share": 0.0438,
+    "hospital_sigma_log": 0.8169,
+    "shape_cap": 86.2,
+    "signal_floor": 5.0,
+    "within": {
+      "sigma": 1.0872,
+      "tail_q": 0.5,
+      "xi": 0.0147,
+      "beta": 2.2295
+    },
+    "scale_k": 0.024388509638570324,
+    "target_median_abs_noise_min": 3.688819945392707,
+    "shape_mean": 2.5013157389736107,
+    "n_units": 108,
+    "unit": "department x wing x month",
+    "scale_rule": "k makes the median |noise| equal to the old Gaussian generator's, from the SDs in the config"
+  },
+  "range_check": {
+    "hard_range_max": 600,
+    "clip_min_max": [
+      5,
+      600
+    ],
+    "rows_above_hard_max_before_clip": 0,
+    "rows_below_lower_clip": 0,
+    "max_wait_before_clip": 353.0,
+    "validate_frame_issues": 0,
+    "choice": "clipped at the schema's hard maximum of 600 minutes and at 5 minutes below; schema.py is not changed; the number clipped is reported above"
+  },
+  "faults_injected": {
+    "stuck_sensor": 140,
+    "unit_slip": 73,
+    "sentinel": 59,
+    "target_typo": 44,
+    "duplicate_row": 44
+  },
+  "cleaning_report": {
+    "rows_before": 14712,
+    "rows_after": 14668,
+    "units": 73,
+    "sentinels": 59,
+    "stuck": 141,
+    "target": 79,
+    "duplicates": 44
+  },
+  "cleaning_check": {
+    "unit_slip": {
+      "injected": 73,
+      "handled": 73,
+      "missed": 0
+    },
+    "sentinel": {
+      "injected": 59,
+      "handled": 59,
+      "missed": 0
+    },
+    "stuck_sensor": {
+      "injected": 140,
+      "handled": 140,
+      "missed": 0
+    },
+    "target_typo": {
+      "injected": 44,
+      "handled": 44,
+      "missed": 0
+    },
+    "duplicate_row": {
+      "injected": 44,
+      "handled": 44,
+      "missed": 0
+    },
+    "false_positives": {
+      "good_waits_changed_by_typo_rule": 35,
+      "good_waits_above_200": 35,
+      "good_distances_changed": 0,
+      "good_lab_values_blanked": 0
+    }
+  },
+  "typo_rule_effect": {
+    "good_waits_changed": 35,
+    "good_waits_above_200": 35,
+    "share_of_rows_changed": 0.002386146713935097,
+    "abs_error_of_changed_min": {
+      "mean": 207.46285714285713,
+      "max": 317.7
+    },
+    "typos_recovered": 44,
+    "typos_injected": 44,
+    "rule": "cleaning divides every wait above 200 minutes by 10, assuming it is a typo; legitimate long waits are damaged"
+  },
+  "fidelity": {
+    "label": "SYNTHETIC noise shape compared with the REAL shape stored in results/nhamcs/noise_fit/noise_fit.json",
+    "old_noise_gaussian": {
+      "n": 14684,
+      "median": 0.0,
+      "mad_scaled": 5.9304,
+      "skew": 0.001922648882082882,
+      "excess_kurtosis": 0.18867690947574633,
+      "z_quantiles": {
+        "p1": -2.1920949682989344,
+        "p10": -1.1803588290840417,
+        "p50": 0.0,
+        "p90": 1.1803588290840417,
+        "p99": 2.1920949682989344,
+        "p99.9": 3.0886618103330465
+      },
+      "gpd_xi_p90": -0.19921737626201402,
+      "gpd_xi_p95": -0.19657795057195931,
+      "ks_vs_gaussian": 0.038602672834728735
+    },
+    "new_noise": {
+      "n": 14668,
+      "median": -2.83030995866909,
+      "mad_scaled": 2.9639876890294676,
+      "skew": 7.05847021782818,
+      "excess_kurtosis": 85.85449370045403,
+      "z_quantiles": {
+        "p1": -1.8480385002115258,
+        "p10": -1.0703741770140363,
+        "p50": 0.0,
+        "p90": 2.899678802302626,
+        "p99": 14.359076819464793,
+        "p99.9": 36.60417876108115
+      },
+      "gpd_xi_p90": 0.3787341900226145,
+      "gpd_xi_p95": 0.32952323129312355,
+      "ks_vs_gaussian": 0.23978974002318343
+    },
+    "new_dimensionless_shape_w": {
+      "n": 14668,
+      "median": 0.8517432207920863,
+      "mad_scaled": 1.010071566601172,
+      "skew": 6.187898215066017,
+      "excess_kurtosis": 60.38820032437775,
+      "z_quantiles": {
+        "p1": -0.8432503685438343,
+        "p10": -0.7361056665650585,
+        "p50": 5.494194509070294e-17,
+        "p90": 4.405686815049992,
+        "p99": 19.978362591899856,
+        "p99.9": 47.25632544036411
+      },
+      "gpd_xi_p90": 0.32791327841600204,
+      "gpd_xi_p95": 0.32620854674686517,
+      "ks_vs_gaussian": 0.30259138772122074,
+      "ratio_quantiles": {
+        "p10": 0.10822381698071774,
+        "p50": 0.8517432207920863,
+        "p90": 5.301802204023758,
+        "p99": 21.031319222118622,
+        "p99.9": 48.58401389015548
+      },
+      "mean": 2.223913820396567,
+      "cv": 1.93444457834546,
+      "zero_share": 0.04581401690755386
+    },
+    "noise_minutes": {
+      "old": {
+        "mean": 0.04733042767638246,
+        "sd": 5.543965339213967,
+        "median": 0.0,
+        "median_abs": 4.0,
+        "p1": -13.0,
+        "p99": 13.0,
+        "p99.9": 18.316999999999098,
+        "max": 24.0,
+        "min": -24.0
+      },
+      "new": {
+        "mean": -0.586901436483065,
+        "sd": 9.68565130719846,
+        "median": -2.83030995866909,
+        "median_abs": 3.688819945392707,
+        "p1": -8.307873322148534,
+        "p99": 39.72981696005296,
+        "p99.9": 105.66402525620937,
+        "max": 236.78919546894076,
+        "min": -12.200672601813112
+      },
+      "realised_mean_w": 2.223913820396567,
+      "population_mean_w": 2.5013157389736107
+    },
+    "wait_old": {
+      "mean": 87.68979842004903,
+      "median": 86.0,
+      "sd": 30.25873357714754,
+      "p90": 128.0,
+      "p99": 164.0,
+      "max": 213.0,
+      "skew": 0.3655346242643503,
+      "share_above_200": 0.0006129120130754563
+    },
+    "wait_new": {
+      "mean": 86.8566948459231,
+      "median": 84.0,
+      "sd": 30.996755518941633,
+      "p90": 127.30000000000109,
+      "p99": 169.0,
+      "max": 353.0,
+      "skew": 0.6433300922268803,
+      "share_above_200": 0.002386146713935097
+    },
+    "gaussian_reference_z_quantiles": {
+      "p1": -2.3263478740408408,
+      "p10": -1.2815515655446004,
+      "p50": 0.0,
+      "p90": 1.2815515655446004,
+      "p99": 2.3263478740408408,
+      "p99.9": 3.090232306167813
+    },
+    "real_dimensionless_shape": {
+      "ratio_quantiles": {
+        "p10": 0.11973463777754925,
+        "p50": 0.8980097833316194,
+        "p90": 5.807129932211138,
+        "p99": 20.512938144049702,
+        "p99.9": 49.98969021067747
+      },
+      "mean": 2.345256226171086,
+      "cv": 1.9060732531099092,
+      "zero_share": 0.043802309243081435,
+      "n": 16369,
+      "median": 15.0,
+      "mad_scaled": 17.7912,
+      "skew": 5.970643872348302,
+      "excess_kurtosis": 55.73619282392315,
+      "z_quantiles": {
+        "p1": -0.843113449345744,
+        "p10": -0.7306983227663114,
+        "p50": 0.0,
+        "p90": 4.609020189756734,
+        "p99": 18.415846036242606,
+        "p99.9": 46.09065155807323
+      },
+      "gpd_xi_p90": 0.26606955231028,
+      "gpd_xi_p95": 0.37138794907233896,
+      "ks_vs_gaussian": 0.2999115801272252
+    },
+    "real_tail_index": {
+      "gpd_xi_range": [
+        -0.05369143945120591,
+        0.3518853579674963
+      ],
+      "hill_alpha_range": [
+        1.6727928116977555,
+        3.4851055798185118
+      ]
+    },
+    "ratio_quantile_error_new_vs_real": {
+      "p10": -0.09613609737741102,
+      "p50": -0.05152122326316311,
+      "p90": -0.08701849865359734,
+      "p99": 0.02527093263913005,
+      "p99.9": -0.028119324496668874
+    }
+  },
+  "roles": {
+    "tune_months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "select_months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "final_test_months": [
+      11,
+      12
+    ]
+  }
+}

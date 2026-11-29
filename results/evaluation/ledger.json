@@ -1,0 +1,353 @@
+[
+  {
+    "time_utc": "2026-11-26T18:16:22Z",
+    "event": "protocol_registered",
+    "sha256_of_protocol": "75df4732d7b1f347aa5acbb13a19914038e57a91242cb1e8f0ef38f2bbfb5c7c",
+    "sha256_frozen_tree": "",
+    "months_read": [],
+    "reason": "v3 protocol registered before any modelling change"
+  },
+  {
+    "time_utc": "2026-11-26T20:33:52Z",
+    "event": "protocol_amended",
+    "sha256_of_protocol": "043746a1d8e685af10d1c10ffbf088036247222aae88df531ec2d96667fd945e",
+    "sha256_frozen_tree": "",
+    "months_read": [],
+    "reason": "Amendment 1: synthetic data set registered, rules for its use"
+  },
+  {
+    "time_utc": "2026-11-26T20:33:52Z",
+    "event": "synthetic_data_registered",
+    "sha256_of_protocol": "043746a1d8e685af10d1c10ffbf088036247222aae88df531ec2d96667fd945e",
+    "sha256_frozen_tree": "6a69fbbefd92a5d75dbbb3670a62e29766bce6fda588618626c8a2011ad376d5",
+    "months_read": [],
+    "reason": "synthetic clean sha256 6a69fbbefd92a5d75dbbb3670a62e29766bce6fda588618626c8a2011ad376d5; raw sha256 fa2d832556d30804990c65b6ba980767895a5414c91f6063c73e4f722e9700cd; seed 20261127; months 11-12 unread"
+  },
+  {
+    "time_utc": "2026-11-26T21:46:23Z",
+    "event": "protocol_amended",
+    "sha256_of_protocol": "67ce05efb521b542decb52dd7f88a5bf484386108789117f6ac7123c90d38a57",
+    "sha256_frozen_tree": "",
+    "months_read": [],
+    "reason": "Amendment 2: gate requires a confidence interval; fails on missing groups/coverage"
+  },
+  {
+    "time_utc": "2026-11-26T21:54:50Z",
+    "event": "selection_frozen",
+    "sha256_of_protocol": "67ce05efb521b542decb52dd7f88a5bf484386108789117f6ac7123c90d38a57",
+    "sha256_frozen_tree": "356617f2e45ddf85a11a537b6435f5546ea1ae0f976616617578310e1ec00557",
+    "months_read": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "reason": "real: deployed v2_g0.05; chosen v2_g0.05; gate PASS"
+  },
+  {
+    "time_utc": "2026-11-26T22:03:15Z",
+    "event": "final_test_run",
+    "sha256_of_protocol": "67ce05efb521b542decb52dd7f88a5bf484386108789117f6ac7123c90d38a57",
+    "sha256_frozen_tree": "356617f2e45ddf85a11a537b6435f5546ea1ae0f976616617578310e1ec00557",
+    "months_read": [
+      8
+    ],
+    "reason": "real: first run"
+  },
+  {
+    "time_utc": "2026-11-26T22:08:53Z",
+    "event": "selection_frozen",
+    "sha256_of_protocol": "67ce05efb521b542decb52dd7f88a5bf484386108789117f6ac7123c90d38a57",
+    "sha256_frozen_tree": "356617f2e45ddf85a11a537b6435f5546ea1ae0f976616617578310e1ec00557",
+    "months_read": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "reason": "synthetic: deployed refit_g0.005; chosen refit_g0.005; gate PASS"
+  },
+  {
+    "time_utc": "2026-11-26T22:09:31Z",
+    "event": "final_test_run",
+    "sha256_of_protocol": "67ce05efb521b542decb52dd7f88a5bf484386108789117f6ac7123c90d38a57",
+    "sha256_frozen_tree": "356617f2e45ddf85a11a537b6435f5546ea1ae0f976616617578310e1ec00557",
+    "months_read": [
+      11,
+      12
+    ],
+    "reason": "synthetic: first run"
+  },
+  {
+    "time_utc": "2026-11-28T00:17:07Z",
+    "event": "external_data_sealed",
+    "sha256_of_protocol": "a995233623ada75012adddf9b3ffc868e4f2984a2e7e41987d3958bbcf072684",
+    "sha256_frozen_tree": "",
+    "months_read": [],
+    "reason": "NHAMCS 2020 sealed, schema check only (mapping ok); sha256_of_protocol is the hash of this year's block in results/nhamcs/seal/seal_report.json",
+    "details": {
+      "year": 2020,
+      "dataset": "nhamcs2020",
+      "data_zip_sha256": "eb63a0ccdcde98271d8afaad330ed98bad3cba4d78b0c0d65da42ecf69b4ddbe",
+      "data_file_sha256": "23fc26ed50d3f50746221914177498bdd1cee5401e665b5193de569cd1ea4aed",
+      "dictionary_sha256": "5f6130e28aa0b7ae25fda48aaa779a81812a5825134d16819f82b08ec518a388",
+      "records": 14860,
+      "mapping_ok": true,
+      "waittime_summarised": false
+    }
+  },
+  {
+    "time_utc": "2026-11-28T00:17:34Z",
+    "event": "external_data_sealed",
+    "sha256_of_protocol": "8076a98f7babb2e2c3df2dcaba376f1c94171c6e3a831e03b45956f959c24672",
+    "sha256_frozen_tree": "",
+    "months_read": [],
+    "reason": "NHAMCS 2021 sealed, schema check only (mapping ok); sha256_of_protocol is the hash of this year's block in results/nhamcs/seal/seal_report.json",
+    "details": {
+      "year": 2021,
+      "dataset": "nhamcs2021",
+      "data_zip_sha256": "781f4db44abd0710c0ea08c0bd9530955d0f166baf93d9cc11c141babd549d4e",
+      "data_file_sha256": "43031b6c08ecd0dd10ba1136b6849c22ffe9fc1dae68c5538078e4728b9f89b6",
+      "dictionary_sha256": "5f6130e28aa0b7ae25fda48aaa779a81812a5825134d16819f82b08ec518a388",
+      "records": 16207,
+      "mapping_ok": true,
+      "waittime_summarised": false
+    }
+  },
+  {
+    "time_utc": "2026-11-28T00:17:34Z",
+    "event": "external_data_sealed",
+    "sha256_of_protocol": "c19100b08bfd7ba3bf8fecbdfda2b051c244839fefc7ffe20d5fe21ced744825",
+    "sha256_frozen_tree": "",
+    "months_read": [],
+    "reason": "NHAMCS 2022 sealed, schema check only (mapping ok); sha256_of_protocol is the hash of this year's block in results/nhamcs/seal/seal_report.json",
+    "details": {
+      "year": 2022,
+      "dataset": "nhamcs2022",
+      "data_zip_sha256": "a513693ed05b98bf94d2ff48b50de85afe48dd63cd7d43fb0930f914b18a9f25",
+      "data_file_sha256": "6768193a45a8b05ea2494be508c435026c3ad520490dd2c5c89731b1fc4655ff",
+      "dictionary_sha256": "00f8bf6cf09bfa3f216ee560a68d4309573c6b7ea931fa022a5bbbcae260014f",
+      "records": 16025,
+      "mapping_ok": true,
+      "waittime_summarised": false
+    }
+  },
+  {
+    "time_utc": "2026-11-28T00:23:51Z",
+    "event": "protocol_amended",
+    "sha256_of_protocol": "b9a07888c087edc846d73d14a14f56781421573b8cfb49660c29c0092814095c",
+    "sha256_frozen_tree": "6906969947627555ada2f72fcbec910bd64c49e6d2e09092e445677ff9859035",
+    "months_read": [],
+    "reason": "Amendment 3: V3 closed and V4 opened (docs/EVALUATION_PROTOCOL.md, hash of the amended file); frozen tree hash is the tree at registration; base-folder listing recorded at V4 opening b188aeb55c5dab703000a599cad05d32761d3220913264ffbcdb8d8b1055529c over 118 files, compared now: {'checked': True, 'sha256': 'b188aeb55c5dab703000a599cad05d32761d3220913264ffbcdb8d8b1055529c', 'files': 118, 'matches_recorded': True}"
+  },
+  {
+    "time_utc": "2026-11-28T00:23:51Z",
+    "event": "protocol_registered_v4",
+    "sha256_of_protocol": "2194d9102b109967dfe5397f28eaac38f7d503f3eccbea99559af072601dc8ef",
+    "sha256_frozen_tree": "6906969947627555ada2f72fcbec910bd64c49e6d2e09092e445677ff9859035",
+    "months_read": [],
+    "reason": "V4 protocol registered before any V4 modelling (docs/EVALUATION_PROTOCOL_V4.md)",
+    "details": {
+      "amended_protocol_sha256": "b9a07888c087edc846d73d14a14f56781421573b8cfb49660c29c0092814095c",
+      "base_folder": {
+        "checked": true,
+        "sha256": "b188aeb55c5dab703000a599cad05d32761d3220913264ffbcdb8d8b1055529c",
+        "files": 118,
+        "matches_recorded": true
+      }
+    }
+  },
+  {
+    "time_utc": "2026-11-28T01:04:43Z",
+    "event": "protocol_amended",
+    "sha256_of_protocol": "b8cd866724a4b6efcf584ef83e232e975f1ac40643dfe01ce2495b146a3a34ae",
+    "sha256_frozen_tree": "c51d764eff0a79baf968ee718bde1f72a234aeef24bf4f3176edf85148279cb8",
+    "months_read": [],
+    "reason": "Amendment V4-1 (docs/EVALUATION_PROTOCOL_V4.md, hash of the file including the amendment): hospital-grouped cross-conformal calibration, S2-diag, reporting corrections; recorded before any rerun of the calibration check"
+  },
+  {
+    "time_utc": "2026-11-28T08:04:38Z",
+    "event": "shrinkage_r_frozen",
+    "sha256_of_protocol": "b8cd866724a4b6efcf584ef83e232e975f1ac40643dfe01ce2495b146a3a34ae",
+    "sha256_frozen_tree": "",
+    "months_read": [],
+    "reason": "r = tau^2/sigma^2 of the S4 unit offsets, estimated on development data only and frozen for S5 and S7",
+    "details": {
+      "r": 0.6546527859653201,
+      "source_file": "results/v4/shrinkage_r.json",
+      "source_file_sha256": "4fded74d47334127d92d3ad4743a8dded979fe543a9cf4d30ac6b74ced3c3f69",
+      "development_data_statement": "r = tau^2/sigma^2 was estimated on NHAMCS 2019 development data only (out-of-fold log residuals of all 195 development hospitals); no 2020-2022 data and no synth_v2 data were read",
+      "per_fold_r": [
+        0.6868414949870345,
+        0.6543805408816177,
+        0.5493671029135427,
+        0.733705030328592,
+        0.561654888676531
+      ],
+      "year": 2019,
+      "offset_replay_json_sha256": "64bc804924ec0970eefe5f985055f463025e9f6f2db2c9df11ed13605be37db6"
+    }
+  },
+  {
+    "time_utc": "2026-11-28T08:43:10Z",
+    "event": "selection_frozen",
+    "sha256_of_protocol": "b8cd866724a4b6efcf584ef83e232e975f1ac40643dfe01ce2495b146a3a34ae",
+    "sha256_frozen_tree": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+    "months_read": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "reason": "V4 development selection frozen: {\"chosen\":{\"nhamcs\":{\"adopted\":false,\"candidate\":\"B0\",\"outcome\":\"no candidate adopted\"},\"synth_v2\":{\"adopted\":false,\"candidate\":\"B0\",\"outcome\":\"no candidate adopted\"}},\"datasets\":{\"nhamcs\":\"NHAMCS 2019 development (REAL)\",\"synth_v2\":\"synth_v2 months 1-10 development (SYNTHETIC)\"},\"detail_sha256\":{\"nhamcs\":\"eb7bcf36ff7ad9426e18fa4da2846a0dde5731af7f28cef7c16ed363b84f9722\",\"synth_v2\":\"a97c3fbdd6d0dc4c032cfea4e774516b0063ee6d5e49ecfdc5ea84852fa1b5e4\"},\"dev_results_sha256\":\"c5eef0d8ca35ab1a3606b9927407f1e0b129a0c9ba4c51a16f9c392bac327c70\",\"frozen_r_sha256\":\"4fded74d47334127d92d3ad4743a8dded979fe543a9cf4d30ac6b74ced3c3f69\",\"frozen_tree_sha256\":\"73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85\",\"protocol\":\"V4 (with Amendment V4-1)\",\"protocol_sha256\":\"b8cd866724a4b6efcf584ef83e232e975f1ac40643dfe01ce2495b146a3a34ae\",\"stage\":\"v4_dev_selection\"}"
+  },
+  {
+    "time_utc": "2026-11-28T08:49:21Z",
+    "event": "protocol_amended",
+    "sha256_of_protocol": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+    "sha256_frozen_tree": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+    "months_read": [],
+    "reason": "Amendment V4-2 (docs/EVALUATION_PROTOCOL_V4.md, hash of the file including the amendment): the single final read reports all candidates descriptively; the headline decision (B0, no candidate adopted) is not changed by final results; recorded before any final-stage read"
+  },
+  {
+    "time_utc": "2026-11-28T09:40:23Z",
+    "event": "v4_final_run",
+    "sha256_of_protocol": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+    "sha256_frozen_tree": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+    "months_read": [],
+    "reason": "V4 final stage: nhamcs2022 read once",
+    "details": {
+      "dataset": "nhamcs2022",
+      "result_file": "results/v4/final/nhamcs2022.json",
+      "result_file_sha256": "bf22e4e656c209a755fd3d72a98b21dd10fbc7a1a8b2294cc5866a0800f089a5",
+      "rows": 13272,
+      "hospitals": 174,
+      "protocol_sha256": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+      "frozen_tree_sha256": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+      "source_sha256": {
+        "src/opd/cli/v4_calibration_check.py": "942aa766c8542df29d6e65c66b30d5901665d1c720eca6a0bab7004872a90c81",
+        "src/opd/cli/v4_dev.py": "fec376cda6ca39898ea373cb50c4ff11deef1a6ed119c96afbb3fe1b4fa2c8a7",
+        "src/opd/cli/v4_exceedance_check.py": "431bda3f0d523d23badd2206b3fdb48f940d7aabd3b3c6dfec29a573dac0860a",
+        "src/opd/cli/v4_final.py": "2257634f0f8d6e372db6a33e547a863d9990cee7baca00bbf0f714ed2ef18ebb",
+        "src/opd/cli/v4_offset_replay.py": "33f37f18bbbe4c6c9387ecf4fc05a1c0e0d2d14b6d47d2bca82f1b88099d332f"
+      },
+      "headline_decision": "B0, no candidate adopted (not changed by final results)"
+    }
+  },
+  {
+    "time_utc": "2026-11-28T09:41:49Z",
+    "event": "v4_final_run",
+    "sha256_of_protocol": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+    "sha256_frozen_tree": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+    "months_read": [],
+    "reason": "V4 final stage: nhamcs2021 read once",
+    "details": {
+      "dataset": "nhamcs2021",
+      "result_file": "results/v4/final/nhamcs2021.json",
+      "result_file_sha256": "ec787218403f5de915a789a168cd9b1483df356afff89e7df1ce5a21017f0591",
+      "rows": 13870,
+      "hospitals": 175,
+      "protocol_sha256": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+      "frozen_tree_sha256": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+      "source_sha256": {
+        "src/opd/cli/v4_calibration_check.py": "942aa766c8542df29d6e65c66b30d5901665d1c720eca6a0bab7004872a90c81",
+        "src/opd/cli/v4_dev.py": "fec376cda6ca39898ea373cb50c4ff11deef1a6ed119c96afbb3fe1b4fa2c8a7",
+        "src/opd/cli/v4_exceedance_check.py": "431bda3f0d523d23badd2206b3fdb48f940d7aabd3b3c6dfec29a573dac0860a",
+        "src/opd/cli/v4_final.py": "2257634f0f8d6e372db6a33e547a863d9990cee7baca00bbf0f714ed2ef18ebb",
+        "src/opd/cli/v4_offset_replay.py": "33f37f18bbbe4c6c9387ecf4fc05a1c0e0d2d14b6d47d2bca82f1b88099d332f"
+      },
+      "headline_decision": "B0, no candidate adopted (not changed by final results)"
+    }
+  },
+  {
+    "time_utc": "2026-11-28T09:43:13Z",
+    "event": "v4_final_run",
+    "sha256_of_protocol": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+    "sha256_frozen_tree": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+    "months_read": [],
+    "reason": "V4 final stage: nhamcs2020 read once",
+    "details": {
+      "dataset": "nhamcs2020",
+      "result_file": "results/v4/final/nhamcs2020.json",
+      "result_file_sha256": "9c6c2cda2b5b618aee53ba3fd58f3799859ba836d007419dce89f9fcb467288d",
+      "rows": 12974,
+      "hospitals": 168,
+      "protocol_sha256": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+      "frozen_tree_sha256": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+      "source_sha256": {
+        "src/opd/cli/v4_calibration_check.py": "942aa766c8542df29d6e65c66b30d5901665d1c720eca6a0bab7004872a90c81",
+        "src/opd/cli/v4_dev.py": "fec376cda6ca39898ea373cb50c4ff11deef1a6ed119c96afbb3fe1b4fa2c8a7",
+        "src/opd/cli/v4_exceedance_check.py": "431bda3f0d523d23badd2206b3fdb48f940d7aabd3b3c6dfec29a573dac0860a",
+        "src/opd/cli/v4_final.py": "2257634f0f8d6e372db6a33e547a863d9990cee7baca00bbf0f714ed2ef18ebb",
+        "src/opd/cli/v4_offset_replay.py": "33f37f18bbbe4c6c9387ecf4fc05a1c0e0d2d14b6d47d2bca82f1b88099d332f"
+      },
+      "headline_decision": "B0, no candidate adopted (not changed by final results)"
+    }
+  },
+  {
+    "time_utc": "2026-11-28T09:43:46Z",
+    "event": "v4_final_run",
+    "sha256_of_protocol": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+    "sha256_frozen_tree": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+    "months_read": [
+      11,
+      12
+    ],
+    "reason": "V4 final stage: synth_v2 read once",
+    "details": {
+      "dataset": "synth_v2",
+      "result_file": "results/v4/final/synth_v2.json",
+      "result_file_sha256": "73370cadc42a737f831e5591f6ba4172ca1a0c947e046a44ca192267250dd4dc",
+      "rows": 2399,
+      "hospitals": null,
+      "protocol_sha256": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+      "frozen_tree_sha256": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+      "source_sha256": {
+        "src/opd/cli/v4_calibration_check.py": "942aa766c8542df29d6e65c66b30d5901665d1c720eca6a0bab7004872a90c81",
+        "src/opd/cli/v4_dev.py": "fec376cda6ca39898ea373cb50c4ff11deef1a6ed119c96afbb3fe1b4fa2c8a7",
+        "src/opd/cli/v4_exceedance_check.py": "431bda3f0d523d23badd2206b3fdb48f940d7aabd3b3c6dfec29a573dac0860a",
+        "src/opd/cli/v4_final.py": "2257634f0f8d6e372db6a33e547a863d9990cee7baca00bbf0f714ed2ef18ebb",
+        "src/opd/cli/v4_offset_replay.py": "33f37f18bbbe4c6c9387ecf4fc05a1c0e0d2d14b6d47d2bca82f1b88099d332f"
+      },
+      "headline_decision": "B0, no candidate adopted (not changed by final results)"
+    }
+  },
+  {
+    "time_utc": "2026-11-28T09:43:50Z",
+    "event": "non_regression_run",
+    "sha256_of_protocol": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+    "sha256_frozen_tree": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+    "months_read": [
+      11,
+      12
+    ],
+    "reason": "V4 final stage: nonregression read once",
+    "details": {
+      "dataset": "old_synthetic_seed_20261127",
+      "result_file": "results/v4/final/nonregression.json",
+      "result_file_sha256": "17dea3722bba2878c6221129ed0431543abe748c80b0b7a46c07b984ce0c268c",
+      "rows": 2414,
+      "hospitals": null,
+      "protocol_sha256": "5593d6d5a2bd911578e207dc1ae6305c344946a916d45c4328ce9a586af9ead3",
+      "frozen_tree_sha256": "73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85",
+      "source_sha256": {
+        "src/opd/cli/v4_calibration_check.py": "942aa766c8542df29d6e65c66b30d5901665d1c720eca6a0bab7004872a90c81",
+        "src/opd/cli/v4_dev.py": "fec376cda6ca39898ea373cb50c4ff11deef1a6ed119c96afbb3fe1b4fa2c8a7",
+        "src/opd/cli/v4_exceedance_check.py": "431bda3f0d523d23badd2206b3fdb48f940d7aabd3b3c6dfec29a573dac0860a",
+        "src/opd/cli/v4_final.py": "2257634f0f8d6e372db6a33e547a863d9990cee7baca00bbf0f714ed2ef18ebb",
+        "src/opd/cli/v4_offset_replay.py": "33f37f18bbbe4c6c9387ecf4fc05a1c0e0d2d14b6d47d2bca82f1b88099d332f"
+      },
+      "headline_decision": "B0, no candidate adopted (not changed by final results)"
+    }
+  }
+]

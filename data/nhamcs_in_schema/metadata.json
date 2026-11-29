@@ -1,0 +1,213 @@
+{
+  "name": "NHAMCS 2019 emergency visits in the OPD schema",
+  "source_value": "nhamcs2019_real_with_synthetic_columns",
+  "rows": 16369,
+  "hospitals": 195,
+  "csv_sha256": "debda13daf0634c209e607da8b7e5bee75d029dd99a8d4aa918c719bd37d34ae",
+  "honesty": "Waits are REAL (US emergency departments, CDC NHAMCS 2019 sample). Five input columns, department and wing are SYNTHETIC or arbitrary proxies. Nothing here describes an Indian outpatient clinic and no score on it is the accuracy of a real hospital.",
+  "use_terms": "CDC readme2019.txt: statistical reporting and analysis only; no attempt to identify patients or hospitals; no linking with identifiable data. The raw CDC file is kept outside this repository.",
+  "columns": {
+    "record_id": {
+      "kind": "IDENTIFIER",
+      "what": "row label made by this project (N000001...); not a patient identifier"
+    },
+    "hospital": {
+      "kind": "REAL",
+      "what": "NHAMCS hospital code (HOSPCODE); used only for grouped validation and for the per-hospital random draws"
+    },
+    "patients_ahead": {
+      "kind": "SYNTHETIC",
+      "what": "drawn by generate_synthetic_columns, range (0, 80), built from ['hospital_busyness', 'hour_wave', 'metro', 'weekday', 'winter'] and noise; NOT recorded by NHAMCS"
+    },
+    "doctors_on_duty": {
+      "kind": "SYNTHETIC",
+      "what": "drawn by generate_synthetic_columns, range (1, 10), built from ['hospital_size', 'hour_wave'] and noise; NOT recorded by NHAMCS"
+    },
+    "arrival_hour": {
+      "kind": "REAL",
+      "what": "hour of arrival (0-23) from ARRTIME"
+    },
+    "avg_consult_min": {
+      "kind": "SYNTHETIC",
+      "what": "drawn by generate_synthetic_columns, range (4.0, 20.0), built from ['acuity', 'age', 'hospital_pace'] and noise; NOT recorded by NHAMCS"
+    },
+    "lab_tests_pending": {
+      "kind": "SYNTHETIC",
+      "what": "drawn by generate_synthetic_columns, range (0, 40), built from ['acuity', 'age', 'ambulance', 'hospital_busyness'] and noise; NOT recorded by NHAMCS"
+    },
+    "distance_km": {
+      "kind": "SYNTHETIC",
+      "what": "drawn by generate_synthetic_columns, range (0.5, 40.0), built from ['hospital_catchment', 'rural'] and noise; NOT recorded by NHAMCS"
+    },
+    "department": {
+      "kind": "DERIVED_PROXY",
+      "what": "Paediatrics if age < 18; Orthopaedics if injury == 1 and age >= 18; else General. A label made from two real columns, NOT a hospital department"
+    },
+    "wing": {
+      "kind": "DERIVED_PROXY",
+      "what": "ARBITRARY relabelling of the 4 US regions (Northeast, West -> Old Wing; Midwest -> New Wing; South -> Annexe). NOT a hospital wing"
+    },
+    "wait_min": {
+      "kind": "REAL",
+      "what": "WAITTIME: minutes from arrival to first provider contact"
+    },
+    "source": {
+      "kind": "IDENTIFIER",
+      "what": "constant 'nhamcs2019_real_with_synthetic_columns'"
+    },
+    "region": {
+      "kind": "REAL",
+      "what": "census region 1-4"
+    },
+    "metro": {
+      "kind": "REAL",
+      "what": "1 metropolitan, 2 not"
+    },
+    "month": {
+      "kind": "REAL",
+      "what": "visit month"
+    },
+    "weekday": {
+      "kind": "REAL",
+      "what": "1 Sunday .. 7 Saturday"
+    },
+    "triage": {
+      "kind": "REAL",
+      "what": "IMMEDR triage level 1-5, 0 none, 7 no triage; blank if unknown"
+    },
+    "ambulance": {
+      "kind": "REAL",
+      "what": "1 arrived by ambulance, 2 not"
+    },
+    "age": {
+      "kind": "REAL",
+      "what": "years"
+    },
+    "sex": {
+      "kind": "REAL",
+      "what": "1 female, 2 male"
+    },
+    "injury": {
+      "kind": "REAL",
+      "what": "0 no, 1 injury/poisoning/adverse effect related, 2 questionable"
+    },
+    "weight": {
+      "kind": "REAL",
+      "what": "PATWT survey weight (kept for reference; never a model input)"
+    }
+  },
+  "synthetic_columns": [
+    "patients_ahead",
+    "doctors_on_duty",
+    "avg_consult_min",
+    "lab_tests_pending",
+    "distance_km"
+  ],
+  "proxy_columns": [
+    "department",
+    "wing"
+  ],
+  "generator": {
+    "function": "opd.data.nhamcs_schema.generate_synthetic_columns",
+    "seed": 20261128,
+    "ranges": {
+      "patients_ahead": [
+        0,
+        80
+      ],
+      "doctors_on_duty": [
+        1,
+        10
+      ],
+      "avg_consult_min": [
+        4.0,
+        20.0
+      ],
+      "lab_tests_pending": [
+        0,
+        40
+      ],
+      "distance_km": [
+        0.5,
+        40.0
+      ]
+    },
+    "coefficients": {
+      "patients_ahead": {
+        "hospital_busyness": 0.5,
+        "hour_wave": 0.35,
+        "weekday": 0.3,
+        "metro": 0.25,
+        "winter": 0.15,
+        "noise": 0.8
+      },
+      "doctors_on_duty": {
+        "hospital_size": 0.8,
+        "hour_wave": 0.25,
+        "noise": 0.55
+      },
+      "avg_consult_min": {
+        "acuity": 0.4,
+        "age": 0.3,
+        "hospital_pace": 0.3,
+        "noise": 0.8
+      },
+      "lab_tests_pending": {
+        "acuity": 0.5,
+        "ambulance": 0.35,
+        "age": 0.3,
+        "hospital_busyness": 0.25,
+        "noise": 0.7
+      },
+      "distance_km": {
+        "rural": 0.6,
+        "hospital_catchment": 0.3,
+        "noise": 0.75
+      }
+    },
+    "allowed_inputs": [
+      "hospital",
+      "arrival_hour",
+      "weekday",
+      "month",
+      "region",
+      "metro",
+      "triage",
+      "age",
+      "injury",
+      "ambulance"
+    ],
+    "target_in_signature": false,
+    "hospital_streams": {
+      "hospital_busyness": 0,
+      "hospital_size": 1,
+      "hospital_pace": 2,
+      "hospital_catchment": 3
+    },
+    "rule": "the generator reads only ALLOWED_INPUTS; no wait, no value derived from the wait"
+  },
+  "mappings": {
+    "department": "Paediatrics if age < 18; Orthopaedics if injury == 1 and age >= 18; otherwise General",
+    "wing": {
+      "1": "Old Wing",
+      "2": "New Wing",
+      "3": "Annexe",
+      "4": "Old Wing"
+    },
+    "wing_note": "arbitrary relabelling, not a hospital wing"
+  },
+  "counts": {
+    "department": {
+      "General": 8854,
+      "Paediatrics": 3845,
+      "Orthopaedics": 3670
+    },
+    "wing": {
+      "Old Wing": 6527,
+      "Annexe": 6021,
+      "New Wing": 3821
+    },
+    "age_missing_treated_as_adult": 0,
+    "injury_missing_or_questionable_treated_as_no_injury": 770
+  }
+}

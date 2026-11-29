@@ -1,0 +1,299 @@
+{
+  "label": "POST HOC: protocol applied after the fact; all windows previously seen",
+  "candidate": "hybrid_conformal_online",
+  "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08"
+  ],
+  "by_month": {
+    "2026-04": {
+      "windows": [
+        "2026-04"
+      ],
+      "vs_hgb": {
+        "mae_a": 4.789324252617988,
+        "mae_b": 5.698175959241328,
+        "delta": -0.9088517066233398,
+        "ci_low": -1.3727905136968181,
+        "ci_high": -0.429288598985282,
+        "ci_half_width": 0.4717509573557681,
+        "relative_improvement": 0.1594987085559125,
+        "verdict": "BETTER",
+        "n_rows": 170,
+        "n_days": 30,
+        "block_days": 3
+      },
+      "vs_rf": {
+        "mae_a": 4.789324252617988,
+        "mae_b": 6.686667631497045,
+        "delta": -1.8973433788790577,
+        "ci_low": -2.371623005048614,
+        "ci_high": -1.4079735126189128,
+        "ci_half_width": 0.4818247462148506,
+        "relative_improvement": 0.28375021512087173,
+        "verdict": "BETTER",
+        "n_rows": 170,
+        "n_days": 30,
+        "block_days": 3
+      },
+      "coverage": {
+        "coverage": 0.8235294117647058,
+        "ci_low": 0.7672955974842768,
+        "ci_high": 0.8757062146892656,
+        "n_rows": 170,
+        "n_days": 30,
+        "mean_width_min": 16.042327840750136
+      }
+    },
+    "2026-05": {
+      "windows": [
+        "2026-05"
+      ],
+      "vs_hgb": {
+        "mae_a": 4.757964515300608,
+        "mae_b": 5.580765279759525,
+        "delta": -0.8228007644589175,
+        "ci_low": -1.55556612133666,
+        "ci_high": -0.1888141253370743,
+        "ci_half_width": 0.6833759979997929,
+        "relative_improvement": 0.14743511386208522,
+        "verdict": "BETTER",
+        "n_rows": 152,
+        "n_days": 31,
+        "block_days": 3
+      },
+      "vs_rf": {
+        "mae_a": 4.757964515300608,
+        "mae_b": 5.641785628053718,
+        "delta": -0.8838211127531105,
+        "ci_low": -1.6957812863168307,
+        "ci_high": -0.08734708369919483,
+        "ci_half_width": 0.804217101308818,
+        "relative_improvement": 0.15665627356670897,
+        "verdict": "BETTER",
+        "n_rows": 152,
+        "n_days": 31,
+        "block_days": 3
+      },
+      "coverage": {
+        "coverage": 0.8421052631578947,
+        "ci_low": 0.7866666666666666,
+        "ci_high": 0.891156462585034,
+        "n_rows": 152,
+        "n_days": 31,
+        "mean_width_min": 15.146057753072865
+      }
+    },
+    "2026-06": {
+      "windows": [
+        "2026-06"
+      ],
+      "vs_hgb": {
+        "mae_a": 4.345211256597548,
+        "mae_b": 4.78603955658719,
+        "delta": -0.4408282999896427,
+        "ci_low": -0.9074563585928315,
+        "ci_high": 0.07640607956356342,
+        "ci_half_width": 0.4919312190781974,
+        "relative_improvement": 0.09210711586846698,
+        "verdict": "NO DETECTABLE DIFFERENCE",
+        "n_rows": 161,
+        "n_days": 30,
+        "block_days": 3
+      },
+      "vs_rf": {
+        "mae_a": 4.345211256597548,
+        "mae_b": 5.72420716108139,
+        "delta": -1.3789959044838411,
+        "ci_low": -1.9087155385464325,
+        "ci_high": -0.7018402143610356,
+        "ci_half_width": 0.6034376620926984,
+        "relative_improvement": 0.24090600945744406,
+        "verdict": "BETTER",
+        "n_rows": 161,
+        "n_days": 30,
+        "block_days": 3
+      },
+      "coverage": {
+        "coverage": 0.8260869565217391,
+        "ci_low": 0.7625,
+        "ci_high": 0.8875018491124259,
+        "n_rows": 161,
+        "n_days": 30,
+        "mean_width_min": 13.784970569907431
+      }
+    },
+    "2026-07": {
+      "windows": [
+        "2026-07"
+      ],
+      "vs_hgb": {
+        "mae_a": 7.8526739292670635,
+        "mae_b": 19.45444604863604,
+        "delta": -11.601772119368974,
+        "ci_low": -14.57466351014401,
+        "ci_high": -8.446496858468572,
+        "ci_half_width": 3.0640833258377187,
+        "relative_improvement": 0.5963558196601739,
+        "verdict": "BETTER",
+        "n_rows": 141,
+        "n_days": 30,
+        "block_days": 3
+      },
+      "vs_rf": {
+        "mae_a": 7.8526739292670635,
+        "mae_b": 20.78491615174948,
+        "delta": -12.932242222482422,
+        "ci_low": -16.21185651507718,
+        "ci_high": -9.556320425250787,
+        "ci_half_width": 3.3277680449131966,
+        "relative_improvement": 0.6221936200302595,
+        "verdict": "BETTER",
+        "n_rows": 141,
+        "n_days": 30,
+        "block_days": 3
+      },
+      "coverage": {
+        "coverage": 0.6312056737588653,
+        "ci_low": 0.5539568345323741,
+        "ci_high": 0.703125,
+        "n_rows": 141,
+        "n_days": 30,
+        "mean_width_min": 15.758018608091728
+      }
+    },
+    "2026-08": {
+      "windows": [
+        "2026-08"
+      ],
+      "vs_hgb": {
+        "mae_a": 8.092004086561271,
+        "mae_b": 7.07625617200694,
+        "delta": 1.0157479145543324,
+        "ci_low": -0.08919220294540242,
+        "ci_high": 2.1816806704358,
+        "ci_half_width": 1.1354364366906011,
+        "relative_improvement": -0.1435431236325986,
+        "verdict": "NO DETECTABLE DIFFERENCE",
+        "n_rows": 159,
+        "n_days": 31,
+        "block_days": 3
+      },
+      "vs_rf": {
+        "mae_a": 8.092004086561271,
+        "mae_b": 8.270107623101332,
+        "delta": -0.1781035365400593,
+        "ci_low": -1.3498567772936674,
+        "ci_high": 1.1698375589874441,
+        "ci_half_width": 1.2598471681405559,
+        "relative_improvement": 0.021535818475028598,
+        "verdict": "NO DETECTABLE DIFFERENCE",
+        "n_rows": 159,
+        "n_days": 31,
+        "block_days": 3
+      },
+      "coverage": {
+        "coverage": 0.9371069182389937,
+        "ci_low": 0.9,
+        "ci_high": 0.975609756097561,
+        "n_rows": 159,
+        "n_days": 31,
+        "mean_width_min": 37.94247760494547
+      }
+    }
+  },
+  "pooled_all_months": {
+    "windows": [
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08"
+    ],
+    "vs_hgb": {
+      "mae_a": 5.91421508987593,
+      "mae_b": 8.24485342070472,
+      "delta": -2.3306383308287892,
+      "ci_low": -3.7486139855193423,
+      "ci_high": -1.0979379437673022,
+      "ci_half_width": 1.32533802087602,
+      "relative_improvement": 0.2826779582249482,
+      "verdict": "BETTER",
+      "n_rows": 783,
+      "n_days": 152,
+      "block_days": 3
+    },
+    "vs_rf": {
+      "mae_a": 5.91421508987593,
+      "mae_b": 9.146235702710799,
+      "delta": -3.232020612834868,
+      "ci_low": -4.694831312727942,
+      "ci_high": -1.9352200293855157,
+      "ci_half_width": 1.3798056416712132,
+      "relative_improvement": 0.35337167310010925,
+      "verdict": "BETTER",
+      "n_rows": 783,
+      "n_days": 152,
+      "block_days": 3
+    },
+    "coverage": {
+      "coverage": 0.8160919540229885,
+      "ci_low": 0.7781908302354399,
+      "ci_high": 0.851228978007762,
+      "n_rows": 783,
+      "n_days": 152,
+      "mean_width_min": 19.800142191669167
+    }
+  },
+  "pooled_without_last_month": {
+    "windows": [
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07"
+    ],
+    "vs_hgb": {
+      "mae_a": 5.3592977012974545,
+      "mae_b": 8.542620988882518,
+      "delta": -3.1833232875850657,
+      "ci_low": -4.821709179337941,
+      "ci_high": -1.7528840441343359,
+      "ci_half_width": 1.5344125676018026,
+      "relative_improvement": 0.37264011732791186,
+      "verdict": "BETTER",
+      "n_rows": 624,
+      "n_days": 121,
+      "block_days": 3
+    },
+    "vs_rf": {
+      "mae_a": 5.3592977012974545,
+      "mae_b": 9.369479876842055,
+      "delta": -4.010182175544603,
+      "ci_low": -5.768016176338492,
+      "ci_high": -2.480835007596478,
+      "ci_half_width": 1.6435905843710068,
+      "relative_improvement": 0.4280047802286562,
+      "verdict": "BETTER",
+      "n_rows": 624,
+      "n_days": 121,
+      "block_days": 3
+    },
+    "coverage": {
+      "coverage": 0.7852564102564102,
+      "ci_low": 0.743718395436301,
+      "ci_high": 0.8241590214067278,
+      "n_rows": 624,
+      "n_days": 121,
+      "mean_width_min": 15.17733557194011
+    }
+  },
+  "bootstrap": {
+    "block_days": 3,
+    "reps": 10000,
+    "seed": 20261126
+  },
+  "source": "D:\\mohita project\\OPD_V2_snapshot_before_v3\\results\\benchmarks\\benchmark_predictions.csv"
+}
