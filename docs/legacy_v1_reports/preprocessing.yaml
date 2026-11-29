@@ -1,0 +1,12 @@
+median_imputation:
+  fitted_on: cleaned_train
+  fit_scope: "Only training rows after distance, sentinel, stuck-sensor, duplicate, and target cleaning"
+  strategy: median
+  columns:
+    avg_consult_min: 12.5
+    lab_tests_pending: 20.0
+
+reuse:
+  ml_training: "Fit MedianPreprocessor once on cleaned train data, persist the fitted preprocessing object, and apply only transform() to later and holdout data."
+  api: "Load the persisted fitted preprocessing object and apply transform() to avg_consult_min and lab_tests_pending before model inference."
+  prohibited: "Do not refit medians on later, validation, holdout, or API request data."

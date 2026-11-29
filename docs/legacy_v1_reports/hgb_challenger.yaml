@@ -1,0 +1,45 @@
+status: challenger_not_promoted
+champion_alias: unchanged
+model_type: HistGradientBoostingRegressor
+hyperparameters:
+  max_iter: 300
+  learning_rate: 0.05
+  max_leaf_nodes: 31
+  l2_regularization: 1.0
+  random_state: 42
+evaluation:
+  status: controlled_challenger
+  promoted: false
+  champion_alias_unchanged: true
+  training_rows: 1210
+  first_later_70_rows: 210
+  final_30_rows: 90
+  model_type: HistGradientBoostingRegressor
+
+metrics:
+  mae: 6.502214126022547
+  rmse: 9.205987727203588
+  r2: 0.9230341364136203
+  bias_predicted_minus_actual: -2.897009264534829
+  high_wait_mae_actual_gt_140: 9.883664021993287
+  wing_mae:
+    Old Wing: 5.293072411970996
+    New Wing: 12.671159551284884
+    Annexe: 4.924006813395691
+  department_mae:
+    General: 6.456266372851603
+    Orthopaedics: 7.461842259617329
+    Paediatrics: 4.844197777632472
+
+v2_comparison:
+  mae: 9.323262053070374
+  rmse: 13.0597
+  r2: 0.8451
+  new_wing_mae: 19.6734
+  high_wait_mae_actual_gt_140: 17.5526
+
+artifacts:
+  hgb_challenger_artifact: models/hgb_challenger.joblib
+  existing_v1_artifact: models/v1_pipeline.joblib
+  existing_v2_artifact: models/v2_pipeline.joblib
+  hgb_registration_performed: false
