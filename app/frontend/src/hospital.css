@@ -1,0 +1,1209 @@
+/* Landing cards, outputs header and hospital tabs.
+   Same visual language as App.css (green accent, Georgia headings). The new screens follow the system theme with
+   `prefers-color-scheme` (no toggle). App.css and index.css are light-only and untouched, so the user interface stays
+   light: its header carries .hx-header--user, which never receives the dark set and pins color-scheme to light.
+   Every colour in this file is a token below; dark_check/check_contrast.mjs parses both sets and checks WCAG contrast. */
+.hx-landing,
+.hx-header,
+.hx-hospital {
+  color-scheme: light dark;
+  --hx-ink: #17302a;
+  --hx-muted: #5b6c64;
+  --hx-accent: #127553;
+  --hx-on-accent: #ffffff;  /* text/icons drawn on a solid accent fill */
+  --hx-accent-soft: #e4f3ec;
+  --hx-surface: #ffffff;
+  --hx-surface-2: #f9fbfa;  /* tiles and action cards inside a surface */
+  --hx-page-1: #f7faf8;     /* page gradient, start */
+  --hx-page-2: #eef5f1;     /* page gradient, end */
+  --hx-glow: rgba(57, 180, 128, 0.12);
+  --hx-header-bg: rgba(255, 255, 255, 0.94);
+  --hx-border: #dde8e2;
+  --hx-warn-bg: #fff4d6;
+  --hx-warn-border: #ecd58a;
+  --hx-warn-ink: #5d4a00;
+  --hx-error: #a32a2a;
+  --hx-error-bg: #fdecec;
+  --hx-promote: #b45309;    /* PROMOTE verdict: border and icon */
+  --hx-promote-bg: #fff1dc;
+  --hx-grid: #e8eeea;       /* recessive chart grid */
+  --hx-series-1: #257de0;   /* chart series 1 (actual), validated pair with series 2 */
+  --hx-series-2: #f47230;   /* chart series 2 (predicted) */
+  --hx-tip-bg: #ffffff;
+  --hx-shadow: rgba(23, 48, 42, 0.06);
+  --hx-shadow-hover: rgba(22, 132, 94, 0.14);
+  --hx-shadow-tip: rgba(23, 48, 42, 0.12);
+  color: var(--hx-ink);
+}
+
+/* The user interface is light-only: its header keeps the light tokens above whatever the OS theme is. */
+.hx-header--user {
+  color-scheme: light;
+}
+
+/* the viewport (scrollbars, overscroll) follows the theme only while a new page is on screen; /user keeps the default */
+html:has(.hx-landing),
+html:has(.hx-hospital) {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hx-landing,
+  .hx-hospital,
+  .hx-header:not(.hx-header--user) {
+    --hx-ink: #e6f0ec;
+    --hx-muted: #9fb4ab;
+    --hx-accent: #4cc79a;
+    --hx-on-accent: #08140f;
+    --hx-accent-soft: #1b3a2f;
+    --hx-surface: #16231e;
+    --hx-surface-2: #1c2c26;
+    --hx-page-1: #0d1613;
+    --hx-page-2: #111d19;
+    --hx-glow: rgba(76, 199, 154, 0.1);
+    --hx-header-bg: rgba(13, 22, 19, 0.94);
+    --hx-border: #345046;
+    --hx-warn-bg: #3a2f0d;
+    --hx-warn-border: #7a6420;
+    --hx-warn-ink: #f3dc93;
+    --hx-error: #ff9b95;
+    --hx-error-bg: #3d1a1a;
+    --hx-promote: #f0a050;
+    --hx-promote-bg: #3a2410;
+    --hx-grid: #2a3f37;
+    --hx-series-1: #338ced;
+    --hx-series-2: #e76624;
+    --hx-tip-bg: #1c2c26;
+    --hx-shadow: rgba(0, 0, 0, 0.35);
+    --hx-shadow-hover: rgba(76, 199, 154, 0.18);
+    --hx-shadow-tip: rgba(0, 0, 0, 0.5);
+  }
+
+  /* The page background comes from the browser default (index.css sets none), so the new pages set it on body,
+     scoped with :has so /user is never affected. Same value as --hx-page-1 above. */
+  body:has(.hx-landing),
+  body:has(.hx-hospital) {
+    background: #0d1613;
+  }
+}
+
+/* ---------- Landing ---------- */
+.hx-landing {
+  min-height: 100vh;
+  padding: 48px 16px 56px;
+  background:
+    radial-gradient(circle at 86% 8%, var(--hx-glow), transparent 23rem),
+    linear-gradient(135deg, var(--hx-page-1) 0%, var(--hx-page-2) 100%);
+}
+
+.hx-landing-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.hx-eyebrow {
+  margin: 0 0 12px;
+  color: var(--hx-accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.hx-landing h1 {
+  margin: 0 0 16px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+.hx-note {
+  display: inline-block;
+  margin: 0 0 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--hx-warn-border);
+  border-radius: 8px;
+  background: var(--hx-warn-bg);
+  color: var(--hx-warn-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hx-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hx-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 220px;
+  padding: 28px 24px;
+  border: 1px solid var(--hx-border);
+  border-radius: 18px;
+  background: var(--hx-surface);
+  color: var(--hx-ink);
+  text-decoration: none;
+  box-shadow: 0 10px 30px var(--hx-shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hx-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--hx-accent);
+  box-shadow: 0 14px 34px var(--hx-shadow-hover);
+}
+
+.hx-card:focus-visible,
+.hx-switch:focus-visible,
+.hx-chip:focus-visible,
+.hx-tab:focus-visible {
+  outline: 3px solid var(--hx-accent);
+  outline-offset: 2px;
+}
+
+.hx-card-last {
+  border-color: var(--hx-accent);
+}
+
+.hx-card-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--hx-on-accent);
+  background: var(--hx-accent);
+}
+
+.hx-card strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.hx-card-sub {
+  color: var(--hx-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.hx-card-arrow {
+  margin-top: auto;
+  color: var(--hx-accent);
+}
+
+.hx-card-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--hx-accent-soft);
+  color: var(--hx-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- Outputs header ---------- */
+.hx-header {
+  padding: 10px 5vw 12px;
+  background: var(--hx-header-bg);
+  border-bottom: 1px solid var(--hx-border);
+}
+
+.hx-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.hx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hx-accent);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.hx-header-actions {
+  margin-left: auto; /* stays on the right when the brand is not shown (user mode) */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.hx-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--hx-border);
+  border-radius: 999px;
+  color: var(--hx-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hx-switch:hover {
+  border-color: var(--hx-accent);
+  color: var(--hx-accent);
+}
+
+.hx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.hx-chips-label {
+  color: var(--hx-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.hx-chips ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hx-chip {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1px solid var(--hx-border);
+  border-radius: 999px;
+  background: var(--hx-accent-soft);
+  color: var(--hx-accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.hx-chip:hover {
+  border-color: var(--hx-accent);
+}
+
+/* ---------- Hospital interface ---------- */
+.hx-hospital {
+  min-height: 60vh;
+  padding: 32px 16px 56px;
+  background: linear-gradient(135deg, var(--hx-page-1) 0%, var(--hx-page-2) 100%);
+}
+
+.hx-hospital-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hx-hospital-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.hx-hospital h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.hx-key {
+  display: grid;
+  gap: 4px;
+  width: min(100%, 280px);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hx-muted);
+}
+
+.hx-key input {
+  padding: 9px 12px;
+  border: 1px solid var(--hx-border);
+  border-radius: 10px;
+  background: var(--hx-surface);
+  color: var(--hx-ink);
+}
+
+.hx-tabs {
+  display: flex;
+  flex-wrap: wrap; /* on a phone the tabs wrap onto a second row instead of clipping */
+  gap: 2px 6px;
+  margin-bottom: 20px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--hx-border);
+}
+
+.hx-tab {
+  flex: none;
+  padding: 10px 16px;
+  border-radius: 10px 10px 0 0;
+  color: var(--hx-muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hx-tab:hover {
+  color: var(--hx-ink);
+}
+
+.hx-tab.active {
+  background: var(--hx-surface);
+  color: var(--hx-accent);
+  box-shadow: inset 0 -3px 0 var(--hx-accent);
+}
+
+.hx-placeholder {
+  padding: 28px 24px;
+  border: 1px dashed var(--hx-border);
+  border-radius: 14px;
+  background: var(--hx-surface);
+}
+
+.hx-placeholder h2,
+.hx-section h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.hx-placeholder p {
+  margin: 0;
+  color: var(--hx-muted);
+}
+
+.hx-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* an implicit auto track would grow to the widest child */
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.hx-section {
+  padding: 16px 20px;
+  border: 1px solid var(--hx-border);
+  border-radius: 12px;
+  background: var(--hx-surface);
+  scroll-margin-top: 16px;
+}
+
+.hx-section h2 {
+  margin: 0;
+  color: var(--hx-muted);
+  font-size: 16px;
+}
+
+@media (max-width: 640px) {
+  .hx-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hx-card {
+    min-height: 0;
+  }
+}
+
+/* ---------- Outputs panel and lab tabs (B2) ---------- */
+.hx-tabbody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* an implicit auto track would grow to the widest child (wide table, svg) */
+  gap: 16px;
+}
+
+.hx-tabbody > *,
+.hx-sections > *,
+.hx-section {
+  min-width: 0;
+}
+
+.hx-section,
+.hx-banner {
+  overflow-wrap: break-word; /* long strings wrap without breaking ordinary words */
+}
+
+.hx-callout {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--hx-warn-border);
+  border-radius: 10px;
+  background: var(--hx-warn-bg);
+  color: var(--hx-warn-ink);
+  font-weight: 600;
+}
+
+.hx-banner {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--hx-border);
+  border-left: 4px solid var(--hx-accent);
+  border-radius: 10px;
+  background: var(--hx-accent-soft);
+  font-weight: 600;
+}
+
+.hx-banner-synthetic {
+  border-left-color: var(--hx-warn-border);
+  background: var(--hx-warn-bg);
+  color: var(--hx-warn-ink);
+}
+
+.hx-warnings {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--hx-warn-border);
+  border-radius: 10px;
+  background: var(--hx-warn-bg);
+  color: var(--hx-warn-ink);
+}
+
+.hx-warnings ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+ul.hx-warnings {
+  padding-left: 32px;
+}
+
+.hx-error {
+  margin: 0;
+  color: var(--hx-error);
+  font-weight: 600;
+}
+
+.hx-muted {
+  margin: 6px 0;
+  color: var(--hx-muted);
+  font-size: 13px;
+}
+
+.hx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hx-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--hx-border);
+  border-radius: 10px;
+  background: var(--hx-surface);
+  color: var(--hx-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hx-btn:hover:not(:disabled) {
+  border-color: var(--hx-accent);
+  color: var(--hx-accent);
+}
+
+.hx-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hx-btn:focus-visible,
+.hx-control input:focus-visible,
+.hx-advanced summary:focus-visible {
+  outline: 3px solid var(--hx-accent);
+  outline-offset: 2px;
+}
+
+.hx-btn-primary {
+  border-color: var(--hx-accent);
+  background: var(--hx-accent);
+  color: var(--hx-on-accent);
+}
+
+.hx-btn-primary:hover:not(:disabled) {
+  color: var(--hx-on-accent);
+  filter: brightness(0.94);
+}
+
+.hx-btn-quiet {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.hx-controls {
+  display: grid;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--hx-border);
+  border-radius: 12px;
+  background: var(--hx-surface);
+}
+
+.hx-control-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px 24px;
+}
+
+.hx-control label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hx-control-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hx-control input[type='number'] {
+  padding: 6px 8px;
+  border: 1px solid var(--hx-border);
+  border-radius: 8px;
+  background: var(--hx-surface);
+  color: var(--hx-ink);
+}
+
+.hx-control input[type='range'] {
+  accent-color: var(--hx-accent);
+}
+
+.hx-control p {
+  margin: 4px 0 0;
+}
+
+.hx-advanced summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hx-fixed {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+.hx-fixed dt {
+  color: var(--hx-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hx-fixed dd {
+  margin: 0;
+  font-size: 13px;
+}
+
+.hx-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.hx-tile {
+  padding: 10px 12px;
+  border: 1px solid var(--hx-border);
+  border-radius: 10px;
+  background: var(--hx-surface-2);
+}
+
+.hx-tile dt {
+  color: var(--hx-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hx-tile dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hx-table-wrap {
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+.hx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hx-table caption {
+  padding: 0 0 6px;
+  color: var(--hx-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.hx-table th,
+.hx-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--hx-border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hx-table th:first-child,
+.hx-table td:first-child {
+  text-align: left;
+}
+
+.hx-table thead th {
+  color: var(--hx-muted);
+  font-weight: 700;
+}
+
+.hx-table-small {
+  font-size: 12px;
+}
+
+.hx-table-small td,
+.hx-table-small th {
+  text-align: left;
+}
+
+.hx-chart {
+  margin: 14px 0;
+}
+
+.hx-chart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.hx-chart-box {
+  min-width: 0;
+}
+
+.hx-tip {
+  padding: 6px 10px;
+  border: 1px solid var(--hx-border);
+  border-radius: 8px;
+  background: var(--hx-tip-bg);
+  color: var(--hx-ink);
+  font-size: 12px;
+  box-shadow: 0 4px 14px var(--hx-shadow-tip);
+}
+
+.hx-datatable-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hx-datatable-bar p {
+  margin: 0;
+  color: var(--hx-muted);
+  font-size: 13px;
+}
+
+.hx-pre {
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: 12px;
+}
+
+/* ---------- Simulate my hospital (B3) ---------- */
+.hx-presets,
+.hx-day-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hx-preset[aria-pressed='true'],
+.hx-day-chip[aria-pressed='true'] {
+  border-color: var(--hx-accent);
+  background: var(--hx-accent-soft);
+  color: var(--hx-accent);
+}
+
+.hx-day-chip {
+  min-width: 64px;
+  padding: 6px 10px;
+}
+
+.hx-days {
+  margin: 0;
+  padding: 10px 14px 4px;
+  border: 1px solid var(--hx-border);
+  border-radius: 10px;
+}
+
+.hx-days legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hx-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.hx-toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hx-toggles input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--hx-accent);
+}
+
+.hx-toggles input:focus-visible {
+  outline: 3px solid var(--hx-accent);
+  outline-offset: 2px;
+}
+
+.hx-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hx-muted);
+  font-size: 13px;
+}
+
+.hx-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--hx-border);
+  border-top-color: var(--hx-accent);
+  border-radius: 50%;
+  animation: hx-spin 0.9s linear infinite;
+}
+
+@keyframes hx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-spinner {
+    animation-duration: 3s;
+  }
+}
+
+.hx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.hx-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hx-swatch {
+  display: inline-block;
+}
+
+.hx-swatch-line {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.hx-swatch-band {
+  width: 18px;
+  height: 10px;
+  border-radius: 2px;
+  opacity: 0.3;
+}
+
+.hx-run-line {
+  margin: 0;
+}
+
+.hx-flat h3,
+.hx-sim-block h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.hx-flat {
+  display: grid;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.hx-flat p {
+  margin: 0;
+}
+
+.hx-flat details {
+  margin-top: 6px;
+}
+
+.hx-sim-block {
+  padding: 14px 16px;
+  border: 1px solid var(--hx-border);
+  border-radius: 12px;
+}
+
+.hx-action-card {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--hx-border);
+  border-radius: 10px;
+  background: var(--hx-surface-2);
+}
+
+.hx-action-card h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.hx-action-sentence {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+/* ---------- Monitoring tab and How it works (B4) ---------- */
+.hx-sources {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--hx-border);
+  border-radius: 10px;
+}
+
+.hx-sources legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.hx-source {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.hx-controls select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--hx-border);
+  border-radius: 8px;
+  background: var(--hx-surface);
+  color: var(--hx-ink);
+  font: inherit;
+}
+
+.hx-verdict {
+  padding: 16px 20px;
+  border: 2px solid var(--hx-accent);
+  border-radius: 12px;
+  background: var(--hx-accent-soft);
+  color: var(--hx-ink);
+}
+
+.hx-verdict-promote {
+  border-color: var(--hx-promote);
+  background: var(--hx-promote-bg);
+}
+
+.hx-verdict-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.hx-verdict-head h2 {
+  margin: 0;
+  color: var(--hx-ink);
+  font-size: 26px;
+}
+
+.hx-verdict-icon {
+  flex: none;
+  color: var(--hx-accent);
+}
+
+.hx-verdict-promote .hx-verdict-icon {
+  color: var(--hx-promote);
+}
+
+.hx-verdict h3 {
+  margin: 12px 0 4px;
+  font-size: 15px;
+}
+
+.hx-verdict ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.hx-status {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--hx-border);
+  border-radius: 999px;
+  background: var(--hx-surface);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hx-status-stable {
+  border-color: var(--hx-accent);
+  background: var(--hx-accent-soft);
+  color: var(--hx-accent);
+}
+
+.hx-status-warn,
+.hx-status-worst {
+  border-color: var(--hx-warn-border);
+  background: var(--hx-warn-bg);
+  color: var(--hx-warn-ink);
+}
+
+.hx-status-alert {
+  border-color: var(--hx-error);
+  background: var(--hx-error-bg);
+  color: var(--hx-error);
+}
+
+.hx-worst {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--hx-warn-border);
+  border-radius: 6px;
+  background: var(--hx-warn-bg);
+  color: var(--hx-warn-ink);
+}
+
+.hx-row-worst th,
+.hx-row-worst td {
+  background: var(--hx-warn-bg);
+  font-weight: 700;
+}
+
+.hx-drift h3,
+.hx-champion h3 {
+  margin: 16px 0 4px;
+  color: var(--hx-ink);
+  font-size: 15px;
+}
+
+.hx-decision {
+  display: inline-block;
+  margin: 4px 0 8px;
+  padding: 6px 14px;
+  border: 2px solid var(--hx-accent);
+  border-radius: 10px;
+  background: var(--hx-accent-soft);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.hx-decision-promote {
+  border-color: var(--hx-promote);
+  background: var(--hx-promote-bg);
+}
+
+.hx-reasons {
+  margin: 6px 0;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+.hx-retrain {
+  margin: 6px 0;
+}
+
+.hx-retrain-yes strong {
+  color: var(--hx-error);
+}
+
+.hx-source-line {
+  margin: 8px 0 0;
+  color: var(--hx-muted);
+  font-size: 12px;
+}
+
+.hx-how section {
+  line-height: 1.5;
+}
+
+.hx-how h3 {
+  margin: 14px 0 4px;
+  font-size: 15px;
+}
+
+.hx-flow {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 960px;
+  margin: 8px 0;
+}
+
+.hx-flow-box {
+  fill: var(--hx-surface);
+  stroke: var(--hx-border);
+  stroke-width: 1.5;
+}
+
+.hx-flow-core {
+  fill: var(--hx-accent-soft);
+  stroke: var(--hx-accent);
+}
+
+.hx-flow-num {
+  fill: var(--hx-muted);
+  font-size: 11px;
+}
+
+.hx-flow-title {
+  fill: var(--hx-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hx-flow-detail {
+  fill: var(--hx-muted);
+  font-size: 11.5px;
+}
+
+.hx-flow-line {
+  fill: none;
+  stroke: var(--hx-muted);
+  stroke-width: 2;
+}
+
+.hx-flow-loop {
+  stroke-dasharray: 6 5;
+}
+
+.hx-flow-head {
+  fill: var(--hx-muted);
+}
+
+.hx-flow-note {
+  fill: var(--hx-muted);
+  font-size: 12px;
+}
+
+/* How it works: its tables hold sentences, so text columns are left-aligned and may wrap (numbers keep their right
+   alignment in the metric tables of the outputs panel). */
+.hx-how .hx-table th,
+.hx-how .hx-table td {
+  text-align: left;
+  white-space: normal;
+  vertical-align: top;
+}
+
+.hx-how .hx-table th:first-child {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  /* if a table is still wider than the phone it scrolls inside itself, the page does not */
+  .hx-how .hx-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .hx-how .hx-table th:first-child {
+    white-space: normal;
+  }
+}
+
+/* ---------- Header: ApiPill and chart chrome ---------- */
+/* .status comes from App.css (light grey text); inside the new header it follows the theme tokens */
+.hx-header .status {
+  color: var(--hx-muted);
+}
+
+/* recharts draws its own axes, legend and active dots with fixed greys/whites: put them on tokens */
+.hx-chart .recharts-cartesian-axis-line,
+.hx-chart .recharts-cartesian-axis-tick-line {
+  stroke: var(--hx-muted) !important;
+}
+
+.hx-chart .recharts-text,
+.hx-chart .recharts-label {
+  fill: var(--hx-muted) !important;
+}
+
+.hx-chart .recharts-legend-item-text {
+  color: var(--hx-ink) !important; /* recharts paints legend text in the series colour; text wears the text token */
+}
+
+.hx-chart .recharts-tooltip-cursor {
+  stroke: var(--hx-muted) !important;
+}
+
+.hx-chart .recharts-default-tooltip {
+  border-color: var(--hx-border) !important;
+  background-color: var(--hx-tip-bg) !important;
+  color: var(--hx-ink);
+}
+
+.hx-chart .recharts-line .recharts-dot {
+  fill: var(--hx-surface) !important;
+}
+
+.hx-chart .recharts-active-dot .recharts-dot {
+  stroke: var(--hx-surface) !important;
+}
+
+.hx-chart .recharts-tooltip-item,
+.hx-chart .recharts-tooltip-label {
+  color: var(--hx-ink) !important; /* default tooltip rows take the series colour; text wears the text token */
+}

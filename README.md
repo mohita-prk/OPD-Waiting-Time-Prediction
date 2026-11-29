@@ -34,6 +34,16 @@ request -> cleaning -> features -> linear baseline + quantile GBM (p10, p50, p90
 | Monitoring | Drift tests with a multiple-testing correction, live accuracy, retraining policy, silent challenger | `src/opd/monitoring/`, `src/opd/serving/` |
 | API and UI | FastAPI that keeps predicting without its database; React front end | `app/` |
 
+## Two interfaces
+
+The web app opens on a landing screen with two cards:
+
+- **User interface** (`/user`): fill in one visit and get the estimated wait, the 80% range, what drives it and any warnings.
+- **Hospital interface** (`/hospital/real`): a staff and MLOps view with five tabs (Real data, Random data, Simulate my hospital, Monitoring, How it works). Every tab shows the same outputs: regression and classification metrics, sure/unsure/wrong, worst misses, charts and CSV, latency, drift and segments, champion against challenger, and run IDs.
+
+Both show a header listing the outputs you get. The hospital interface calls the staff-only `/lab` routes, so it needs the staff key (or `OPD_AUTH_DISABLED=1` for local development), and it never writes to the production database. Real data means the project's own labelled history; everything else is synthetic.
+Full guide, route table, limits and known limits: [docs/HOSPITAL_INTERFACE.md](docs/HOSPITAL_INTERFACE.md).
+
 ## Run it
 
 ```powershell

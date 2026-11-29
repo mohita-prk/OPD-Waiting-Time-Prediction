@@ -1,0 +1,159 @@
+# Hospital-interface lab (Phase B2). Every number here is DECLARED, not tuned: nothing was chosen by looking at results.
+# Read by src/opd/lab (panel, generator) and app/api/lab.py.
+
+classes:                       # wait classes, the same thresholds the user screen uses
+  low_max: 45                  # Low:      estimate or actual < 45 min
+  high_min: 90                 # High:     >= 90 min; Moderate is in between
+
+busy_min: 90                   # "busy"  = actual wait >= 90 min (positive class of the busy report)
+quick_max: 15                  # "quick" = actual wait <= 15 min (positive class of the quick report)
+sure_max: 5                    # Sure:   |predicted - actual| <= 5 min
+unsure_max: 15                 # Unsure: 5 < |error| <= 15 min (the project's "told too short" margin); Wrong: > 15
+
+evidence:                      # similar history = earlier rows of the same wing and department
+  strong_min: 100              # strong >= 100 rows, medium 30-99, weak < 30
+  medium_min: 30
+
+history:
+  known_min_outcomes: 30       # a wing is "new" for a row when fewer than this many rows of it are known before that row's date
+
+limits:
+  rows_max: 1000
+  rows_min: 50
+  days_max: 60
+  scatter_max: 500
+  table_max: 1000
+  latency_sample: 100          # Real tab: rows scored to time predict (V4 needs about 0.2 s a row, so 200 rows took 105 s)
+  worst_n: 10
+  sim_rows_max: 600            # Simulate: patients per day x horizon days (every one is scored, about 0.05 s each)
+  action_sample: 60            # Simulate: most forecast rows re-scored with one doctor more or fewer (2 x this many extra predicts; 60 keeps the default run near 35 s)
+  monitor_rows_max: 300        # Monitor: rows scored by BOTH the champion and the challenger (2 x about 0.05 s each)
+  segment_min_n: 20            # Monitor: a segment needs at least this many rows to be ranked as the worst or flagged
+
+timing:                        # measured on a shared machine; GET /lab/config returns the value of the running profile
+  seconds_per_predict: {v3: 0.09, v4: 0.2}   # seconds per scored row through the real predict path
+
+warnings:                      # thresholds for the "this setting is probably meaningless" notes
+  clip_share_max: 0.30         # more than 30% of waits stuck at the floor or the ceiling
+  avg_queue_below: 10          # a queue this short makes almost every wait the minimum (the control itself starts at 5)
+  queue_above_training: 80     # the model was trained on queues up to about 80 patients
+  rows_below: 200              # too few rows for stable shares
+  dept_share_below: 0.10       # a department with under 10% of the rows has too few rows to judge
+
+generation:
+  start_date: "2025-01-01"     # clearly not the real 2026 data (same as config/synth.yaml)
+  rows_per_day: 20             # rows are spread over rows / rows_per_day days, at most limits.days_max
+  id_prefix: L
+  source: synthetic_lab
+  queue_half_width: 40         # patients_ahead is uniform on avg_queue +- 40 (narrower near 0), like the baseline 0-80
+  doctors_half_width: 4        # doctors on duty uniform on staffing +- 4, kept inside 1-10
+  consult_half_width: 8        # consult minutes uniform on avg_consult +- 8, kept inside 4-20
+
+reference_dirs:                # where the cleaned labelled history is looked for, in order, relative to the project root; the first
+  - data/processed             # one that holds *.csv wins. A checkout has data/processed. The image copies it to reference/processed
+  - reference/processed        # because /app/data is mounted over (tmpfs / emptyDir) and would hide it. Neither found: "not bundled".
+
+labels:
+  real: "Project labelled history, out-of-time rolling backtest (each month predicted from earlier months only). Not a real hospital's live data."
+  random: "synthetic: describes the model under these settings, not real life"
+
+real:
+  candidate: hybrid_conformal_online
+  source: project_history
+
+monitor:                       # POST /lab/monitor. Declared, not tuned. Alert bands, bootstrap and gates come from config/data.yaml.
+  reference_months: [1, 2, 3]  # the early months of data/processed used as the reference (before every backtest window)
+  challenger_candidate: plain_gbm   # real source: the challenger rows of the stored backtest (the champion is real.candidate)
+  segment_flag_ratio: 1.5      # a segment is flagged when its MAE is more than this times the overall MAE
+  weekend_days: [5, 6]         # day of week (Monday = 0) counted as weekend
+  default_seed: 20261129
+
+controls:                      # the 8 controls of POST /lab/random (min/max of "rows" come from limits above)
+  rows:
+    label: Number of patients
+    type: int
+    default: 200
+    step: 50
+    help: How many visits to generate and score (roughly 0.05 s each through the real prediction path). Fewer than 200 gives unstable percentages.
+  avg_queue:
+    label: Average patients ahead
+    type: int
+    min: 5
+    max: 120
+    default: 40
+    step: 5
+    help: Average queue at arrival. The model was trained on queues up to about 80, so above that it extrapolates.
+  noise_sd:
+    label: Noise (minutes)
+    type: float
+    min: 1
+    max: 30
+    default: 5.3
+    step: 0.5
+    help: Spread of the real wait around its typical value, in minutes. 5.3 is what the project's own history shows.
+  surge_share:
+    label: Surge share (rare events)
+    type: float
+    min: 0.0
+    max: 0.5
+    default: 0.1
+    step: 0.05
+    help: Share of visits drawn from the "surge" regime of the generator (longer queues, a New Wing penalty). 0 means none.
+  doctors_mean:
+    label: Staffing level (doctors on duty)
+    type: int
+    min: 1
+    max: 10
+    default: 5
+    step: 1
+    help: Average number of doctors on duty. More doctors shorten waits.
+  wings:
+    label: Number of wings
+    type: int
+    min: 1
+    max: 3
+    default: 3
+    step: 1
+    help: Wings in use, taken in the order Old Wing, Annexe, New Wing. One wing makes per-wing results a single group.
+  avg_consult:
+    label: Average consult time (minutes)
+    type: float
+    min: 4
+    max: 20
+    default: 12
+    step: 1
+    help: Average minutes a doctor spends per patient.
+  seed:
+    label: Seed
+    type: int
+    min: 0
+    max: 2147483647
+    default: 20261129
+    step: 1
+    help: The same seed and settings always give the same data and the same run ID.
+
+simulate:                      # POST /lab/simulate: the user's own hospital. Declared, not tuned.
+  source: synthetic_lab_sim
+  id_prefix: M
+  default_preset: calm
+  presets:
+    calm: {label: Calm, help: "The baseline regime of the project's generator (queues 0-80 patients at 40 arrivals a day)."}
+    busy: {label: Busy, help: "Baseline waiting rules with a higher queue range."}
+    surge: {label: Surge, help: "The generator's surge regime: longer queues, a steeper effect of the queue and a New Wing penalty."}
+    new_wing_opens: {label: New wing opens, help: "Baseline in the history without New Wing; from the first forecast day New Wing opens with the surge regime's New Wing effect."}
+  busy_queue_range: [30, 100]  # patients ahead for the busy preset at queue_reference_arrivals (baseline is 0-80)
+  queue_reference_arrivals: 40 # the queue ranges above belong to this many arrivals a day; the range scales with arrivals / this
+  queue_max: 300               # the scaled queue never exceeds this (the same ceiling as the random tab)
+  existing_wings_max: 2        # new_wing_opens: the hospital has at most Old Wing and Annexe before New Wing opens
+  ewma_lambda: 0.3             # rolling: weight of a day's observed queue in the typical queue (declared; the serving wing bias uses 0.1, a day of many rows deserves more weight)
+  over_minutes: 60             # "expected over 60 min" in the summary and in the action card
+  recommend_add_min_saved: 5   # adding a doctor is recommended when it saves at least this many minutes on average
+  cut_warn_min_added: 5        # cutting a doctor is flagged "not recommended" when it adds at least this many minutes
+  controls:
+    doctors: {label: Doctors on duty, type: int, min: 1, max: 10, default: 5, step: 1, help: Average number of doctors on duty each day.}
+    wings: {label: Wings, type: int, min: 1, max: 3, default: 3, step: 1, help: "Wings in use, in the order Old Wing, Annexe, New Wing."}
+    patients_per_day: {label: Patients per day, type: int, min: 10, max: 200, default: 40, step: 5, help: "Arrivals a day. More arrivals make the queue longer (the queue range scales with arrivals / 40)."}
+    avg_consult: {label: Average consult time (minutes), type: float, min: 4, max: 20, default: 12, step: 1, help: Average minutes a doctor spends per patient.}
+    history_days: {label: History days, type: int, min: 14, max: 60, default: 30, step: 1, help: Days of past data the model can look at. They give the typical queue and are not scored.}
+    horizon_days: {label: Forecast days, type: int, min: 1, max: 14, default: 7, step: 1, help: Days after the history that are forecast.}
+    seed: {label: Seed, type: int, min: 0, max: 2147483647, default: 20261129, step: 1, help: The same settings and seed always give the same result.}

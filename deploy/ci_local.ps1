@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   This is NOT GitHub: it proves the steps pass here, nothing about GitHub's runners or permissions.
-  Steps: actionlint, ruff, pytest with branch coverage and a real Postgres, pip-audit, frontend lint/build/audit,
+  Steps: actionlint, ruff, pytest with branch coverage and a real Postgres, pip-audit, frontend lint/test/build/audit,
   docker build + container smoke test, Trivy scan + SBOM.
   The output is also written to results/logs/ci_local.txt. The script stops at the first failure and the last line
   of the log records the overall exit code.
@@ -68,6 +68,7 @@ Step "pip-audit (serving lock)" { & $py -m pip_audit -r requirements/serving.loc
 Push-Location (Join-Path $repo "app\frontend")
 Step "npm ci" { npm ci }
 Step "npm run lint" { npm run lint }
+Step "npm test" { npm test }
 Step "npm run build" { npm run build }
 Step "npm audit (production dependencies)" { npm audit --omit=dev --audit-level=high }
 Pop-Location

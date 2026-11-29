@@ -24,8 +24,9 @@ const setNumber = async (labelText, value) => {
   await page.locator('label', { hasText: labelText }).locator('input').first().fill(String(value))
 }
 
-// 01: landing page, API online, synthetic-data banner at the top
-await page.goto(WEB)
+// 01: the user screen, API online, synthetic-data banner at the top
+// Since v4 the app opens on a two-card chooser at "/"; the prediction screen these screenshots (and selectors) describe lives at "/user".
+await page.goto(`${WEB}/user`)
 await page.waitForSelector('.status-online', { timeout: 30000 })
 await page.waitForSelector('.synthetic-banner')
 await shot('01_frontend_landing')

@@ -27,6 +27,12 @@ COPY config ./config
 # V4 only at runtime: config/v4/serving.yaml names results/v4/shrinkage_r.json, resolved against the project root (/app).
 # A V3 image carries this one small file too, but the V3 profile never reads it.
 COPY results/v4/shrinkage_r.json ./results/v4/shrinkage_r.json
+# Hospital-interface lab reference data (config/lab.yaml, app/api/lab.py): the project's cleaned labelled history and the stored
+# out-of-time backtest predictions. The history goes to /app/reference/processed, NOT /app/data/processed: /app/data is mounted
+# over (tmpfs in docker-compose.v4.yml, emptyDir in k8s/), which would hide anything copied there. lab.reference_dirs lists both.
+# If a file is missing the lab answers "not bundled" (available: false) instead of failing.
+COPY data/processed ./reference/processed
+COPY results/benchmarks/benchmark_predictions.csv ./results/benchmarks/benchmark_predictions.csv
 # The model is data, not code. The defaults are the V3 folders, so a plain `docker build` is unchanged.
 # The V4 image: docker build --build-arg MODEL_DIR=models/champion_v4 --build-arg CHALLENGER_DIR=models/challenger_v4 --build-arg OPD_PROFILE=v4 ...
 ARG MODEL_DIR=models/champion

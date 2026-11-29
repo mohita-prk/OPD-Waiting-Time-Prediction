@@ -13,9 +13,15 @@ results/*
 !results/v4
 results/v4/*
 !results/v4/shrinkage_r.json
+# The hospital-interface lab's backtest predictions (config/lab.yaml, real tab).
+!results/benchmarks
+results/benchmarks/*
+!results/benchmarks/benchmark_predictions.csv
 docs
 tests
-data
+data/*
+# The cleaned labelled history the lab uses as its reference (copied to /app/reference/processed by the Dockerfile).
+!data/processed
 predictions
 k8s
 deploy

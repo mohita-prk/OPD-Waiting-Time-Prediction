@@ -37,6 +37,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Re
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api.lab import create_lab_router
 from app.api.logging_config import configure_json_logging
 from app.api.schemas import (
     FeedbackRequest,
@@ -363,6 +364,8 @@ def create_app() -> FastAPI:
                 "shadow": pipeline.shadow[1].version if pipeline.shadow else None,
                 "conformal_margin_minutes": pipeline.online_state_or_fallback()[1],
                 "database": pipeline.database_status()}
+
+    application.include_router(create_lab_router(pipeline_of, require_api_key))   # /lab/*: staff key, isolated session
 
     return application
 
