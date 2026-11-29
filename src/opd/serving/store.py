@@ -31,6 +31,12 @@ from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.exc import IntegrityError
 
 from opd.calibration.conformal import aci_update
+from opd.calibration.hierarchy import (
+    exact_move_scale,
+    hierarchical_offset,
+    limit_total_move,
+    robust_innovation,
+)
 from opd.calibration.mondrian import bounded_aci_update
 from opd.calibration.online_bias import next_bias
 from opd.calibration.shrinkage import ewma_update
@@ -315,8 +321,10 @@ class Store:
 
         ``v4`` (V4 profile only) adds, in the SAME transaction, the version- and group-keyed log-scale score and the
         bounded ACI state of that version and group: ``{"model_version", "group", "score", "aci": None | {"group",
-        "alpha", "gamma", "missed", "alpha_t_min", "alpha_t_max"}, "offset": None | {"unit", "residual", "lam"}}``.
-        ``offset`` folds one log residual into the unit's offset state in the same transaction (all-or-nothing).
+        "alpha", "gamma", "missed", "alpha_t_min", "alpha_t_max"}, "offset": None | {"unit", "residual", "lam"},
+        "offsets": None | [{"unit", "residual", "lam", "bound"}, ...]}``.
+        ``offset`` folds one log residual into the unit's offset state in the same transaction (all-or-nothing); ``offsets``
+        (hierarchy) does the same for each level, with the innovation clipped at ``bound``.
         """
         try:
             with self.engine.begin() as conn:
@@ -333,20 +341,79 @@ class Store:
                         score=v4["score"], created_at=now_iso()))
                     if v4.get("offset"):
                         self._fold_offset_v4(conn, v4["model_version"], **v4["offset"])
+                    if v4.get("offsets"):                         # hierarchy: one fold per location level, same transaction
+                        self._fold_offsets_hier(conn, v4)
                     if v4.get("aci"):
                         self._fold_alpha_v4(conn, v4["model_version"], **v4["aci"])
         except IntegrityError:
             raise DuplicateOutcome(request_id) from None
         return value
 
-    def _fold_offset_v4(self, conn, version: str, *, unit: str, residual: float, lam: float) -> None:
-        """One log residual into the (version, unit) EWMA, under a row lock (two replicas cannot lose an update)."""
+    def _locked_offset_row(self, conn, version: str, unit: str):
+        """The (version, unit) offset row, created if missing and locked for this transaction."""
         key = offset_key(version, unit)
         self._insert_ignore(conn, online_state, {"key": key, "value": 0.0, "n": 0, "updated_at": now_iso()})
-        row = conn.execute(select(online_state).where(online_state.c.key == key).with_for_update()).mappings().one()
-        conn.execute(update(online_state).where(online_state.c.key == key)
-                     .values(value=ewma_update(row["value"], row["n"], residual, lam), n=row["n"] + 1,
-                             updated_at=now_iso()))
+        return conn.execute(select(online_state).where(online_state.c.key == key).with_for_update()).mappings().one()
+
+    @staticmethod
+    def _candidate_offset(value: float, n: int, residual: float, lam: float, bound: float | None) -> float:
+        """The EWMA after one outcome; ``bound`` (hierarchy) clips the INNOVATION: the residual becomes ``m + clip(residual - m,
+        -bound, +bound)`` with m the stored value; None = the residual as it is (the original behaviour)."""
+        if bound is not None:
+            residual = robust_innovation(value, residual, bound)
+        return ewma_update(value, n, residual, lam)
+
+    def _fold_offset_v4(self, conn, version: str, *, unit: str, residual: float, lam: float,
+                        bound: float | None = None, scale: float = 1.0) -> None:
+        """One log residual into the (version, unit) EWMA, under a row lock (two replicas cannot lose an update).
+
+        ``bound`` (hierarchy) clips the INNOVATION under the lock (see ``_candidate_offset``). ``scale`` (hierarchy, total-move
+        limiter) shrinks the update of the value: ``m_new = m + scale (m_candidate - m)``; n still grows by 1. 1.0 = no
+        change of behaviour."""
+        row = self._locked_offset_row(conn, version, unit)
+        new = self._candidate_offset(row["value"], row["n"], residual, lam, bound)
+        if scale != 1.0:
+            new = row["value"] + scale * (new - row["value"])
+        conn.execute(update(online_state).where(online_state.c.key == offset_key(version, unit))
+                     .values(value=new, n=row["n"] + 1, updated_at=now_iso()))
+
+    def _fold_offsets_hier(self, conn, v4: dict) -> None:
+        """Hierarchy: every location level's fold, with the total-move limiter (Amendment V4-4, C2), in the caller's transaction.
+
+        ``v4["offsets"]`` = ``[{"unit", "residual", "lam", "bound", "kappa"?}, ...]`` coarse to fine and ``v4["move_bound"]`` =
+        B (optional). Without ``move_bound`` (or without kappas) each level is folded as before, unscaled. With it: every
+        level's row is locked first (always in the same coarse to fine order), the would-be contribution of every level to
+        the total offset (``hierarchical_offset``, so the duplicate-level rule applies) is computed before and after the
+        candidate update, and if the TOTAL would move by more than B every level's update of m is scaled (``limit_total_move``;
+        ``exact_move_scale`` closes the remainder that the growth of n alone causes). Writes ``total_offset_move`` (post minus
+        pre total offset, after limiting) and ``offset_move_scale`` back into ``v4``, so the caller can report them."""
+        version, parts, bound = v4["model_version"], v4["offsets"], v4.get("move_bound")
+        if bound is None or any("kappa" not in part for part in parts):
+            for part in parts:
+                self._fold_offset_v4(conn, version, unit=part["unit"], residual=part["residual"], lam=part["lam"],
+                                     bound=part.get("bound"))
+            return
+        keys = [part["unit"] for part in parts]
+        kappas = [float(part["kappa"]) for part in parts]
+        rows = [self._locked_offset_row(conn, version, key) for key in keys]
+        before = {key: (float(row["value"]), int(row["n"])) for key, row in zip(keys, rows, strict=True)}
+        candidate = {key: self._candidate_offset(float(row["value"]), int(row["n"]), part["residual"], part["lam"],
+                                                 part.get("bound"))
+                     for key, row, part in zip(keys, rows, parts, strict=True)}
+
+        def total_after(scale: float) -> tuple[float, list[float]]:
+            states = {key: (before[key][0] + scale * (candidate[key] - before[key][0]), before[key][1] + 1) for key in keys}
+            return hierarchical_offset(states, keys, kappas)
+
+        total_before, contribs_before = hierarchical_offset(before, keys, kappas)
+        scale = limit_total_move(contribs_before, total_after(1.0)[1], bound)
+        if scale < 1.0 and abs(total_after(scale)[0] - total_before) > bound + 1e-12:
+            scale = exact_move_scale(total_after(0.0)[0] - total_before, total_after(1.0)[0] - total_before, bound)
+        for part in parts:
+            self._fold_offset_v4(conn, version, unit=part["unit"], residual=part["residual"], lam=part["lam"],
+                                 bound=part.get("bound"), scale=scale)
+        v4["offset_move_scale"] = scale
+        v4["total_offset_move"] = total_after(scale)[0] - total_before
 
     def _fold_alpha_v4(self, conn, version: str, *, group: str, alpha: float, gamma: float, missed: bool,
                        alpha_t_min: float, alpha_t_max: float) -> None:
@@ -376,6 +443,14 @@ class Store:
         with self.engine.connect() as conn:
             rows = conn.execute(statement.order_by(conformal_scores_v4.c.id.desc()).limit(limit)).all()
         return [float(r[0]) for r in reversed(rows)]
+
+    def v4_score_rows(self, version: str, limit: int) -> list[tuple[str, float]]:
+        """The newest ``limit`` ``(group, score)`` rows of one model version, oldest first (hierarchy: each row feeds its chain)."""
+        statement = select(conformal_scores_v4.c.grp, conformal_scores_v4.c.score).where(
+            conformal_scores_v4.c.model_version == version).order_by(conformal_scores_v4.c.id.desc()).limit(limit)
+        with self.engine.connect() as conn:
+            rows = conn.execute(statement).all()
+        return [(str(r[0]), float(r[1])) for r in reversed(rows)]
 
     def v4_groups(self, version: str) -> list[str]:
         with self.engine.connect() as conn:

@@ -3,11 +3,18 @@
 Inputs are plain dictionaries: the drift report (from ``drift_report``) and, when the API has
 collected feedback, the live metrics (from the API's ``/metrics``). A scheduled job calls
 ``should_retrain`` every night; it never retrains by itself.
+
+The V4 monitor report (``live_monitor.v4_monitor_report``) can also be passed: a per-group ``bias_high`` alert (the median
+``log((estimate+1)/(actual+1))`` of a calibration group is outside the allowed band) held for at least
+``PERSISTENT_GROUP_MIN_N`` outcomes is a persistent shift that an online offset only patches, so it asks for a retrain.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+
+PERSISTENT_GROUP_MIN_N = 50          # outcomes a per-group bias alert must rest on before it asks for a retrain
+GROUP_BIAS_ALERT = "bias_high"       # ``live_monitor.BIAS_HIGH``; written out so this module keeps no serving import
 
 
 @dataclass
@@ -19,7 +26,7 @@ class RetrainDecision:
         return {"retrain": self.retrain, "reasons": self.reasons}
 
 
-def should_retrain(drift: dict | None, live: dict | None, cfg: dict) -> RetrainDecision:
+def should_retrain(drift: dict | None, live: dict | None, cfg: dict, monitor: dict | None = None) -> RetrainDecision:
     policy = cfg["retraining"]
     reasons: list[str] = []
 
@@ -38,5 +45,12 @@ def should_retrain(drift: dict | None, live: dict | None, cfg: dict) -> RetrainD
                 f"live coverage {coverage:.0%} is below {policy['min_coverage']:.0%} "
                 f"({live['n_feedback']} outcomes)"
             )
+
+    for alert in (monitor or {}).get("alerts", []):
+        slice_ = alert.get("slice") or {}
+        if (alert.get("code") == GROUP_BIAS_ALERT and slice_.get("level") == "group"
+                and int(alert.get("n") or 0) >= PERSISTENT_GROUP_MIN_N):
+            reasons.append(f"persistent_group_shift: group {slice_.get('key')} median log ratio {alert.get('value'):+.2f} "
+                           f"over {int(alert['n'])} outcomes (band {alert.get('threshold')})")
 
     return RetrainDecision(retrain=bool(reasons), reasons=reasons)

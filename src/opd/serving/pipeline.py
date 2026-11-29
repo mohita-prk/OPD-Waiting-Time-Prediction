@@ -27,6 +27,14 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from opd.calibration.combine import combine
 from opd.calibration.conformal import ConformalCQR, conformity_scores
+from opd.calibration.hierarchy import (
+    SUPPORT_IN,
+    SUPPORT_OUT,
+    hierarchical_offset,
+    level_keys,
+    scale_chain_of,
+    split_residual,
+)
 from opd.calibration.mondrian import (
     POOLED_GROUP,
     LogCQR,
@@ -95,6 +103,16 @@ from the residual of the RAW median; the unit offset is estimated from the resid
 correction is therefore smaller than the full shift; for a persistent shift the two together tend toward it and can
 overshoot it a little. The two are not tuned jointly. Stored state, the V3 path and the evaluation are unchanged.
 """
+
+
+_HIER_OFF = {"enabled": False, "r": 0.0, "sigma": 0.0, "kappa_s": 0.0, "c": 0.0}
+
+
+def _support_key(group: str) -> str:
+    """A stored score's group as a scale key: keys written by the hierarchy start with the support flag; an older
+    ``department|wing`` key (the same model version served before the flag was turned on) counts as in-support."""
+    ok = group == POOLED_GROUP or group.split("|", 1)[0] in (SUPPORT_IN, SUPPORT_OUT)
+    return group if ok else f"{SUPPORT_IN}|{group}"
 
 
 def wing_bias_weight(n: int, n0: int = WING_BIAS_SHRINK_N0) -> float:
@@ -262,6 +280,7 @@ class ServingPipeline:
         self._v4_cache: dict[str, tuple] = {}
         self.shrinkage_r = 0.0                  # V4 only: frozen tau^2/sigma^2; 0 = offsets disabled (S4)
         self.shrinkage_source: str | None = None
+        self.hier = dict(_HIER_OFF)             # V4 only: hierarchy (Amendment V4-3) constants; "enabled" False = behaviour as before
         # V4 canary / shadow (all inert unless a challenger directory is given AND canary_percent > 0 or mode is shadow)
         self.challenger_dir = Path(challenger_dir) if challenger_dir else None
         self.challenger_mode = challenger_mode
@@ -297,6 +316,7 @@ class ServingPipeline:
         self._load_calibration(self.loaded.manifest)
         self._load_seeds(self.loaded.manifest)
         self._load_shrinkage()
+        self._load_hierarchy()
         self._load_exceedance()
         self._load_shadow()
         self._load_challenger()
@@ -336,7 +356,7 @@ class ServingPipeline:
         return ARM_CHALLENGER if canary_assignment(request_id, self.canary_percent) else ARM_CHAMPION
 
     _SWAPPED = ("model_dir", "loaded", "shadow", "exceedance", "_calibration_scores", "_state", "_seeds", "_v4_cache",
-                "shrinkage_r", "shrinkage_source", "challenger")
+                "shrinkage_r", "shrinkage_source", "hier", "challenger")
 
     def reload_if_pointer_changed(self) -> bool:
         """Follow the active-model pointer. Returns True when a different model directory was loaded and put in service.
@@ -383,6 +403,31 @@ class ServingPipeline:
             self.shrinkage_r, self.shrinkage_source = resolve_shrinkage_r(self.v4_cfg, self.serving, self.loaded.manifest)
         except Exception as error:  # noqa: BLE001 - an unreadable r must not stop serving; offsets stay off
             log.warning("shrinkage r not loaded (%s); unit offsets are disabled", error)
+
+    def _load_hierarchy(self) -> None:
+        """V4 only. ``hierarchy.enabled`` in ``config/v4/calibration.yaml`` (missing block = off) switches on the hierarchical
+        offset and margin. The per-level r and the clinic sigma come from the frozen JSON at ``hierarchy.r_file`` (relative
+        to the project root, or absolute). Any problem (file missing or broken, bad value) leaves the hierarchy OFF with a
+        warning: serving then behaves exactly as without the flag."""
+        self.hier = dict(_HIER_OFF)
+        if not self.v4:
+            return
+        cfg = self.v4_cfg.get("hierarchy") or {}
+        if not cfg.get("enabled"):
+            return
+        try:
+            path = Path(cfg["r_file"])
+            path = path if path.is_absolute() else project_root() / path
+            frozen = json.loads(path.read_text(encoding="utf-8"))
+            hier = {"enabled": True, "r": float(frozen["r"]), "sigma": float(frozen["sigma"]),
+                    "kappa_s": float(cfg["kappa_s"]), "c": float(cfg["clip_c"])}
+            for name in ("r", "sigma", "kappa_s", "c"):
+                if not 0.0 < hier[name] < float("inf"):
+                    raise ValueError(f"hierarchy {name} must be a finite number > 0, got {hier[name]!r}")
+            self.hier = hier
+        except Exception as error:  # noqa: BLE001 - an unreadable r must not stop serving; the hierarchy stays off
+            log.warning("hierarchy not loaded (%s); serving without it", error)
+            self.hier = dict(_HIER_OFF)
 
     def _load_exceedance(self) -> None:
         """V4 only. A model directory without an exceedance model (every model before V4) leaves it None: the response then
@@ -488,7 +533,11 @@ class ServingPipeline:
             scores, groups = seed
             calibrator.pooled.add_scores(scores)
             for key, values in (groups or {}).items():
-                calibrator._group(key).add_scores(values)
+                if self.hier["enabled"]:            # a seed row has department and wing: in-support, so it feeds every level
+                    for level in scale_chain_of(f"{SUPPORT_IN}|{key}")[:-1]:
+                        calibrator._group(level).add_scores(values)
+                else:
+                    calibrator._group(key).add_scores(values)
         return calibrator
 
     def _online_state_v4(self, fallback: bool, force: bool = False) -> tuple:
@@ -505,10 +554,15 @@ class ServingPipeline:
             raise RuntimeError("database unavailable")
         window, alpha = self.serving["conformal_window"], self.serving["alpha"]
         calibrator = self._seeded_calibrator(fallback)
-        calibrator.pooled.add_scores(self.store.v4_scores(version, None, window))   # the window keeps the newest
         groups = self.store.v4_groups(version)
-        for key in groups:
-            calibrator._group(key).add_scores(self.store.v4_scores(version, key, window))
+        if self.hier["enabled"]:
+            # each stored row (finest scale key) feeds every level of its chain, in time order; the windows keep the newest
+            for grp, score in self.store.v4_score_rows(version, 3 * window):
+                calibrator.add_score_chain(scale_chain_of(_support_key(grp)), score)
+        else:
+            calibrator.pooled.add_scores(self.store.v4_scores(version, None, window))   # the window keeps the newest
+            for key in groups:
+                calibrator._group(key).add_scores(self.store.v4_scores(version, key, window))
         levels = self.store.v4_alpha_state(version, [*groups, POOLED_GROUP], alpha)
         alpha_pooled = levels.pop(POOLED_GROUP)
         state = (time.monotonic(), self.store.bias_map(), calibrator, levels, alpha_pooled, self.store.bias_state())
@@ -582,16 +636,20 @@ class ServingPipeline:
             del inputs["site"]
         return inputs
 
+    def _out_of_range(self, request: dict) -> list[str]:
+        """Names of the numeric inputs outside the training range (the one check behind the warnings and the V4 support stratum)."""
+        ranges = self.loaded.manifest.feature_ranges
+        return [name for name in NUMERIC_FEATURES
+                if name in ranges and name in request and (request[name] < ranges[name][0] or request[name] > ranges[name][1])]
+
     def _warnings(self, request: dict) -> list[str]:
         ranges = self.loaded.manifest.feature_ranges
         notes = []
-        for name in NUMERIC_FEATURES:
-            if name in ranges and name in request:
-                low, high = ranges[name]
-                if request[name] < low or request[name] > high:
-                    notes.append(f"{name} = {request[name]:g} is outside the range seen in training "
-                                 f"({low:g} to {high:g}); the estimate extends the learned trend, "
-                                 f"so treat it with extra caution")
+        for name in self._out_of_range(request):
+            low, high = ranges[name]
+            notes.append(f"{name} = {request[name]:g} is outside the range seen in training "
+                         f"({low:g} to {high:g}); the estimate extends the learned trend, "
+                         f"so treat it with extra caution")
         return notes
 
     def predict(self, request: dict, request_id: str, defer: list | None = None) -> dict:
@@ -722,6 +780,8 @@ class ServingPipeline:
                                offsets_enabled=offset_info["enabled"])
         # what the feedback needs to recompute the SAME score: the offset used at prediction time (no new database column)
         logged_offset = {k: offset_info[k] for k in ("unit", "enabled", "r", "n", "k", "log_offset")}
+        if "hier" in offset_info:                    # hierarchy: what the feedback needs to split the residual per level
+            logged_offset["hier"] = offset_info["hier"]
         wing = offset_info.get("wing_bias")
         logged_wing = {k: (round(float(wing[k]), 6) if k in ("stored_minutes", "weight", "applied_minutes") else wing[k])
                        for k in ("stored_minutes", "n", "weight", "applied_minutes", "n0")} if wing else None
@@ -762,6 +822,8 @@ class ServingPipeline:
         'fallback' (the fallback GLM with its own calibration) or 'fallback_uncalibrated' (the GLM's own raw range: the
         hybrid's margin is never applied to it, and no offset either).
         """
+        if self.hier["enabled"]:
+            return self._range_v4_hier(request, kind, p10, p50, p90)
         fallback = self._is_fallback(kind)
         group = clinic_group(request["department"], request["wing"])
         bias_map, calibrator, alpha_groups, alpha_pooled, wing_state, available = self._state_v4_full(fallback)
@@ -787,6 +849,62 @@ class ServingPipeline:
         mid = min(max(shifted[1], low), high)
         estimate = min(mid + self.serving["headline_blend"] * (high - mid), high)
         return bias, low, mid, high, estimate, available, path, offset_info
+
+    def _hier_offset(self, keys: list[str], fallback: bool, applies: bool, out_of_support: bool,
+                     scale_keys: list[str]) -> dict:
+        """Hierarchy: the location offset sum_l k_l m_l over the keys (coarse to fine), read from the (model version, key) states.
+
+        Same shape and database-down handling as ``_unit_offset`` (offset 0 and ``n`` None when the state cannot be read);
+        ``unit`` is the finest key, ``n`` and ``k`` those of the finest level, ``log_offset`` the TOTAL offset."""
+        r = self.hier["r"]
+        info = {"unit": keys[-1], "enabled": True, "r": r, "n": None, "k": 0.0, "log_offset": 0.0, "minutes": 0.0,
+                "hier": {"location_keys": list(keys), "per_level_offsets": [0.0] * len(keys),
+                         "per_level_n": [0] * len(keys), "scale_keys": list(scale_keys),
+                         "out_of_support": out_of_support}}
+        if not applies or self.store is None or not self.db_ok:
+            return info
+        try:
+            states = self.store.v4_offset_state(self._state_version(fallback), keys)
+        except Exception as error:  # noqa: BLE001 - database trouble degrades, never fails, a prediction
+            self.db_ok = False
+            log.warning("hierarchy offset unavailable (%s); serving without it", error)
+            return info
+        total, per_level = hierarchical_offset(states, keys, [1.0 / r] * len(keys))
+        ns = [int(states.get(key, (0.0, 0))[1]) for key in keys]
+        info.update(n=ns[-1], k=shrinkage_factor(ns[-1], r), log_offset=total)
+        info["hier"].update(per_level_offsets=per_level, per_level_n=ns)
+        return info
+
+    def _range_v4_hier(self, request: dict, kind: str, p10: float, p50: float, p90: float):
+        """Hierarchy (Amendment V4-3) version of ``_range_v4``, same return value. No V3-style wing bias is applied; the offset
+        is the sum over the wing, wing|department and unit levels (each shrunk, an unseen level adds exactly 0), applied to all
+        three quantiles; the margin blends the finest scale group with its parents (support stratum in the key) at the ACI
+        level of the FINEST group."""
+        fallback = self._is_fallback(kind)
+        _, calibrator, alpha_groups, _, _, available = self._state_v4_full(fallback)
+        out_of_support = bool(self._out_of_range(request))
+        keys = level_keys(request.get("site"), request["wing"], request["department"], out_of_support,
+                          self.serving.get("default_site", "default"))
+        uncalibrated = fallback and self._seeds.get(True) is None
+        offset_info = self._hier_offset(keys["location"], fallback, not uncalibrated, out_of_support, keys["scale"])
+        offset_info["wing_bias"] = {"stored_minutes": 0.0, "n": 0, "weight": 0.0, "applied_minutes": 0.0,
+                                    "n0": WING_BIAS_SHRINK_N0}
+        shifted = [max(v, 0.0) for v in (p10, p50, p90)]
+        if offset_info["log_offset"] != 0.0:
+            moved = [float(v) for v in apply_offset_minutes(shifted, offset_info["log_offset"])]
+            offset_info["minutes"] = moved[1] - shifted[1]
+            shifted = moved
+        if uncalibrated:
+            low, high = shifted[0], max(shifted[2], shifted[0])
+            path = PATH_FALLBACK_UNCALIBRATED
+        else:
+            q, label = calibrator.margin_chain(keys["scale"], alpha_groups.get(keys["scale"][0]), self.hier["kappa_s"],
+                                               q_max=self.hier["c"] * self.hier["sigma"])   # F8: bounded influence on the scale
+            lows, highs = calibrator.pooled.interval_at_margin(shifted[0], shifted[2], q)
+            low, high, path = float(lows), float(highs), (PATH_FALLBACK if fallback else label)
+        mid = min(max(shifted[1], low), high)
+        estimate = min(mid + self.serving["headline_blend"] * (high - mid), high)
+        return 0.0, low, mid, high, estimate, available, path, offset_info
 
     def _drivers(self, model, kind, frame, features, p50_raw, bias, mid, estimate, offset_minutes: float = 0.0):
         """Minutes added or removed by each input group; the list sums to the headline estimate."""
@@ -868,6 +986,9 @@ class ServingPipeline:
         pre = [max(prediction[c] + applied, 0.0) for c in ("p10_raw", "p50_raw", "p90_raw")]
         g_low, g_high = (float(v) for v in apply_offset(to_log([pre[0], pre[2]]), log_offset))
         score = float(conformity_scores(g_low, g_high, to_log(actual)))
+        hier = logged.get("hier")
+        if hier and self.hier["enabled"]:                        # the prediction was made by the hierarchy: learn per level
+            return self._v4_feedback_hier(version, hier, pre, actual, score, missed)
         seed = self._seeds.get(fallback)
         seeded = len((seed[1] or {}).get(group, [])) if seed else 0
         group_n = min(self.serving["conformal_window"], seeded + self.store.v4_group_count(version, group))
@@ -878,12 +999,35 @@ class ServingPipeline:
             aci = {"group": level, "alpha": self.serving["alpha"], "gamma": float(bounds["gamma"]),
                    "missed": missed, "alpha_t_min": bounds["alpha_t_min"], "alpha_t_max": bounds["alpha_t_max"]}
         offset = None
-        if self.shrinkage_r > 0.0:                               # the unit's outcome joins its EWMA in the same transaction
+        if self.shrinkage_r > 0.0 and not hier:                  # the unit's outcome joins its EWMA in the same transaction
             unit = logged.get("unit") or clinic_unit(inputs.get("site"), prediction["wing"], inputs["department"],
                                                      self.serving.get("default_site", "default"))
             offset = {"unit": unit, "residual": float(log_residual(actual, pre[1])),
                       "lam": float(self.serving["bias_lambda"])}
         return {"model_version": version, "group": group, "score": score, "aci": aci, "offset": offset}
+
+    def _v4_feedback_hier(self, version: str, hier: dict, pre: list[float], actual: float, score: float,
+                          missed: bool) -> dict:
+        """Hierarchy feedback: the score is stored under the FINEST scale key, the ACI step is that key's (never the pooled
+        level), and every location level gets its own residual (``split_residual`` with the offsets logged at prediction time),
+        folded with the innovation clipped at c * sigma."""
+        finest = hier["scale_keys"][0]
+        aci = None
+        if float(self.serving.get("aci_gamma", 0.0)):
+            bounds = self.v4_cfg["aci"]
+            aci = {"group": finest, "alpha": self.serving["alpha"], "gamma": float(bounds["gamma"]),
+                   "missed": missed, "alpha_t_min": bounds["alpha_t_min"], "alpha_t_max": bounds["alpha_t_max"]}
+        residuals = split_residual(float(log_residual(actual, pre[1])), hier["per_level_offsets"])
+        bound = self.hier["c"] * self.hier["sigma"]
+        kappa = 1.0 / self.hier["r"]
+        offsets = [{"unit": key, "residual": float(res), "lam": float(self.serving["bias_lambda"]), "bound": bound,
+                    "kappa": kappa}
+                   for key, res in zip(hier["location_keys"], residuals, strict=True)]
+        # V4-4 C2: B = k(1) c sigma, the most one outcome may move the TOTAL log offset (the store scales every level's update
+        # to it). The store writes ``total_offset_move`` back into this dict, and ``_feedback`` reports it.
+        move_bound = shrinkage_factor(1, self.hier["r"]) * bound
+        return {"model_version": version, "group": finest, "score": score, "aci": aci, "offset": None, "offsets": offsets,
+                "move_bound": move_bound}
 
     def _feedback_server(self, prediction: dict) -> ServingPipeline | None:
         """V4: the pipeline whose version produced this prediction, so a score, ACI step or unit offset is only ever stored
@@ -937,8 +1081,11 @@ class ServingPipeline:
         self._v4_cache = {}
         if self.challenger is not None:
             self.challenger._v4_cache = {}
-        return {"request_id": request_id, "recorded": True, "error_minutes": round(error, 2),
-                "wing_correction_minutes": round(bias, 2)}
+        response = {"request_id": request_id, "recorded": True, "error_minutes": round(error, 2),
+                    "wing_correction_minutes": round(bias, 2)}
+        if v4 is not None and "total_offset_move" in v4:        # hierarchy only (V4-4 criterion 4a); never present with the flag off
+            response["total_offset_move"] = v4["total_offset_move"]
+        return response
 
 
 def _now() -> str:

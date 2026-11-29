@@ -10,6 +10,7 @@ from opd.calibration.conformal import ConformalCQR, aci_update
 from opd.calibration.mondrian import (
     GROUP,
     POOLED,
+    POOLED_GROUP,
     LogCQR,
     MondrianCQR,
     bounded_aci_update,
@@ -268,3 +269,74 @@ def test_aci_keeps_long_run_coverage_with_the_bounds_in_place():
         alpha_t, _ = bounded_aci_update(alpha_t, ALPHA, 0.05, miss)
         cqr.update(float(lo_i[0]), float(hi_i[0]), float(y_i[0]))
     assert np.mean(missed) <= ALPHA + 0.06
+
+
+# ------------------------------------------------------------------------------------------------ margin_chain (hierarchy)
+def chain_calibrator(min_group_n=100):
+    """Constant scores make every level's q_hat exactly its value: pooled 2 (n 500), 'in' 4 (n 75), 'in|W' 8 (n 25)."""
+    mondrian = MondrianCQR(ALPHA, window=1000, min_group_n=min_group_n)
+    mondrian.pooled.add_scores(np.full(500, 2.0))
+    mondrian._group("in").add_scores(np.full(75, 4.0))
+    mondrian._group("in|W").add_scores(np.full(25, 8.0))
+    return mondrian
+
+
+def test_margin_chain_blends_from_the_pooled_base_upward_and_an_unseen_finest_key_inherits_its_parent():
+    mondrian = chain_calibrator()
+    keys = ["in|D|W", "in|W", "in", POOLED_GROUP]
+    # 'in': w = 75/100 -> 0.75*4 + 0.25*2 = 3.5; 'in|W': w = 25/50 -> 0.5*8 + 0.5*3.5 = 5.75; 'in|D|W' unseen: weight 0
+    q, path = mondrian.margin_chain(keys, None, kappa_s=25.0)
+    assert q == pytest.approx(5.75) and path == POOLED
+    assert mondrian.margin_chain(keys[1:], None, kappa_s=25.0)[0] == pytest.approx(q)       # the parent's own margin, exactly
+    assert mondrian.margin_chain([POOLED_GROUP])[0] == 2.0 and mondrian.margin_chain(["in", POOLED_GROUP], None, 25.0)[0] == pytest.approx(3.5)
+
+
+def test_margin_chain_label_follows_the_finest_level_count_and_every_level_uses_the_same_alpha_t():
+    mondrian = chain_calibrator(min_group_n=100)
+    mondrian._group("in|D|W").add_scores(np.full(100, 12.0))
+    keys = ["in|D|W", "in|W", "in", POOLED_GROUP]
+    q, path = mondrian.margin_chain(keys, None, kappa_s=25.0)
+    assert path == GROUP and q == pytest.approx(0.8 * 12.0 + 0.2 * 5.75)                    # w = 100/125 = 0.8
+    # ACI level: a different alpha_t picks the quantile of EVERY level; constant scores give the same numbers
+    assert mondrian.margin_chain(keys, 0.05, kappa_s=25.0)[0] == pytest.approx(q)
+    # with spread-out scores alpha_t matters: n = 5 scores 1..5 -> alpha_t 0.2 gives a larger quantile than alpha_t 0.9
+    spread = MondrianCQR(ALPHA, window=1000, min_group_n=1)
+    spread.pooled.add_scores([1.0, 2.0, 3.0, 4.0, 5.0])
+    assert spread.margin_chain([POOLED_GROUP], 0.05)[0] > spread.margin_chain([POOLED_GROUP], 0.9)[0]
+
+
+def test_margin_chain_q_max_none_is_unchanged_and_a_cap_above_every_level_changes_nothing():
+    mondrian = chain_calibrator()
+    keys = ["in|D|W", "in|W", "in", POOLED_GROUP]
+    assert mondrian.margin_chain(keys, None, 25.0, q_max=None)[0] == mondrian.margin_chain(keys, None, 25.0)[0] == pytest.approx(5.75)
+    assert mondrian.margin_chain(keys, None, 25.0, q_max=100.0)[0] == pytest.approx(5.75)
+
+
+def test_margin_chain_q_max_caps_every_level_before_blending():
+    big = MondrianCQR(ALPHA, window=1000, min_group_n=100)
+    big.pooled.add_scores(np.full(500, 3.0))
+    big._group("in").add_scores(np.full(500, 3.0))
+    # every level has a large n and a q of 3.0; capped at 0.3 each, the blend of 0.3 and 0.3 is exactly 0.3
+    assert big.margin_chain(["in", POOLED_GROUP], None, 25.0, q_max=0.3)[0] == pytest.approx(0.3, abs=1e-15)
+    assert big.margin_chain([POOLED_GROUP], None, 25.0, q_max=0.3)[0] == 0.3
+
+
+def test_margin_chain_q_max_applies_per_level_and_an_unseen_level_returns_its_capped_parent():
+    mondrian = chain_calibrator()                                     # pooled 2 (n 500), 'in' 4 (n 75), 'in|W' 8 (n 25)
+    keys = ["in|D|W", "in|W", "in", POOLED_GROUP]
+    # cap 3: pooled 2, 'in' 3, 'in|W' 3. 'in': 0.75*3 + 0.25*2 = 2.75; 'in|W': 0.5*3 + 0.5*2.75 = 2.875; unseen 'in|D|W': weight 0
+    q, _ = mondrian.margin_chain(keys, None, 25.0, q_max=3.0)
+    assert q == pytest.approx(2.875)
+    assert mondrian.margin_chain(keys[1:], None, 25.0, q_max=3.0)[0] == pytest.approx(q)       # the parent's capped q, exactly
+    # cap 1: every level (2, 4, 8) is above 1, so every level is 1.0 and so is the blend
+    assert mondrian.margin_chain(keys, None, 25.0, q_max=1.0)[0] == pytest.approx(1.0)
+
+
+def test_interval_at_margin_is_what_interval_uses():
+    log = LogCQR(ALPHA, 1000)
+    log.add_scores([0.5, 0.7, 0.9])
+    lo, hi = log.interval(np.array([10.0]), np.array([30.0]), 0.3)
+    lo2, hi2 = log.interval_at_margin(np.array([10.0]), np.array([30.0]), log.q_hat_at(0.3))
+    assert lo[0] == lo2[0] and hi[0] == hi2[0]
+    lo3, hi3 = log.interval_at_margin(np.array([10.0]), np.array([10.0]), -5.0)           # a negative margin collapses to the midpoint
+    assert lo3[0] == hi3[0]

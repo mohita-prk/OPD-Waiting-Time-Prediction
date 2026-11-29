@@ -121,7 +121,10 @@ class LogCQR:
         If a negative margin (very conservative model) would invert the log-scale range it collapses to its
         log-scale midpoint, so ``high >= low`` always holds.
         """
-        q = self.q_hat_at(alpha_t)
+        return self.interval_at_margin(low, high, self.q_hat_at(alpha_t))
+
+    def interval_at_margin(self, low, high, q: float):
+        """``interval`` for a given log-scale margin ``q`` (the one place the log-scale +-q, inversion collapse and g^-1 live)."""
         g_low, g_high = self.g(low) - q, self.g(high) + q
         inverted = g_low > g_high
         mid = (g_low + g_high) / 2.0
@@ -185,6 +188,35 @@ class MondrianCQR:
             return self.groups[group].q_hat_at(alpha_group), GROUP
         return self.pooled.q_hat_at(alpha_pooled), POOLED
 
+    def add_score_chain(self, keys: Sequence[str], score: float) -> None:
+        """Append ONE log-scale score to every level of a scale chain (``POOLED_GROUP`` is the pooled window)."""
+        for key in keys:
+            (self.pooled if key == POOLED_GROUP else self._group(key)).add_scores([float(score)])
+
+    def margin_chain(self, keys: Sequence[str], alpha_t: float | None = None, kappa_s: float = 25.0,
+                     q_max: float | None = None) -> tuple[float, str]:
+        """Blended log-scale margin of a scale chain ``keys`` (fine to coarse, last = ``POOLED_GROUP``) and a path label.
+
+        Every level uses the SAME working level ``alpha_t`` (None = the fixed alpha); a key with no scores counts as an empty
+        window (n = 0, weight 0), so it inherits its parent exactly. The blend is ``hierarchy.blended_margin`` with
+        ``kappa_s`` (config ``hierarchy.kappa_s``). The label is 'group' when the FINEST level has at least
+        ``min_group_n`` scores, else 'pooled' (a label only; the margin is always the blend).
+
+        ``q_max`` (None = no cap, exactly the behaviour without it) bounds the influence of one extreme outcome: each
+        level's log-scale quantile becomes ``min(q_l, q_max)`` BEFORE blending. This equals winsorizing the scores at
+        ``q_max``, because a quantile of scores clipped at ``q_max`` is the clipped quantile. The blend is a convex
+        combination, so the result is never above ``q_max`` and a level with n = 0 returns its parent's (capped) q.
+        """
+        from opd.calibration.hierarchy import blended_margin
+
+        levels = [self.pooled if k == POOLED_GROUP else self.groups.get(k) for k in keys]
+        qs = [0.0 if lvl is None else lvl.q_hat_at(alpha_t) for lvl in levels]
+        if q_max is not None:
+            qs = [min(q, float(q_max)) for q in qs]
+        ns = [0 if lvl is None else lvl.n for lvl in levels]
+        path = GROUP if ns[0] >= self.min_group_n else POOLED
+        return blended_margin(qs, ns, kappa_s), path
+
     def interval(self, low, high, groups, *, alpha_groups: Mapping[str, float] | None = None,
                  alpha_pooled: float | None = None):
         """``(low, high, paths)`` for arrays of quantiles and one group key per row (a single key broadcasts)."""
@@ -194,11 +226,7 @@ class MondrianCQR:
         for key in dict.fromkeys(keys):
             mask = np.array([k == key for k in keys])
             q, path = self.margin(key, (alpha_groups or {}).get(key), alpha_pooled)
-            g_low, g_high = self.pooled.g(low[mask]) - q, self.pooled.g(high[mask]) + q
-            inverted = g_low > g_high
-            mid = (g_low + g_high) / 2.0
-            out_low[mask] = self.pooled.g_inv(np.where(inverted, mid, g_low))
-            out_high[mask] = self.pooled.g_inv(np.where(inverted, mid, g_high))
+            out_low[mask], out_high[mask] = self.pooled.interval_at_margin(low[mask], high[mask], q)
             for i in np.flatnonzero(mask):
                 paths[i] = path
         return out_low, out_high, paths

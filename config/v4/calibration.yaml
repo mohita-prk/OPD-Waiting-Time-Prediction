@@ -16,3 +16,8 @@ shrinkage:
   estimate_from: development_only      # protocol section 4.3: r is fixed from development data only
   note: 'r is estimated from development data only by cli/v4_dev.py and written to results/v4/shrinkage_r.json with a ledger entry before any final read; it is then frozen; the plan expects about 0.59'
 conformal_window: 300                  # unchanged from V3 config/serving.yaml (serving.conformal_window); identical, not changed
+hierarchy:
+  enabled: false            # Amendment V4-3: hierarchical offset/margin with backoff; false = V4 behaves exactly as before
+  kappa_s: 25               # scores at which a group's own margin gets weight 0.5 against its parent (declared, not tuned)
+  clip_c: 3.0               # a residual is clipped at +-clip_c * sigma_l before it enters an offset (declared, not tuned)
+  r_file: results/v4/hierarchy_r.json   # per-level r = tau^2/sigma^2 (development data only), frozen

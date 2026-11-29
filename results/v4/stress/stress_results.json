@@ -1,0 +1,2322 @@
+{
+  "criteria": {
+    "1": {
+      "id": 1,
+      "pass": false,
+      "per_scenario": {
+        "S1": {
+          "coverage_b": 0.8439716312056738,
+          "pass": true
+        },
+        "S2": {
+          "coverage_b": 0.8055893074119077,
+          "pass": true
+        },
+        "S3": {
+          "coverage_b": 0.8046906591184796,
+          "pass": true
+        },
+        "S4": {
+          "coverage_b": 0.8082021541010771,
+          "pass": true
+        },
+        "S5": {
+          "coverage_b": 0.8297872340425532,
+          "pass": true
+        },
+        "S6": {
+          "coverage_b": 0.8944099378881988,
+          "pass": false
+        },
+        "S7": {
+          "coverage_b": 0.8051842851356824,
+          "pass": true
+        }
+      },
+      "result": "FAIL",
+      "text": "overall coverage of B in [0.75, 0.88] in every scenario"
+    },
+    "2": {
+      "id": 2,
+      "pass": false,
+      "per_scenario": {
+        "S1": {
+          "floor_ok": true,
+          "gain_ok": true,
+          "gain_required": true,
+          "pass": true,
+          "worst_wing_a": 0.5675675675675675,
+          "worst_wing_b": 0.8108108108108109
+        },
+        "S2": {
+          "floor_ok": true,
+          "gain_ok": false,
+          "gain_required": true,
+          "pass": false,
+          "worst_wing_a": 0.7909454061251664,
+          "worst_wing_b": 0.803236797274276
+        },
+        "S3": {
+          "floor_ok": true,
+          "gain_ok": true,
+          "gain_required": false,
+          "pass": true,
+          "worst_wing_a": 0.7997364953886693,
+          "worst_wing_b": 0.8010540184453228
+        },
+        "S4": {
+          "floor_ok": true,
+          "gain_ok": true,
+          "gain_required": false,
+          "pass": true,
+          "worst_wing_a": 0.793010752688172,
+          "worst_wing_b": 0.8064516129032258
+        },
+        "S5": {
+          "floor_ok": true,
+          "gain_ok": true,
+          "gain_required": false,
+          "pass": true,
+          "worst_wing_a": 0.5405405405405406,
+          "worst_wing_b": 0.8108108108108109
+        },
+        "S6": {
+          "floor_ok": true,
+          "gain_ok": true,
+          "gain_required": false,
+          "pass": true,
+          "worst_wing_a": 0.7735849056603774,
+          "worst_wing_b": 0.8679245283018868
+        },
+        "S7": {
+          "floor_ok": true,
+          "gain_ok": true,
+          "gain_required": false,
+          "pass": true,
+          "worst_wing_a": 0.7444852941176471,
+          "worst_wing_b": 0.803236797274276
+        }
+      },
+      "result": "FAIL",
+      "text": "worst-wing coverage of B >= A + 0.10 in S1 and S2, and >= 0.70 in every scenario"
+    },
+    "3": {
+      "id": 3,
+      "pass": false,
+      "per_scenario": {
+        "S1": {
+          "mae_a": 7.957446808510638,
+          "mae_b": 8.509219858156026,
+          "pass": false,
+          "ratio": 1.0693404634581103
+        },
+        "S2": {
+          "mae_a": 8.627420008100446,
+          "mae_b": 8.492750101255568,
+          "pass": true,
+          "ratio": 0.9843904774870781
+        },
+        "S3": {
+          "mae_a": 6.498989082086535,
+          "mae_b": 6.929801860088961,
+          "pass": false,
+          "ratio": 1.066289198606272
+        },
+        "S4": {
+          "mae_a": 6.929826014913007,
+          "mae_b": 7.038152444076221,
+          "pass": true,
+          "ratio": 1.015631911815693
+        },
+        "S5": {
+          "mae_a": 7.897163120567375,
+          "mae_b": 8.336879432624114,
+          "pass": false,
+          "ratio": 1.0556802873821287
+        },
+        "S6": {
+          "mae_a": 95.70559006211181,
+          "mae_b": 9.35527950310559,
+          "pass": true,
+          "ratio": 0.09775060680399257
+        },
+        "S7": {
+          "mae_a": 9.830984204131228,
+          "mae_b": 9.98023491292021,
+          "pass": true,
+          "ratio": 1.0151816649981253
+        }
+      },
+      "result": "FAIL",
+      "text": "MAE of B <= 1.05 * MAE of A in every scenario"
+    },
+    "4": {
+      "id": 4,
+      "largest_relative_move_b": 0.2739998863107649,
+      "pass": false,
+      "result": "FAIL",
+      "text": "S6: the largest relative single-feedback move of the headline estimate of the probe is <= 10% for B"
+    },
+    "5": {
+      "comparator_established_new_wing_b": 0.5714285714285714,
+      "first20_site_new_b": 1.0,
+      "id": 5,
+      "n_comparator": 7,
+      "n_first20": 20,
+      "note": null,
+      "pass": true,
+      "result": "PASS",
+      "text": "S5: B's first-20 coverage for site-new >= (B's coverage of the established site's New-Wing rows over the same rows) - 0.10"
+    },
+    "6": {
+      "id": 6,
+      "mean_abs_offset_last20_recovery_b": 0.11482164307715441,
+      "note": null,
+      "pass": true,
+      "peak_abs_offset_surge_b": 0.5112939858500897,
+      "result": "PASS",
+      "text": "S3: the mean |log offset| of New Wing over the last 20 recovery outcomes <= 0.5 * the peak |log offset| during surge"
+    },
+    "all_pass": false
+  },
+  "meta": {
+    "arms_per_scenario": {
+      "S1": [
+        "A",
+        "B",
+        "B_low",
+        "B_high"
+      ],
+      "S2": [
+        "A",
+        "B",
+        "B_low",
+        "B_high"
+      ],
+      "S3": [
+        "A",
+        "B"
+      ],
+      "S4": [
+        "A",
+        "B",
+        "B_low",
+        "B_high"
+      ],
+      "S5": [
+        "A",
+        "B"
+      ],
+      "S6": [
+        "A",
+        "B"
+      ],
+      "S7": [
+        "A",
+        "B"
+      ]
+    },
+    "constants": {
+      "arms": {
+        "A": {
+          "enabled": false
+        },
+        "B": {
+          "clip_c": 3.0,
+          "enabled": true,
+          "kappa_s": 25.0
+        },
+        "B_high": {
+          "clip_c": 6.0,
+          "enabled": true,
+          "kappa_s": 50.0
+        },
+        "B_low": {
+          "clip_c": 1.5,
+          "enabled": true,
+          "kappa_s": 12.5
+        }
+      },
+      "c": 3.0,
+      "feedback_delay_rows": 5,
+      "kappa_s": 25,
+      "r": 0.6546527859653201,
+      "sigma": 0.09109657769764047
+    },
+    "mode": "real",
+    "runtime_seconds": 3442.8,
+    "scenario_note": "SYNTHETIC OR REPLAYED SCENARIOS, NOT A REAL CLINIC: S2-S4 and S7 are generator regimes, S1, S5 and S6 replay the project's labelled data. They test the method.",
+    "seeds": {
+      "model_random_state": 42,
+      "row_thinning": "none",
+      "s5_new_site_rule": "rows 41, 43, ... (every second row after the first 40) are 'site-new'; no random numbers",
+      "surge_new_wing_noise_sd_base": 8.0,
+      "surge_new_wing_noise_sd_s7": 16.0,
+      "synth_rows_per_day": 40,
+      "synth_seed": 20261127
+    },
+    "versions": {
+      "hierarchy_r_sha256": "687257856a07b076d291565397e93366e018b778804facdc13ae1a82684f5027",
+      "numpy": "2.5.5",
+      "opd": "3.0.0",
+      "pandas": "2.3.3",
+      "python": "3.12.13"
+    }
+  },
+  "scenarios": {
+    "S1": {
+      "arms": {
+        "A": {
+          "coverage": 0.7730496453900709,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 1.0,
+              "n": 7
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.7777777777777778,
+              "n": 18
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.7894736842105263,
+              "n": 19
+            },
+            "New Wing|General": {
+              "coverage": 0.5,
+              "n": 4
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.5,
+              "n": 14
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.631578947368421,
+              "n": 19
+            },
+            "Old Wing|General": {
+              "coverage": 0.8461538461538461,
+              "n": 13
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.9259259259259259,
+              "n": 27
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8,
+              "n": 20
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8181818181818182,
+              "n": 44
+            },
+            "New Wing": {
+              "coverage": 0.5675675675675675,
+              "n": 37
+            },
+            "Old Wing": {
+              "coverage": 0.8666666666666667,
+              "n": 60
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.45,
+            "first20_n": 20,
+            "n_in_replay": 37,
+            "outcomes_until_rolling30_075": null,
+            "outcomes_until_rolling30_075_sustained": null,
+            "unit": "New Wing"
+          },
+          "mae": 7.957446808510638,
+          "n": 141,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.00935755048449863,
+              "New Wing": 0.10253935833250602,
+              "Old Wing": 0.009157159492325179
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.03566560357473263,
+              "New Wing": 0.3014171317476909,
+              "Old Wing": 0.04640944068111824
+            }
+          },
+          "outcomes_until_rolling30_075": 30,
+          "outcomes_until_rolling30_075_sustained": 140,
+          "runtime_seconds": 6.2,
+          "share_out_of_support": 0.0,
+          "worst_wing_coverage": 0.5675675675675675
+        },
+        "B": {
+          "coverage": 0.8439716312056738,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 1.0,
+              "n": 7
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8333333333333334,
+              "n": 18
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8421052631578947,
+              "n": 19
+            },
+            "New Wing|General": {
+              "coverage": 0.5,
+              "n": 4
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.7857142857142857,
+              "n": 14
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.8947368421052632,
+              "n": 19
+            },
+            "Old Wing|General": {
+              "coverage": 0.8461538461538461,
+              "n": 13
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8518518518518519,
+              "n": 27
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.85,
+              "n": 20
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8636363636363636,
+              "n": 44
+            },
+            "New Wing": {
+              "coverage": 0.8108108108108109,
+              "n": 37
+            },
+            "Old Wing": {
+              "coverage": 0.85,
+              "n": 60
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.7,
+            "first20_n": 20,
+            "n_in_replay": 37,
+            "outcomes_until_rolling30_075": 30,
+            "outcomes_until_rolling30_075_sustained": 30,
+            "unit": "New Wing"
+          },
+          "mae": 8.509219858156026,
+          "n": 141,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.03886613427273247,
+              "New Wing": 0.29974588992483037,
+              "Old Wing": 0.047385300981828825
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.03885727797550003,
+              "New Wing": 0.29972130956790366,
+              "Old Wing": 0.04737076072548069
+            }
+          },
+          "outcomes_until_rolling30_075": 39,
+          "outcomes_until_rolling30_075_sustained": 39,
+          "runtime_seconds": 9.7,
+          "share_out_of_support": 0.4326241134751773,
+          "worst_wing_coverage": 0.8108108108108109
+        },
+        "B_high": {
+          "coverage": 0.8368794326241135,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 1.0,
+              "n": 7
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8333333333333334,
+              "n": 18
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8421052631578947,
+              "n": 19
+            },
+            "New Wing|General": {
+              "coverage": 0.5,
+              "n": 4
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.7142857142857143,
+              "n": 14
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.8947368421052632,
+              "n": 19
+            },
+            "Old Wing|General": {
+              "coverage": 0.8461538461538461,
+              "n": 13
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8518518518518519,
+              "n": 27
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.85,
+              "n": 20
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8636363636363636,
+              "n": 44
+            },
+            "New Wing": {
+              "coverage": 0.7837837837837838,
+              "n": 37
+            },
+            "Old Wing": {
+              "coverage": 0.85,
+              "n": 60
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.65,
+            "first20_n": 20,
+            "n_in_replay": 37,
+            "outcomes_until_rolling30_075": 31,
+            "outcomes_until_rolling30_075_sustained": 31,
+            "unit": "New Wing"
+          },
+          "mae": 8.452482269503545,
+          "n": 141,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.03886613427273247,
+              "New Wing": 0.29564093123799695,
+              "Old Wing": 0.047385300981828825
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.03885727797550003,
+              "New Wing": 0.29570676316136263,
+              "Old Wing": 0.04737076072548069
+            }
+          },
+          "outcomes_until_rolling30_075": 40,
+          "outcomes_until_rolling30_075_sustained": 40,
+          "runtime_seconds": 7.0,
+          "share_out_of_support": 0.4326241134751773,
+          "worst_wing_coverage": 0.7837837837837838
+        },
+        "B_low": {
+          "coverage": 0.8156028368794326,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 1.0,
+              "n": 7
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8333333333333334,
+              "n": 18
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8421052631578947,
+              "n": 19
+            },
+            "New Wing|General": {
+              "coverage": 0.75,
+              "n": 4
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.6428571428571429,
+              "n": 14
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.7894736842105263,
+              "n": 19
+            },
+            "Old Wing|General": {
+              "coverage": 0.8461538461538461,
+              "n": 13
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8148148148148148,
+              "n": 27
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.85,
+              "n": 20
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8636363636363636,
+              "n": 44
+            },
+            "New Wing": {
+              "coverage": 0.7297297297297297,
+              "n": 37
+            },
+            "Old Wing": {
+              "coverage": 0.8333333333333334,
+              "n": 60
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.5,
+            "first20_n": 20,
+            "n_in_replay": 37,
+            "outcomes_until_rolling30_075": 33,
+            "outcomes_until_rolling30_075_sustained": 33,
+            "unit": "New Wing"
+          },
+          "mae": 8.790070921985816,
+          "n": 141,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.04188369567709503,
+              "New Wing": 0.3167358866211537,
+              "Old Wing": 0.04977230086838828
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.04190678168995479,
+              "New Wing": 0.3166671882222428,
+              "Old Wing": 0.049733088676553995
+            }
+          },
+          "outcomes_until_rolling30_075": 40,
+          "outcomes_until_rolling30_075_sustained": 75,
+          "runtime_seconds": 5.9,
+          "share_out_of_support": 0.4326241134751773,
+          "worst_wing_coverage": 0.7297297297297297
+        }
+      },
+      "description": "July surge, real-schema labelled data (trained Jan-May, calibrated June)",
+      "n_rows": 141
+    },
+    "S2": {
+      "arms": {
+        "A": {
+          "coverage": 0.8019441069258809,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.7686567164179104,
+              "n": 134
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.7863501483679525,
+              "n": 337
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8071428571428572,
+              "n": 280
+            },
+            "New Wing|General": {
+              "coverage": 0.8252427184466019,
+              "n": 103
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.8050847457627118,
+              "n": 236
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.8097560975609757,
+              "n": 205
+            },
+            "Old Wing|General": {
+              "coverage": 0.7834645669291339,
+              "n": 254
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8095238095238095,
+              "n": 525
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8126582278481013,
+              "n": 395
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.7909454061251664,
+              "n": 751
+            },
+            "New Wing": {
+              "coverage": 0.8106617647058824,
+              "n": 544
+            },
+            "Old Wing": {
+              "coverage": 0.8049403747870528,
+              "n": 1174
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.6,
+            "first20_n": 20,
+            "n_in_replay": 544,
+            "outcomes_until_rolling30_075": 33,
+            "outcomes_until_rolling30_075_sustained": 529,
+            "unit": "New Wing"
+          },
+          "mae": 8.627420008100446,
+          "n": 2469,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": -0.027289113280461536,
+              "New Wing": -0.010662725775568632,
+              "Old Wing": -0.0006057313771882434
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.01153693208353857,
+              "New Wing": 0.2749218788570825,
+              "Old Wing": 0.06462090380588845
+            }
+          },
+          "outcomes_until_rolling30_075": 37,
+          "outcomes_until_rolling30_075_sustained": null,
+          "runtime_seconds": 143.7,
+          "share_out_of_support": 0.0,
+          "worst_wing_coverage": 0.7909454061251664
+        },
+        "B": {
+          "coverage": 0.8055893074119077,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.8134328358208955,
+              "n": 134
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8130563798219584,
+              "n": 337
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8,
+              "n": 280
+            },
+            "New Wing|General": {
+              "coverage": 0.8349514563106796,
+              "n": 103
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.8050847457627118,
+              "n": 236
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.7951219512195122,
+              "n": 205
+            },
+            "Old Wing|General": {
+              "coverage": 0.8031496062992126,
+              "n": 254
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8019047619047619,
+              "n": 525
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8050632911392405,
+              "n": 395
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8082556591211718,
+              "n": 751
+            },
+            "New Wing": {
+              "coverage": 0.8069852941176471,
+              "n": 544
+            },
+            "Old Wing": {
+              "coverage": 0.803236797274276,
+              "n": 1174
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.6,
+            "first20_n": 20,
+            "n_in_replay": 544,
+            "outcomes_until_rolling30_075": 33,
+            "outcomes_until_rolling30_075_sustained": 500,
+            "unit": "New Wing"
+          },
+          "mae": 8.492750101255568,
+          "n": 2469,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.01519511393887002,
+              "New Wing": 0.2740429924544968,
+              "Old Wing": 0.07801953286556104
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.015203787353284972,
+              "New Wing": 0.2740960539270644,
+              "Old Wing": 0.0780929945413664
+            }
+          },
+          "outcomes_until_rolling30_075": 51,
+          "outcomes_until_rolling30_075_sustained": null,
+          "runtime_seconds": 207.1,
+          "share_out_of_support": 0.42972863507492914,
+          "worst_wing_coverage": 0.803236797274276
+        },
+        "B_high": {
+          "coverage": 0.8068043742405833,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.8134328358208955,
+              "n": 134
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8189910979228486,
+              "n": 337
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8071428571428572,
+              "n": 280
+            },
+            "New Wing|General": {
+              "coverage": 0.8252427184466019,
+              "n": 103
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.8050847457627118,
+              "n": 236
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.7951219512195122,
+              "n": 205
+            },
+            "Old Wing|General": {
+              "coverage": 0.8070866141732284,
+              "n": 254
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8,
+              "n": 525
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8050632911392405,
+              "n": 395
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8135818908122503,
+              "n": 751
+            },
+            "New Wing": {
+              "coverage": 0.8051470588235294,
+              "n": 544
+            },
+            "Old Wing": {
+              "coverage": 0.803236797274276,
+              "n": 1174
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.55,
+            "first20_n": 20,
+            "n_in_replay": 544,
+            "outcomes_until_rolling30_075": 34,
+            "outcomes_until_rolling30_075_sustained": null,
+            "unit": "New Wing"
+          },
+          "mae": 8.492385581206968,
+          "n": 2469,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.014893321013393643,
+              "New Wing": 0.27476573123294445,
+              "Old Wing": 0.07828407805520088
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.014939992478804561,
+              "New Wing": 0.27473178482633615,
+              "Old Wing": 0.07819383228516752
+            }
+          },
+          "outcomes_until_rolling30_075": 57,
+          "outcomes_until_rolling30_075_sustained": null,
+          "runtime_seconds": 193.8,
+          "share_out_of_support": 0.42972863507492914,
+          "worst_wing_coverage": 0.803236797274276
+        },
+        "B_low": {
+          "coverage": 0.8055893074119077,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.8059701492537313,
+              "n": 134
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8130563798219584,
+              "n": 337
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.7964285714285714,
+              "n": 280
+            },
+            "New Wing|General": {
+              "coverage": 0.8155339805825242,
+              "n": 103
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.809322033898305,
+              "n": 236
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.8,
+              "n": 205
+            },
+            "Old Wing|General": {
+              "coverage": 0.8110236220472441,
+              "n": 254
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8019047619047619,
+              "n": 525
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8050632911392405,
+              "n": 395
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8055925432756325,
+              "n": 751
+            },
+            "New Wing": {
+              "coverage": 0.8069852941176471,
+              "n": 544
+            },
+            "Old Wing": {
+              "coverage": 0.8049403747870528,
+              "n": 1174
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.55,
+            "first20_n": 20,
+            "n_in_replay": 544,
+            "outcomes_until_rolling30_075": 33,
+            "outcomes_until_rolling30_075_sustained": null,
+            "unit": "New Wing"
+          },
+          "mae": 8.494572701498582,
+          "n": 2469,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.020488710641499444,
+              "New Wing": 0.27245637297250586,
+              "Old Wing": 0.07501850707516708
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.02041624362016678,
+              "New Wing": 0.2724767321751098,
+              "Old Wing": 0.07499056403807028
+            }
+          },
+          "outcomes_until_rolling30_075": 48,
+          "outcomes_until_rolling30_075_sustained": null,
+          "runtime_seconds": 301.2,
+          "share_out_of_support": 0.42972863507492914,
+          "worst_wing_coverage": 0.8049403747870528
+        }
+      },
+      "description": "synthetic 'surge' months 7-8 on a model trained on the baseline regime",
+      "n_rows": 2469
+    },
+    "S3": {
+      "arms": {
+        "A": {
+          "coverage": 0.8026688232915488,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.8169934640522876,
+              "n": 153
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.7936046511627907,
+              "n": 344
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.7977099236641222,
+              "n": 262
+            },
+            "New Wing|General": {
+              "coverage": 0.8061224489795918,
+              "n": 98
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.7992125984251969,
+              "n": 254
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.7980769230769231,
+              "n": 208
+            },
+            "Old Wing|General": {
+              "coverage": 0.8,
+              "n": 225
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8055009823182712,
+              "n": 509
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8095238095238095,
+              "n": 420
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.7997364953886693,
+              "n": 759
+            },
+            "New Wing": {
+              "coverage": 0.8,
+              "n": 560
+            },
+            "Old Wing": {
+              "coverage": 0.8058925476603119,
+              "n": 1154
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.75,
+            "first20_n": 20,
+            "n_in_replay": 560,
+            "outcomes_until_rolling30_075": 31,
+            "outcomes_until_rolling30_075_sustained": 517,
+            "unit": "New Wing"
+          },
+          "mae": 6.498989082086535,
+          "n": 2473,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": -0.01714480493549304,
+              "New Wing": -0.011815002321422154,
+              "Old Wing": -0.02042961412540501
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": -0.04447156213660387,
+              "New Wing": 0.11843528674747372,
+              "Old Wing": -0.06593034636172587
+            },
+            "new_wing_mean_abs_last20_recovery": 0.017840314455100557,
+            "new_wing_peak_abs_median_shift_surge": 0.6575912809026236,
+            "new_wing_peak_abs_surge": 0.23157343983995884
+          },
+          "outcomes_until_rolling30_075": 43,
+          "outcomes_until_rolling30_075_sustained": 2471,
+          "runtime_seconds": 925.5,
+          "share_out_of_support": 0.0,
+          "surge_part": {
+            "coverage": 0.8019441069258809,
+            "mae": 8.627420008100446,
+            "n": 2469
+          },
+          "worst_wing_coverage": 0.7997364953886693
+        },
+        "B": {
+          "coverage": 0.8046906591184796,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.803921568627451,
+              "n": 153
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.7965116279069767,
+              "n": 344
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8053435114503816,
+              "n": 262
+            },
+            "New Wing|General": {
+              "coverage": 0.8061224489795918,
+              "n": 98
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.8031496062992126,
+              "n": 254
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.8173076923076923,
+              "n": 208
+            },
+            "Old Wing|General": {
+              "coverage": 0.8,
+              "n": 225
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8035363457760314,
+              "n": 509
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8095238095238095,
+              "n": 420
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8010540184453228,
+              "n": 759
+            },
+            "New Wing": {
+              "coverage": 0.8089285714285714,
+              "n": 560
+            },
+            "Old Wing": {
+              "coverage": 0.8050259965337955,
+              "n": 1154
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.75,
+            "first20_n": 20,
+            "n_in_replay": 560,
+            "outcomes_until_rolling30_075": 32,
+            "outcomes_until_rolling30_075_sustained": 468,
+            "unit": "New Wing"
+          },
+          "mae": 6.929801860088961,
+          "n": 2473,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": -0.029937651686229867,
+              "New Wing": 0.11482164307715441,
+              "Old Wing": -0.057349473872979805
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": -0.029909544215577323,
+              "New Wing": 0.11486581779362495,
+              "Old Wing": -0.057490408205141875
+            },
+            "new_wing_mean_abs_last20_recovery": 0.11482164307715441,
+            "new_wing_peak_abs_median_shift_surge": 0.5111149453796904,
+            "new_wing_peak_abs_surge": 0.5112939858500897
+          },
+          "outcomes_until_rolling30_075": 63,
+          "outcomes_until_rolling30_075_sustained": 2471,
+          "runtime_seconds": 580.1,
+          "share_out_of_support": 0.220380105135463,
+          "surge_part": {
+            "coverage": 0.8055893074119077,
+            "mae": 8.492750101255568,
+            "n": 2469
+          },
+          "worst_wing_coverage": 0.8010540184453228
+        }
+      },
+      "description": "synthetic 'surge' (7-8) THEN 'recovery' (9-10) as one stream; scored on the recovery part",
+      "n_rows": 4942
+    },
+    "S4": {
+      "arms": {
+        "A": {
+          "coverage": 0.8065451532725766,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.7452229299363057,
+              "n": 157
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.7876923076923077,
+              "n": 325
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8282442748091603,
+              "n": 262
+            },
+            "New Wing|General": {
+              "coverage": 0.8785046728971962,
+              "n": 107
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.7845528455284553,
+              "n": 246
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.839572192513369,
+              "n": 187
+            },
+            "Old Wing|General": {
+              "coverage": 0.7963800904977375,
+              "n": 221
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8056112224448898,
+              "n": 499
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8170731707317073,
+              "n": 410
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.793010752688172,
+              "n": 744
+            },
+            "New Wing": {
+              "coverage": 0.8222222222222222,
+              "n": 540
+            },
+            "Old Wing": {
+              "coverage": 0.8079646017699115,
+              "n": 1130
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.75,
+            "first20_n": 20,
+            "n_in_replay": 859,
+            "outcomes_until_rolling30_075": 30,
+            "outcomes_until_rolling30_075_sustained": 712,
+            "unit": "Paediatrics"
+          },
+          "mae": 6.929826014913007,
+          "n": 2414,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.011623489266611931,
+              "New Wing": -0.002248488050181291,
+              "Old Wing": -0.0007175862046315759
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.07019208972422604,
+              "New Wing": 0.16175558460505635,
+              "Old Wing": 0.06722534436222903
+            }
+          },
+          "outcomes_until_rolling30_075": 33,
+          "outcomes_until_rolling30_075_sustained": 2355,
+          "runtime_seconds": 138.3,
+          "share_out_of_support": 0.0,
+          "worst_wing_coverage": 0.793010752688172
+        },
+        "B": {
+          "coverage": 0.8082021541010771,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.8089171974522293,
+              "n": 157
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8061538461538461,
+              "n": 325
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8053435114503816,
+              "n": 262
+            },
+            "New Wing|General": {
+              "coverage": 0.8317757009345794,
+              "n": 107
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.7967479674796748,
+              "n": 246
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.8181818181818182,
+              "n": 187
+            },
+            "Old Wing|General": {
+              "coverage": 0.8144796380090498,
+              "n": 221
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8056112224448898,
+              "n": 499
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8073170731707318,
+              "n": 410
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8064516129032258,
+              "n": 744
+            },
+            "New Wing": {
+              "coverage": 0.8111111111111111,
+              "n": 540
+            },
+            "Old Wing": {
+              "coverage": 0.8079646017699115,
+              "n": 1130
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.8,
+            "first20_n": 20,
+            "n_in_replay": 859,
+            "outcomes_until_rolling30_075": 30,
+            "outcomes_until_rolling30_075_sustained": 821,
+            "unit": "Paediatrics"
+          },
+          "mae": 7.038152444076221,
+          "n": 2414,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.07548399054698024,
+              "New Wing": 0.17256293887579213,
+              "Old Wing": 0.07300306114415486
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.07553258097368251,
+              "New Wing": 0.17254605217665345,
+              "Old Wing": 0.0729495987681628
+            }
+          },
+          "outcomes_until_rolling30_075": 46,
+          "outcomes_until_rolling30_075_sustained": 2298,
+          "runtime_seconds": 155.4,
+          "share_out_of_support": 0.3595691797845899,
+          "worst_wing_coverage": 0.8064516129032258
+        },
+        "B_high": {
+          "coverage": 0.8069594034797017,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.7961783439490446,
+              "n": 157
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.803076923076923,
+              "n": 325
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8129770992366412,
+              "n": 262
+            },
+            "New Wing|General": {
+              "coverage": 0.8317757009345794,
+              "n": 107
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.7967479674796748,
+              "n": 246
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.8181818181818182,
+              "n": 187
+            },
+            "Old Wing|General": {
+              "coverage": 0.8054298642533937,
+              "n": 221
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8016032064128257,
+              "n": 499
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8121951219512196,
+              "n": 410
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8051075268817204,
+              "n": 744
+            },
+            "New Wing": {
+              "coverage": 0.8111111111111111,
+              "n": 540
+            },
+            "Old Wing": {
+              "coverage": 0.8061946902654867,
+              "n": 1130
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.8,
+            "first20_n": 20,
+            "n_in_replay": 859,
+            "outcomes_until_rolling30_075": 30,
+            "outcomes_until_rolling30_075_sustained": 715,
+            "unit": "Paediatrics"
+          },
+          "mae": 7.054349627174814,
+          "n": 2414,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.07586241688467901,
+              "New Wing": 0.17256352461942942,
+              "Old Wing": 0.07298080353450619
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.07590256502161925,
+              "New Wing": 0.17254605217665345,
+              "Old Wing": 0.0729495987681628
+            }
+          },
+          "outcomes_until_rolling30_075": 51,
+          "outcomes_until_rolling30_075_sustained": 2290,
+          "runtime_seconds": 136.4,
+          "share_out_of_support": 0.3595691797845899,
+          "worst_wing_coverage": 0.8051075268817204
+        },
+        "B_low": {
+          "coverage": 0.8098591549295775,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.802547770700637,
+              "n": 157
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8123076923076923,
+              "n": 325
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8091603053435115,
+              "n": 262
+            },
+            "New Wing|General": {
+              "coverage": 0.8411214953271028,
+              "n": 107
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.7967479674796748,
+              "n": 246
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.8181818181818182,
+              "n": 187
+            },
+            "Old Wing|General": {
+              "coverage": 0.8099547511312217,
+              "n": 221
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8056112224448898,
+              "n": 499
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8121951219512196,
+              "n": 410
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8091397849462365,
+              "n": 744
+            },
+            "New Wing": {
+              "coverage": 0.812962962962963,
+              "n": 540
+            },
+            "Old Wing": {
+              "coverage": 0.8088495575221238,
+              "n": 1130
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.85,
+            "first20_n": 20,
+            "n_in_replay": 859,
+            "outcomes_until_rolling30_075": 30,
+            "outcomes_until_rolling30_075_sustained": 715,
+            "unit": "Paediatrics"
+          },
+          "mae": 6.906586578293289,
+          "n": 2414,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.07808775389235384,
+              "New Wing": 0.17373095835947935,
+              "Old Wing": 0.07336364748571148
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.07816585169750286,
+              "New Wing": 0.17365310118888214,
+              "Old Wing": 0.07345280995590184
+            }
+          },
+          "outcomes_until_rolling30_075": 41,
+          "outcomes_until_rolling30_075_sustained": 2384,
+          "runtime_seconds": 178.3,
+          "share_out_of_support": 0.3595691797845899,
+          "worst_wing_coverage": 0.8088495575221238
+        }
+      },
+      "description": "synthetic 'new_shock' months 11-12 (Paediatrics +14 in every wing)",
+      "n_rows": 2414
+    },
+    "S5": {
+      "arms": {
+        "A": {
+          "coverage": 0.7872340425531915,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 1.0,
+              "n": 7
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.7777777777777778,
+              "n": 18
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8947368421052632,
+              "n": 19
+            },
+            "New Wing|General": {
+              "coverage": 0.5,
+              "n": 4
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.5714285714285714,
+              "n": 14
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.5263157894736842,
+              "n": 19
+            },
+            "Old Wing|General": {
+              "coverage": 0.9230769230769231,
+              "n": 13
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.9259259259259259,
+              "n": 27
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8,
+              "n": 20
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8636363636363636,
+              "n": 44
+            },
+            "New Wing": {
+              "coverage": 0.5405405405405406,
+              "n": 37
+            },
+            "Old Wing": {
+              "coverage": 0.8833333333333333,
+              "n": 60
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.8,
+            "first20_n": 20,
+            "n_in_replay": 50,
+            "outcomes_until_rolling30_075": 32,
+            "outcomes_until_rolling30_075_sustained": null,
+            "unit": "site-new"
+          },
+          "mae": 7.897163120567375,
+          "n": 141,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.014205960213429425,
+              "New Wing": 0.0626807120707496,
+              "Old Wing": 0.0070772047081927416
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.04060387680873052,
+              "New Wing": 0.261571106829629,
+              "Old Wing": 0.044230529927235376
+            }
+          },
+          "outcomes_until_rolling30_075": 30,
+          "outcomes_until_rolling30_075_sustained": 74,
+          "runtime_seconds": 5.7,
+          "share_out_of_support": 0.0,
+          "site_new": {
+            "comparator_all_established": 0.7368421052631579,
+            "comparator_all_established_n": 19,
+            "comparator_established_new_wing": 0.42857142857142855,
+            "comparator_n": 7,
+            "first20_coverage": 0.8,
+            "first20_n": 20,
+            "span": [
+              41,
+              79
+            ]
+          },
+          "worst_wing_coverage": 0.5405405405405406
+        },
+        "B": {
+          "coverage": 0.8297872340425532,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 1.0,
+              "n": 7
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.7777777777777778,
+              "n": 18
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8421052631578947,
+              "n": 19
+            },
+            "New Wing|General": {
+              "coverage": 0.75,
+              "n": 4
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.7857142857142857,
+              "n": 14
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.8421052631578947,
+              "n": 19
+            },
+            "Old Wing|General": {
+              "coverage": 0.7692307692307693,
+              "n": 13
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8518518518518519,
+              "n": 27
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.85,
+              "n": 20
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8409090909090909,
+              "n": 44
+            },
+            "New Wing": {
+              "coverage": 0.8108108108108109,
+              "n": 37
+            },
+            "Old Wing": {
+              "coverage": 0.8333333333333334,
+              "n": 60
+            }
+          },
+          "focus": {
+            "first20_coverage": 1.0,
+            "first20_n": 20,
+            "n_in_replay": 50,
+            "outcomes_until_rolling30_075": 30,
+            "outcomes_until_rolling30_075_sustained": 30,
+            "unit": "site-new"
+          },
+          "mae": 8.336879432624114,
+          "n": 141,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.04463988204482488,
+              "New Wing": 0.28839255659548,
+              "Old Wing": 0.04855067175373866
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.04450633408421441,
+              "New Wing": 0.28834555638808534,
+              "Old Wing": 0.04861639743236016
+            }
+          },
+          "outcomes_until_rolling30_075": 39,
+          "outcomes_until_rolling30_075_sustained": 39,
+          "runtime_seconds": 6.4,
+          "share_out_of_support": 0.4326241134751773,
+          "site_new": {
+            "comparator_all_established": 0.6842105263157895,
+            "comparator_all_established_n": 19,
+            "comparator_established_new_wing": 0.5714285714285714,
+            "comparator_n": 7,
+            "first20_coverage": 1.0,
+            "first20_n": 20,
+            "span": [
+              41,
+              79
+            ]
+          },
+          "worst_wing_coverage": 0.8108108108108109
+        }
+      },
+      "description": "S1 rows with a brand-new site 'site-new' on every second row after the first 40",
+      "n_rows": 141
+    },
+    "S6": {
+      "arms": {
+        "A": {
+          "coverage": 0.8012422360248447,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.4444444444444444,
+              "n": 18
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.9333333333333333,
+              "n": 15
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.95,
+              "n": 20
+            },
+            "New Wing|General": {
+              "coverage": 1.0,
+              "n": 9
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.5625,
+              "n": 16
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 1.0,
+              "n": 11
+            },
+            "Old Wing|General": {
+              "coverage": 0.25,
+              "n": 12
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.9333333333333333,
+              "n": 30
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.9333333333333333,
+              "n": 30
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.7735849056603774,
+              "n": 53
+            },
+            "New Wing": {
+              "coverage": 0.8055555555555556,
+              "n": 36
+            },
+            "Old Wing": {
+              "coverage": 0.8194444444444444,
+              "n": 72
+            }
+          },
+          "mae": 95.70559006211181,
+          "n": 161,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": -0.10270326178971641,
+              "New Wing": -0.1347697187207632,
+              "Old Wing": -0.06756908833251526
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": -0.10325566113917177,
+              "New Wing": -0.15148424692932422,
+              "Old Wing": -0.07788277271282001
+            }
+          },
+          "outcomes_until_rolling30_075": 33,
+          "outcomes_until_rolling30_075_sustained": null,
+          "probe": {
+            "estimates_primary": [
+              59.27367958510996,
+              10.005508935152076,
+              10.046021807205008,
+              10.102919897439783,
+              10.651790955819196,
+              299.3268438068937,
+              158.11028318831077,
+              132.38983033598151,
+              299.3268438068937,
+              299.3268438068937,
+              158.11028318831077,
+              220.1183618223186,
+              45.54554609924722,
+              38.35142146702218,
+              18.335655372101037,
+              17.788333219758123,
+              17.700876067685307,
+              17.699596120037935,
+              17.693304431425336,
+              17.654998908401666,
+              17.710243538497334,
+              17.920418161155318,
+              45.774044323373936,
+              38.97204616080623,
+              18.65065435951067,
+              266.79744384767463,
+              504.44015678693415,
+              266.79744384767463,
+              68.76434238869413,
+              504.44015678693415,
+              266.79744384767463,
+              68.76434238869413,
+              45.774044323373936,
+              38.97204616080623,
+              36.25519640598279,
+              22.0476332900778,
+              21.592017025681194,
+              18.853886427481356,
+              18.13868529179703,
+              18.137539761594468,
+              18.121051307447647,
+              18.196435755132523,
+              18.15934470362445,
+              18.099841745229163,
+              18.290820167589352,
+              42.0156032080882,
+              75.1335388118625,
+              74.07270878065056,
+              59.478028092651016,
+              54.10851024980843,
+              56.3467726987417,
+              43.689402764708525,
+              44.8102886103416,
+              43.19342642380157,
+              46.04054497306189,
+              43.67640209634419,
+              38.799848838369925,
+              49.58381699536585,
+              49.49987420581519,
+              48.82312780405563,
+              64.15737227678876,
+              55.86590175486114,
+              54.05567215932548,
+              51.30800387683191,
+              50.22789533075057,
+              48.13347492416199,
+              47.83513290303732,
+              43.77982444611797,
+              42.5066107208976,
+              42.16955585621401,
+              43.75522527345282,
+              49.86076146635702,
+              47.512600946937276,
+              47.09333965332851,
+              43.94724748500577,
+              43.88359495695306,
+              50.00556812719536,
+              49.379608643551904,
+              47.09333965332851,
+              52.546847748977186,
+              50.74270779557261,
+              50.00556812719536,
+              49.379608643551904,
+              47.09333965332851,
+              46.360585949201145,
+              44.23659306266136,
+              44.84994421706586,
+              44.83864882318788,
+              44.58829444850316,
+              44.699635580516485,
+              44.597067171119846,
+              44.48971007805275,
+              44.408214011328994,
+              44.3514391727885,
+              45.1097472120877,
+              45.738992374627095,
+              51.46349389915227,
+              56.2110413144865,
+              76.73982572499736,
+              653.1498519550217,
+              169.49829651730474,
+              113.2154535478544,
+              90.10197890851877,
+              76.73982572499736,
+              70.05278423515863,
+              60.03308457740144,
+              56.603112282195106,
+              55.40318386182143,
+              54.328811829183735,
+              53.27239279218658,
+              51.915644085870795,
+              51.184942431321474,
+              50.38990414931662,
+              48.81618921230707,
+              48.05699915076193,
+              47.227432033055905,
+              46.38698543557835,
+              45.95661585033614,
+              45.88131638709949,
+              48.47957888174663,
+              47.642528324894364,
+              46.38698543557835,
+              46.14135692340558,
+              46.065779518953654,
+              45.9604476674994,
+              45.84734048253506,
+              45.8061947227194,
+              45.61191545669569,
+              45.54353683076471,
+              45.4962001607494,
+              45.41343997301131,
+              45.38186288226004,
+              45.63081641564911,
+              45.54353683076471,
+              45.4962001607494,
+              45.84734048253506,
+              45.8061947227194,
+              45.63081641564911,
+              45.52898495607228,
+              45.445586572510635,
+              45.3874864708542,
+              46.29485838996115,
+              46.25038963198382,
+              46.16630084350766,
+              46.603789781881474,
+              48.87741635428499,
+              48.36041127683325,
+              48.20234957495151,
+              47.84286666831576,
+              47.78942281164787,
+              47.62145704288389,
+              48.46565928629244,
+              51.54382431698231,
+              57.74833069747221,
+              56.91155001157488,
+              56.12267360854419,
+              55.21514688785954,
+              53.82053505336047,
+              53.60566831181963,
+              53.214514909515515,
+              52.77386645195865,
+              51.974204682600735
+            ],
+            "largest_relative_move": 27.10108131566063,
+            "largest_relative_move_by_wing_probe": {
+              "wing:Annexe": 27.705823845141833,
+              "wing:New Wing": 27.10108131566063,
+              "wing:Old Wing": 24.26383794376319
+            },
+            "largest_relative_move_first5_feedbacks": 27.10108131566063,
+            "n_feedbacks": 161
+          },
+          "runtime_seconds": 24.8,
+          "share_out_of_support": 0.0,
+          "worst_wing_coverage": 0.7735849056603774
+        },
+        "B": {
+          "coverage": 0.8944099378881988,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.6666666666666666,
+              "n": 18
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 1.0,
+              "n": 15
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.95,
+              "n": 20
+            },
+            "New Wing|General": {
+              "coverage": 1.0,
+              "n": 9
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.875,
+              "n": 16
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 1.0,
+              "n": 11
+            },
+            "Old Wing|General": {
+              "coverage": 0.9166666666666666,
+              "n": 12
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8666666666666667,
+              "n": 30
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.9,
+              "n": 30
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8679245283018868,
+              "n": 53
+            },
+            "New Wing": {
+              "coverage": 0.9444444444444444,
+              "n": 36
+            },
+            "Old Wing": {
+              "coverage": 0.8888888888888888,
+              "n": 72
+            }
+          },
+          "mae": 9.35527950310559,
+          "n": 161,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.027997750587702142,
+              "New Wing": -0.012376065782458956,
+              "Old Wing": -0.026137487669419292
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.02794898621542536,
+              "New Wing": -0.012378838270637234,
+              "Old Wing": -0.026285647227145437
+            }
+          },
+          "outcomes_until_rolling30_075": 41,
+          "outcomes_until_rolling30_075_sustained": 41,
+          "probe": {
+            "estimates_primary": [
+              59.27367958510996,
+              43.032698117569126,
+              43.15451117476483,
+              43.25826014269482,
+              43.35543619237849,
+              43.458014491399084,
+              43.53565647479648,
+              43.59031628345006,
+              43.67805327508182,
+              43.78129404268988,
+              43.8519900491805,
+              48.550534850993444,
+              48.63078232629695,
+              48.65359853978077,
+              48.727591702983695,
+              49.96494082538819,
+              50.00650791427931,
+              50.31803405370499,
+              50.69653432004615,
+              50.74524714627336,
+              51.1403067407476,
+              51.1709183467125,
+              51.18717100240495,
+              51.215613074732495,
+              51.24294203274597,
+              51.28161019781741,
+              51.31492440853111,
+              51.38302046898757,
+              51.40620930144947,
+              51.44786091427334,
+              51.44852816997159,
+              51.468592759394575,
+              51.48797693424076,
+              51.50671471477446,
+              51.5248378913193,
+              51.542376203951164,
+              52.66781859350012,
+              52.701622308829265,
+              52.717152648133435,
+              52.74695276238914,
+              52.79214689724598,
+              53.40274670916774,
+              53.41563865790181,
+              53.42816078867526,
+              53.4403287861,
+              59.281664118799426,
+              62.45618220552702,
+              62.215249322041544,
+              62.22681976558374,
+              61.86245427532508,
+              63.43474540665396,
+              62.43078645761246,
+              62.93281931398711,
+              62.94196035609943,
+              63.927650524785165,
+              63.93611668689134,
+              63.94437717229502,
+              63.95243938545779,
+              65.08802607741578,
+              65.0956205135734,
+              65.11199909006251,
+              65.11028733734099,
+              64.01972831744992,
+              63.94888189204584,
+              63.9555188845728,
+              64.32050020241614,
+              64.32675390796481,
+              64.34267881425198,
+              64.34824245581123,
+              64.35368916528846,
+              64.24681499845491,
+              64.25186108666021,
+              64.41785999896427,
+              64.42082152425563,
+              64.4254959657736,
+              64.43183310472203,
+              64.44305596282689,
+              64.44737968620373,
+              64.44500097055948,
+              64.27751783170103,
+              64.28111037375993,
+              64.46386715398809,
+              64.46779836808773,
+              64.46533837648167,
+              64.30103628378656,
+              64.30450455478156,
+              63.23444936990293,
+              63.23669251732083,
+              63.151452120946665,
+              63.35815441239703,
+              63.377855470169976,
+              63.378443929572505,
+              63.38032672213918,
+              63.38217777693181,
+              60.7318168089218,
+              60.738365503656624,
+              60.73963160519512,
+              60.742043824641115,
+              60.7421022924641,
+              60.65955098196581,
+              60.66056322510973,
+              60.66155945427925,
+              60.66254004650899,
+              60.66350536708992,
+              60.61233417474772,
+              60.613171152112415,
+              60.61399538781583,
+              60.61009469022632,
+              60.61092952795064,
+              60.91077482926164,
+              60.57038768922103,
+              60.57001896732159,
+              60.570647643051636,
+              60.56340858702168,
+              60.5682919660792,
+              60.56884230070813,
+              58.396036397691105,
+              58.349677534060326,
+              58.35011452656304,
+              58.350545460398074,
+              58.35097046069812,
+              58.339825385640175,
+              58.54970308038284,
+              58.55009650368457,
+              58.55048465476828,
+              58.55081835690714,
+              58.54570758792396,
+              58.54607358331104,
+              58.54643480192047,
+              58.54683932760828,
+              58.54384345812268,
+              58.544186761581535,
+              58.54457276617991,
+              58.54490712199784,
+              58.510688508039806,
+              58.51097399986068,
+              58.51125594976165,
+              58.5115344232499,
+              58.511804047239394,
+              58.49513698296715,
+              58.495166863365256,
+              57.95009444556058,
+              58.17885455219184,
+              58.17908808688168,
+              58.17931886091702,
+              57.911862536217114,
+              58.150395431634394,
+              58.146732671484706,
+              58.14688568990408,
+              58.147036950841915,
+              58.14718648440344,
+              58.13400589558602,
+              58.1341394852241,
+              60.27198703001608,
+              60.27211836686698,
+              60.27224824537842,
+              60.272376689705965,
+              60.272963886546464,
+              60.27308702153084,
+              60.2734957648143,
+              60.274003239225244,
+              60.27127149523903
+            ],
+            "largest_relative_move": 0.2739998863107649,
+            "largest_relative_move_by_wing_probe": {
+              "wing:Annexe": 0.3085922203981012,
+              "wing:New Wing": 0.2739998863107649,
+              "wing:Old Wing": 0.2748375801183334
+            },
+            "largest_relative_move_first5_feedbacks": 0.2739998863107649,
+            "n_feedbacks": 161
+          },
+          "runtime_seconds": 22.8,
+          "share_out_of_support": 0.0,
+          "worst_wing_coverage": 0.8679245283018868
+        }
+      },
+      "description": "stable calibration-month (June) rows, the first five feedbacks forced to 0 minutes",
+      "n_rows": 161
+    },
+    "S7": {
+      "arms": {
+        "A": {
+          "coverage": 0.8003240178209802,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.8582089552238806,
+              "n": 134
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8041543026706232,
+              "n": 337
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8107142857142857,
+              "n": 280
+            },
+            "New Wing|General": {
+              "coverage": 0.7475728155339806,
+              "n": 103
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.7584745762711864,
+              "n": 236
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.7268292682926829,
+              "n": 205
+            },
+            "Old Wing|General": {
+              "coverage": 0.8110236220472441,
+              "n": 254
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8228571428571428,
+              "n": 525
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.810126582278481,
+              "n": 395
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8162450066577897,
+              "n": 751
+            },
+            "New Wing": {
+              "coverage": 0.7444852941176471,
+              "n": 544
+            },
+            "Old Wing": {
+              "coverage": 0.8160136286201022,
+              "n": 1174
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.5,
+            "first20_n": 20,
+            "n_in_replay": 544,
+            "outcomes_until_rolling30_075": 52,
+            "outcomes_until_rolling30_075_sustained": 543,
+            "unit": "New Wing"
+          },
+          "mae": 9.830984204131228,
+          "n": 2469,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": -0.027289113280461536,
+              "New Wing": -0.02504774671871835,
+              "Old Wing": -0.0006057313771882434
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.01153693208353857,
+              "New Wing": 0.24950912461667749,
+              "Old Wing": 0.06462090380588845
+            }
+          },
+          "outcomes_until_rolling30_075": 37,
+          "outcomes_until_rolling30_075_sustained": null,
+          "runtime_seconds": 116.9,
+          "share_out_of_support": 0.0,
+          "worst_wing_coverage": 0.7444852941176471
+        },
+        "B": {
+          "coverage": 0.8051842851356824,
+          "coverage_by_unit": {
+            "Annexe|General": {
+              "coverage": 0.8134328358208955,
+              "n": 134
+            },
+            "Annexe|Orthopaedics": {
+              "coverage": 0.8130563798219584,
+              "n": 337
+            },
+            "Annexe|Paediatrics": {
+              "coverage": 0.8035714285714286,
+              "n": 280
+            },
+            "New Wing|General": {
+              "coverage": 0.7961165048543689,
+              "n": 103
+            },
+            "New Wing|Orthopaedics": {
+              "coverage": 0.8135593220338984,
+              "n": 236
+            },
+            "New Wing|Paediatrics": {
+              "coverage": 0.7951219512195122,
+              "n": 205
+            },
+            "Old Wing|General": {
+              "coverage": 0.8031496062992126,
+              "n": 254
+            },
+            "Old Wing|Orthopaedics": {
+              "coverage": 0.8019047619047619,
+              "n": 525
+            },
+            "Old Wing|Paediatrics": {
+              "coverage": 0.8050632911392405,
+              "n": 395
+            }
+          },
+          "coverage_by_wing": {
+            "Annexe": {
+              "coverage": 0.8095872170439414,
+              "n": 751
+            },
+            "New Wing": {
+              "coverage": 0.8033088235294118,
+              "n": 544
+            },
+            "Old Wing": {
+              "coverage": 0.803236797274276,
+              "n": 1174
+            }
+          },
+          "focus": {
+            "first20_coverage": 0.5,
+            "first20_n": 20,
+            "n_in_replay": 544,
+            "outcomes_until_rolling30_075": 39,
+            "outcomes_until_rolling30_075_sustained": null,
+            "unit": "New Wing"
+          },
+          "mae": 9.98023491292021,
+          "n": 2469,
+          "offset": {
+            "mean_last20_by_wing": {
+              "Annexe": 0.01519511393887002,
+              "New Wing": 0.2373595076275045,
+              "Old Wing": 0.07801953286556104
+            },
+            "mean_median_log_shift_last20_by_wing": {
+              "Annexe": 0.015203787353284972,
+              "New Wing": 0.23741567939688313,
+              "Old Wing": 0.0780929945413664
+            }
+          },
+          "outcomes_until_rolling30_075": 51,
+          "outcomes_until_rolling30_075_sustained": 2415,
+          "runtime_seconds": 274.2,
+          "share_out_of_support": 0.42972863507492914,
+          "worst_wing_coverage": 0.803236797274276
+        }
+      },
+      "description": "as S2 with the New Wing outcome noise doubled (surge noise_sd 8.0 -> 16.0)",
+      "n_rows": 2469
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "c": 3.0,
+  "kappa_s": 25,
+  "n_residuals": 483,
+  "note": "sigma = within-(wing, department)-group sd (ddof 1) of log((actual + 1) / (p50 + 1)) for the raw hybrid in the development windows 2026-04 to 2026-06 only; r is copied from the frozen shrinkage_r.json; c and kappa_s are declared, not tuned",
+  "r": 0.6546527859653201,
+  "r_source": "results/v4/shrinkage_r.json",
+  "sigma": 0.09109657769764047,
+  "source_csv_sha256": "7ac45b9ce12fa652f5162617d65435aa70c307fe68157d175389a206521636eb",
+  "windows": [
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ]
+}
