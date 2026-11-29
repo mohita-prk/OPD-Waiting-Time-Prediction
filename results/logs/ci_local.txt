@@ -1,22 +1,44 @@
-﻿# ci_local started 2026-11-28T02:57:04  (coverage floor: 76)
+﻿# ci_local started 2026-11-30T01:50:24  (coverage floor: 76)
 
 ## actionlint (workflow lint)
--- exit 0 after 1 s
+-- exit 0 after 2 s
 
 ## ruff
 All checks passed!
--- exit 0 after 0 s
+-- exit 0 after 2 s
 
 ## pytest + branch coverage (floor 76%)
-........................................................................ [ 24%]
-........................................................................ [ 48%]
-........................................................................ [ 73%]
-........................................................................ [ 97%]
-.......                                                                  [100%]
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 21%]
+........................................................................ [ 26%]
+................s....................................................... [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 63%]
+...............................................s...............s........ [ 68%]
+....................................ssssssss...............sss.......... [ 73%]
+..s.....................s........ssss................................... [ 78%]
+........................................................................ [ 84%]
+............................................
+HEADLINE_ESTIMATE_CHANGE_AFTER_ONE_ZERO_MIN_FEEDBACK: estimate 49.7685 -> 49.6708 = -0.1963%; median 47.9 -> 47.2 = -1.4614%
+.............
+V44_C_MEASURED: total log offset after one 0-minute feedback = -0.108125; total_offset_move = -0.108125; headline 49.7685 -> 45.0931 = -9.3944%; median 47.9 -> 42.9
+............... [ 89%]
+........................................................................ [ 94%]
+........................................................................ [100%]
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\fastapi\testclient.py:1
   D:\mohita project\OPD_V2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/evaluation/test_v4_final.py: 10 warnings
+  D:\mohita project\OPD_V2\.venv\Lib\site-packages\sklearn\model_selection\_split.py:812: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=5.
+    warnings.warn(
 
 tests/registry/test_registry.py::test_training_session_logs_one_parent_and_child_runs_and_registers_an_alias
   D:\mohita project\OPD_V2\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
@@ -30,81 +52,132 @@ ______________ coverage: platform win32, python 3.12.13-final-0 _______________
 Name                                   Stmts   Miss Branch BrPart  Cover
 ------------------------------------------------------------------------
 app\api\__init__.py                        3      0      0      0   100%
+app\api\lab.py                           274     16     36      3    94%
 app\api\logging_config.py                 24      0      8      1    97%
-app\api\main.py                          181     13     34      5    92%
-app\api\schemas.py                        49      0      0      0   100%
+app\api\main.py                          250     24     60      6    90%
+app\api\schemas.py                       132      0     12      0   100%
 src\opd\__init__.py                        5      2      0      0    60%
 src\opd\calibration\combine.py            11      0      0      0   100%
-src\opd\calibration\conformal.py          45      1      8      0    98%
+src\opd\calibration\conformal.py          45      0      8      0   100%
+src\opd\calibration\hierarchy.py         110      0     46      0   100%
+src\opd\calibration\mondrian.py          127      0     26      0   100%
 src\opd\calibration\online_bias.py        18      0      0      0   100%
+src\opd\calibration\shrinkage.py          59      0      8      0   100%
 src\opd\cli\backtest.py                   32     20      4      1    36%
-src\opd\cli\benchmark.py                  64     41      4      1    35%
+src\opd\cli\benchmark.py                  64     37      4      1    41%
 src\opd\cli\drift.py                      56      9      8      3    81%
 src\opd\cli\eda.py                       168      7     30      1    96%
 src\opd\cli\final_test.py                129     18     22      1    87%
-src\opd\cli\loadtest.py                   85     85     14      0     0%
-src\opd\cli\prepare.py                    50      2      4      1    94%
+src\opd\cli\hierarchy_r.py                72      3      8      3    92%
+src\opd\cli\loadtest.py                   85     60     14      1    26%
+src\opd\cli\nhamcs_in_schema.py          374     83     86     10    72%
+src\opd\cli\nhamcs_native.py             402     41     88     10    88%
+src\opd\cli\prepare.py                    96      2     14      1    97%
 src\opd\cli\reassess_v2.py                57     19      6      1    65%
+src\opd\cli\register_v4.py                94     16     32      4    79%
 src\opd\cli\report.py                    162    134     26      1    15%
+src\opd\cli\rollback.py                   27      1      2      1    93%
+src\opd\cli\seal_external.py             171     17     62      9    87%
 src\opd\cli\select.py                     86     31     12      1    65%
-src\opd\cli\simulate.py                  129     92     18      1    26%
+src\opd\cli\simulate.py                  129     84     18      1    33%
+src\opd\cli\stress_replay.py             470     13    122     12    96%
+src\opd\cli\stress_replay_v44.py         404     92     88      9    77%
 src\opd\cli\synthesize.py                117    117     24      0     0%
-src\opd\cli\train.py                     107     76     12      1    27%
-src\opd\config.py                         20      0      6      0   100%
-src\opd\data\cleaning.py                 107      1     18      4    96%
-src\opd\data\schema.py                    13      0      0      0   100%
+src\opd\cli\synthesize_v2.py             225     24     28      4    88%
+src\opd\cli\train.py                     135     53     20      3    60%
+src\opd\cli\v4_calibration_check.py      526     23    120      8    95%
+src\opd\cli\v4_dev.py                    623     44    148      7    92%
+src\opd\cli\v4_exceedance_check.py       244     24     62      9    87%
+src\opd\cli\v4_final.py                  480     20    130      8    95%
+src\opd\cli\v4_offset_replay.py          228      6     36      3    97%
+src\opd\config.py                         49      0     14      0   100%
+src\opd\data\cleaning.py                 188      1     36      4    98%
+src\opd\data\nhamcs.py                   106      3     36      3    96%
+src\opd\data\nhamcs_schema.py            149      0     28      0   100%
+src\opd\data\schema.py                    14      0      0      0   100%
 src\opd\data\synthetic.py                109      1     10      1    98%
+src\opd\data\synthetic_v2.py             222      1     18      0    99%
 src\opd\data\validation.py                67      2     34      3    95%
 src\opd\evaluation\backtest.py           130      2     34      2    98%
 src\opd\evaluation\candidates.py          85      0      0      0   100%
-src\opd\evaluation\datasets.py            16     10      4      0    30%
+src\opd\evaluation\datasets.py            57      5     20      1    90%
 src\opd\evaluation\gates.py               50      1     18      1    97%
-src\opd\evaluation\ledger.py              33      0      4      0   100%
+src\opd\evaluation\ledger.py              78      1     36      1    98%
 src\opd\evaluation\metrics.py             31      0      6      0   100%
 src\opd\evaluation\significance.py        56      1      8      1    97%
 src\opd\explain\drivers.py                42      0     18      0   100%
 src\opd\features\baseline.py              14      0      4      0   100%
 src\opd\features\calendar.py               7      0      0      0   100%
-src\opd\features\engineering.py           33      0      4      0   100%
-src\opd\interfaces.py                     44      0      0      0   100%
+src\opd\features\engineering.py           36      1      4      0    98%
+src\opd\interfaces.py                     48      0      0      0   100%
+src\opd\lab\config.py                     12      1      2      1    86%
+src\opd\lab\generate.py                   99      0     32      0   100%
+src\opd\lab\monitor.py                   271     11     72     10    93%
+src\opd\lab\panel.py                     156      1     34      1    99%
+src\opd\lab\session.py                   116     14     28      5    87%
+src\opd\lab\simulate.py                  248      2     66      2    99%
 src\opd\models\candidates.py              54     13      2      0    73%
+src\opd\models\exceedance.py             112      1     20      1    98%
 src\opd\models\glm_fallback.py            46      3      2      0    94%
 src\opd\models\hybrid.py                  61      0      6      0   100%
 src\opd\models\linear_baseline.py         41      0     10      1    98%
+src\opd\models\log_hybrid.py             119      2     22      3    96%
 src\opd\models\plain_gbm.py               24      0      2      0   100%
 src\opd\monitoring\drift.py              107      3     34      1    97%
-src\opd\monitoring\retrain_policy.py      20      0      8      0   100%
-src\opd\registry\manifest.py              76      1     18      1    98%
+src\opd\monitoring\retrain_policy.py      26      0     12      0   100%
+src\opd\registry\manifest.py              90      1     24      1    98%
+src\opd\registry\rollback.py             158      4     26      1    97%
 src\opd\registry\tracking.py              59      3     14      3    92%
-src\opd\serving\candidates.py             70      0     10      1    99%
-src\opd\serving\live_monitor.py           20      0      4      0   100%
+src\opd\serving\candidates.py            107      0     22      1    99%
+src\opd\serving\live_monitor.py          155      0     44      0   100%
 src\opd\serving\outbox.py                 44      6      6      1    86%
-src\opd\serving\pipeline.py              224     11     48      7    93%
-src\opd\serving\shadow_report.py          19      0      4      0   100%
-src\opd\serving\store.py                 122      2     10      0    98%
+src\opd\serving\pipeline.py              732     34    206     13    94%
+src\opd\serving\shadow_report.py          52      0     10      0   100%
+src\opd\serving\store.py                 261      3     42      1    99%
 src\opd\standins.py                       14      0      0      0   100%
 ------------------------------------------------------------------------
-TOTAL                                   3436    727    580     46    78%
+TOTAL                                  11416   1161   2480    186    89%
 
-11 empty files skipped.
+12 empty files skipped.
 Coverage XML written to file results/tests/coverage.xml
-Required test coverage of 76% reached. Total coverage: 78.21%
-295 passed, 2 warnings in 195.77s (0:03:15)
--- exit 0 after 206 s
+Required test coverage of 76% reached. Total coverage: 88.92%
+=========================== short test summary info ===========================
+SKIPPED [1] tests\data\test_synthetic_v2.py:279: CDC NHAMCS files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_calibration_check.py:168: the CDC NHAMCS 2019 files are not on this machine
+SKIPPED [1] tests\nhamcs\test_calibration_check.py:420: the CDC NHAMCS 2019 files are not on this machine
+SKIPPED [1] tests\nhamcs\test_in_schema.py:285: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_in_schema.py:294: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_in_schema.py:300: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_in_schema.py:311: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_loader.py:11: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_loader.py:20: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_loader.py:30: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_loader.py:36: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_native.py:262: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_native.py:276: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_native.py:293: NHAMCS 2019 files not found (see src/opd/data/nhamcs.py)
+SKIPPED [1] tests\nhamcs\test_offset_replay.py:282: the CDC NHAMCS 2019 files are not on this machine
+SKIPPED [1] tests\nhamcs\test_v4_dev_nhamcs.py:179: NHAMCS 2019 files are not on this machine
+SKIPPED [1] tests\nhamcs\test_years.py:108: NHAMCS 2019 files not found
+SKIPPED [1] tests\nhamcs\test_years.py:119: sealed NHAMCS 2020 dictionary not on this machine
+SKIPPED [1] tests\nhamcs\test_years.py:119: sealed NHAMCS 2021 dictionary not on this machine
+SKIPPED [1] tests\nhamcs\test_years.py:119: sealed NHAMCS 2022 dictionary not on this machine
+1348 passed, 20 skipped, 12 warnings in 957.66s (0:15:57)
+-- exit 0 after 973 s
 
 ## pip-audit (serving lock)
 No known vulnerabilities found
--- exit 0 after 5 s
+-- exit 0 after 6 s
 
 ## npm ci
 
-added 88 packages, and audited 95 packages in 2m
+added 166 packages, and audited 173 packages in 3m
 
-13 packages are looking for funding
+26 packages are looking for funding
   run `npm fund` for details
 
 found 0 vulnerabilities
--- exit 0 after 147 s
+-- exit 0 after 156 s
 
 ## npm run lint
 
@@ -113,6 +186,22 @@ found 0 vulnerabilities
 
 -- exit 0 after 1 s
 
+## npm test
+
+> frontend@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 D:/mohita project/OPD_V2/app/frontend
+
+
+ Test Files  11 passed (11)
+      Tests  85 passed (85)
+   Start at  02:09:33
+   Duration  60.68s (environment 38%, import 24%, tests 19%, setup 16%, transform 3%)
+
+-- exit 0 after 62 s
+
 ## npm run build
 
 > frontend@0.0.0 build
@@ -120,114 +209,129 @@ found 0 vulnerabilities
 
 vite v8.3.8 building client environment for production...
 transforming...
-✓ 2129 modules transformed.
+✓ 2550 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                   0.62 kB │ gzip:  0.37 kB
-dist/assets/index-q9u-G_GG.css    7.86 kB │ gzip:  2.38 kB
-dist/assets/index-DnFfPjnz.js   235.08 kB │ gzip: 73.73 kB
+dist/index.html                   0.62 kB │ gzip:   0.37 kB
+dist/assets/index-nTGHg-A3.css   24.68 kB │ gzip:   5.69 kB
+dist/assets/index-BrAN5vzW.js   805.56 kB │ gzip: 234.46 kB
 
-✓ built in 294ms
--- exit 0 after 2 s
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 729ms
+-- exit 0 after 3 s
 
 ## npm audit (production dependencies)
 found 0 vulnerabilities
--- exit 0 after 1 s
+-- exit 0 after 2 s
 
 ## docker build
 #0 building with "desktop-linux" instance using docker driver
 System.Management.Automation.RemoteException
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 2.03kB done
-#1 DONE 0.0s
+#1 transferring dockerfile: 3.50kB 0.0s done
+#1 DONE 0.1s
 System.Management.Automation.RemoteException
-#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
 #2 ...
 System.Management.Automation.RemoteException
 #3 [auth] library/python:pull token for registry-1.docker.io
 #3 DONE 0.0s
 System.Management.Automation.RemoteException
 #2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
-#2 DONE 2.7s
+#2 DONE 2.6s
 System.Management.Automation.RemoteException
 #4 [internal] load .dockerignore
-#4 transferring context: 219B done
+#4 transferring context: 592B done
 #4 DONE 0.0s
 System.Management.Automation.RemoteException
-#5 [ 1/12] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#5 [ 1/15] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
 #5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
 #5 DONE 0.0s
 System.Management.Automation.RemoteException
 #6 [internal] load build context
-#6 transferring context: 4.40kB done
-#6 DONE 0.0s
+#6 transferring context: 826.00kB 0.1s done
+#6 DONE 0.2s
 System.Management.Automation.RemoteException
-#7 [ 7/12] COPY app/__init__.py ./app/__init__.py
+#7 [11/15] COPY data/processed ./reference/processed
 #7 CACHED
 System.Management.Automation.RemoteException
-#8 [ 2/12] WORKDIR /app
+#8 [10/15] COPY results/v4/shrinkage_r.json ./results/v4/shrinkage_r.json
 #8 CACHED
 System.Management.Automation.RemoteException
-#9 [ 8/12] COPY app/api ./app/api
+#9 [ 4/15] COPY requirements/serving.lock requirements/serving.lock
 #9 CACHED
 System.Management.Automation.RemoteException
-#10 [ 6/12] COPY src ./src
+#10 [ 7/15] COPY app/__init__.py ./app/__init__.py
 #10 CACHED
 System.Management.Automation.RemoteException
-#11 [10/12] COPY models/champion ./models/champion
+#11 [ 3/15] RUN apt-get update     && apt-get install -y --no-install-recommends --only-upgrade libzstd1=1.5.7+dfsg-1+deb13u1     && rm -rf /var/lib/apt/lists/*
 #11 CACHED
 System.Management.Automation.RemoteException
-#12 [11/12] COPY models/challenger ./models/challenger
+#12 [ 5/15] RUN python -m pip install pip==25.0.1     && python -m pip install --require-hashes -r requirements/serving.lock
 #12 CACHED
 System.Management.Automation.RemoteException
-#13 [ 3/12] RUN apt-get update     && apt-get install -y --no-install-recommends --only-upgrade libzstd1=1.5.7+dfsg-1+deb13u1     && rm -rf /var/lib/apt/lists/*
+#13 [ 8/15] COPY app/api ./app/api
 #13 CACHED
 System.Management.Automation.RemoteException
-#14 [ 4/12] COPY requirements/serving.lock requirements/serving.lock
+#14 [ 6/15] COPY src ./src
 #14 CACHED
 System.Management.Automation.RemoteException
-#15 [ 5/12] RUN python -m pip install pip==25.0.1     && python -m pip install --require-hashes -r requirements/serving.lock
+#15 [ 9/15] COPY config ./config
 #15 CACHED
 System.Management.Automation.RemoteException
-#16 [ 9/12] COPY config ./config
+#16 [ 2/15] WORKDIR /app
 #16 CACHED
 System.Management.Automation.RemoteException
-#17 [12/12] RUN useradd --create-home --uid 10001 opd     && mkdir -p /app/data     && chown -R opd:opd /app/data
+#17 [12/15] COPY results/benchmarks/benchmark_predictions.csv ./results/benchmarks/benchmark_predictions.csv
 #17 CACHED
 System.Management.Automation.RemoteException
-#18 exporting to image
-#18 exporting layers done
-#18 exporting manifest sha256:32630ab026c1a6446d8f87c68fc67e6ec4aafdff19a1b9aeff754f21df2c2f2e 0.0s done
-#18 exporting config sha256:91f995074ea672887f631b38fa023e217ac316957bccba2f513a2d7a172b64f5 0.0s done
-#18 exporting attestation manifest sha256:dbde71172c8d60e0a4b4a9bbd713f5e6c78d1c17573cfef2031bd81e1bca1a28 0.0s done
-#18 exporting manifest list sha256:ceead82a5679480673527bb1766ff0ca1e3117620ad77f81ccf2d959300d21dc 0.0s done
-#18 naming to docker.io/library/opd-pulse-api:3.0
-#18 naming to docker.io/library/opd-pulse-api:3.0 done
-#18 unpacking to docker.io/library/opd-pulse-api:3.0 0.0s done
+#18 [13/15] COPY models/champion ./models/champion
 #18 DONE 0.1s
 System.Management.Automation.RemoteException
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/m3fjc44b30vd97kcetihlouh0
--- exit 0 after 5 s
+#19 [14/15] COPY models/challenger ./models/challenger
+#19 DONE 0.1s
+System.Management.Automation.RemoteException
+#20 [15/15] RUN useradd --create-home --uid 10001 opd     && mkdir -p /app/data /app/state /app/results/ops     && chown -R opd:opd /app/data /app/state /app/results/ops
+#20 DONE 1.4s
+System.Management.Automation.RemoteException
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 0.3s done
+#21 exporting manifest sha256:6dcef6abcdcad007d23c1f4db80916c2263338c8958f8b759cfab4cf6ad13c25 0.0s done
+#21 exporting config sha256:8c16e3984337245326300fb83472c186c4e1162049f882774b6069f02a271b7d 0.0s done
+#21 exporting attestation manifest sha256:ad0428a3b9af5509084a925b420b0ff31d52fc28674a8d6795053a9645676da4 0.0s done
+#21 exporting manifest list sha256:af862ab32dfe89ea2a41719f95e7edd33ed85e4842a82e8eebbe30a7638c3cc7
+#21 exporting manifest list sha256:af862ab32dfe89ea2a41719f95e7edd33ed85e4842a82e8eebbe30a7638c3cc7 0.0s done
+#21 naming to docker.io/library/opd-pulse-api:3.0 done
+#21 unpacking to docker.io/library/opd-pulse-api:3.0
+#21 unpacking to docker.io/library/opd-pulse-api:3.0 9.5s done
+#21 DONE 10.0s
+System.Management.Automation.RemoteException
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/t505cnprel1abbowc7mfzax23
+-- exit 0 after 16 s
 
 ## container smoke test (the model loads inside the image)
 {"status":"ready","model_version":"3.0.0","database":"ok"}
--- exit 0 after 5 s
+-- exit 0 after 7 s
 
 ## trivy image scan (HIGH/CRITICAL fixable findings fail)
-2026-11-27T21:33:33Z	INFO	[vulndb] Need to update DB
-2026-11-27T21:33:33Z	INFO	[vulndb] Downloading vulnerability DB...
-2026-11-27T21:33:33Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
-143.25 KiB / 138.69 MiB [>___________________________________________________________] 0.10% ? p/s ?671.25 KiB / 138.69 MiB [>___________________________________________________________] 0.47% ? p/s ?1.37 MiB / 138.69 MiB [>_____________________________________________________________] 0.99% ? p/s ?1.91 MiB / 138.69 MiB [>________________________________________________] 1.37% 2.95 MiB p/s ETA 46s2.56 MiB / 138.69 MiB [>________________________________________________] 1.85% 2.95 MiB p/s ETA 46s3.03 MiB / 138.69 MiB [->_______________________________________________] 2.19% 2.95 MiB p/s ETA 46s3.48 MiB / 138.69 MiB [->_______________________________________________] 2.51% 2.93 MiB p/s ETA 46s4.19 MiB / 138.69 MiB [->_______________________________________________] 3.02% 2.93 MiB p/s ETA 45s4.84 MiB / 138.69 MiB [->_______________________________________________] 3.49% 2.93 MiB p/s ETA 45s5.61 MiB / 138.69 MiB [->_______________________________________________] 4.04% 2.97 MiB p/s ETA 44s6.51 MiB / 138.69 MiB [-->______________________________________________] 4.70% 2.97 MiB p/s ETA 44s7.36 MiB / 138.69 MiB [-->______________________________________________] 5.31% 2.97 MiB p/s ETA 44s8.20 MiB / 138.69 MiB [-->______________________________________________] 5.91% 3.05 MiB p/s ETA 42s8.98 MiB / 138.69 MiB [--->_____________________________________________] 6.48% 3.05 MiB p/s ETA 42s9.89 MiB / 138.69 MiB [--->_____________________________________________] 7.13% 3.05 MiB p/s ETA 42s10.42 MiB / 138.69 MiB [--->____________________________________________] 7.51% 3.09 MiB p/s ETA 41s10.80 MiB / 138.69 MiB [--->____________________________________________] 7.78% 3.09 MiB p/s ETA 41s11.36 MiB / 138.69 MiB [--->____________________________________________] 8.19% 3.09 MiB p/s ETA 41s12.20 MiB / 138.69 MiB [---->___________________________________________] 8.80% 3.09 MiB p/s ETA 40s12.92 MiB / 138.69 MiB [---->___________________________________________] 9.32% 3.09 MiB p/s ETA 40s13.98 MiB / 138.69 MiB [---->__________________________________________] 10.08% 3.09 MiB p/s ETA 40s14.58 MiB / 138.69 MiB [---->__________________________________________] 10.51% 3.14 MiB p/s ETA 39s15.39 MiB / 138.69 MiB [----->_________________________________________] 11.10% 3.14 MiB p/s ETA 39s16.08 MiB / 138.69 MiB [----->_________________________________________] 11.59% 3.14 MiB p/s ETA 39s16.83 MiB / 138.69 MiB [----->_________________________________________] 12.13% 3.18 MiB p/s ETA 38s17.39 MiB / 138.69 MiB [----->_________________________________________] 12.54% 3.18 MiB p/s ETA 38s18.08 MiB / 138.69 MiB [------>________________________________________] 13.03% 3.18 MiB p/s ETA 37s18.64 MiB / 138.69 MiB [------>________________________________________] 13.44% 3.17 MiB p/s ETA 37s19.48 MiB / 138.69 MiB [------>________________________________________] 14.05% 3.17 MiB p/s ETA 37s20.05 MiB / 138.69 MiB [------>________________________________________] 14.45% 3.17 MiB p/s ETA 37s20.89 MiB / 138.69 MiB [------->_______________________________________] 15.06% 3.21 MiB p/s ETA 36s21.67 MiB / 138.69 MiB [------->_______________________________________] 15.62% 3.21 MiB p/s ETA 36s22.48 MiB / 138.69 MiB [------->_______________________________________] 16.21% 3.21 MiB p/s ETA 36s23.20 MiB / 138.69 MiB [------->_______________________________________] 16.73% 3.25 MiB p/s ETA 35s23.73 MiB / 138.69 MiB [-------->______________________________________] 17.11% 3.25 MiB p/s ETA 35s24.67 MiB / 138.69 MiB [-------->______________________________________] 17.79% 3.25 MiB p/s ETA 35s25.36 MiB / 138.69 MiB [-------->______________________________________] 18.28% 3.27 MiB p/s ETA 34s26.33 MiB / 138.69 MiB [-------->______________________________________] 18.98% 3.27 MiB p/s ETA 34s26.86 MiB / 138.69 MiB [--------->_____________________________________] 19.37% 3.27 MiB p/s ETA 34s27.76 MiB / 138.69 MiB [--------->_____________________________________] 20.02% 3.32 MiB p/s ETA 33s28.39 MiB / 138.69 MiB [--------->_____________________________________] 20.47% 3.32 MiB p/s ETA 33s29.11 MiB / 138.69 MiB [--------->_____________________________________] 20.99% 3.32 MiB p/s ETA 33s29.86 MiB / 138.69 MiB [---------->____________________________________] 21.53% 3.33 MiB p/s ETA 32s30.51 MiB / 138.69 MiB [---------->____________________________________] 22.00% 3.33 MiB p/s ETA 32s31.11 MiB / 138.69 MiB [---------->____________________________________] 22.43% 3.33 MiB p/s ETA 32s31.83 MiB / 138.69 MiB [---------->____________________________________] 22.95% 3.33 MiB p/s ETA 32s32.67 MiB / 138.69 MiB [----------->___________________________________] 23.56% 3.33 MiB p/s ETA 31s33.23 MiB / 138.69 MiB [----------->___________________________________] 23.96% 3.33 MiB p/s ETA 31s33.76 MiB / 138.69 MiB [----------->___________________________________] 24.35% 3.32 MiB p/s ETA 31s34.58 MiB / 138.69 MiB [----------->___________________________________] 24.93% 3.32 MiB p/s ETA 31s35.17 MiB / 138.69 MiB [----------->___________________________________] 25.36% 3.32 MiB p/s ETA 31s35.33 MiB / 138.69 MiB [----------->___________________________________] 25.47% 3.28 MiB p/s ETA 31s35.64 MiB / 138.69 MiB [------------>__________________________________] 25.70% 3.28 MiB p/s ETA 31s36.33 MiB / 138.69 MiB [------------>__________________________________] 26.19% 3.28 MiB p/s ETA 31s37.05 MiB / 138.69 MiB [------------>__________________________________] 26.71% 3.25 MiB p/s ETA 31s37.70 MiB / 138.69 MiB [------------>__________________________________] 27.18% 3.25 MiB p/s ETA 31s38.39 MiB / 138.69 MiB [------------->_________________________________] 27.68% 3.25 MiB p/s ETA 30s39.05 MiB / 138.69 MiB [------------->_________________________________] 28.15% 3.25 MiB p/s ETA 30s39.39 MiB / 138.69 MiB [------------->_________________________________] 28.40% 3.25 MiB p/s ETA 30s39.58 MiB / 138.69 MiB [------------->_________________________________] 28.54% 3.25 MiB p/s ETA 30s39.83 MiB / 138.69 MiB [------------->_________________________________] 28.72% 3.13 MiB p/s ETA 31s39.89 MiB / 138.69 MiB [------------->_________________________________] 28.76% 3.13 MiB p/s ETA 31s40.33 MiB / 138.69 MiB [------------->_________________________________] 29.08% 3.13 MiB p/s ETA 31s40.58 MiB / 138.69 MiB [------------->_________________________________] 29.26% 3.01 MiB p/s ETA 32s41.42 MiB / 138.69 MiB [-------------->________________________________] 29.87% 3.01 MiB p/s ETA 32s42.26 MiB / 138.69 MiB [-------------->________________________________] 30.47% 3.01 MiB p/s ETA 32s42.89 MiB / 138.69 MiB [-------------->________________________________] 30.92% 3.06 MiB p/s ETA 31s43.51 MiB / 138.69 MiB [-------------->________________________________] 31.38% 3.06 MiB p/s ETA 31s44.39 MiB / 138.69 MiB [--------------->_______________________________] 32.01% 3.06 MiB p/s ETA 30s44.98 MiB / 138.69 MiB [--------------->_______________________________] 32.43% 3.09 MiB p/s ETA 30s45.36 MiB / 138.69 MiB [--------------->_______________________________] 32.70% 3.09 MiB p/s ETA 30s45.86 MiB / 138.69 MiB [--------------->_______________________________] 33.07% 3.09 MiB p/s ETA 30s46.95 MiB / 138.69 MiB [--------------->_______________________________] 33.85% 3.10 MiB p/s ETA 29s47.58 MiB / 138.69 MiB [---------------->______________________________] 34.30% 3.10 MiB p/s ETA 29s48.39 MiB / 138.69 MiB [---------------->______________________________] 34.89% 3.10 MiB p/s ETA 29s49.30 MiB / 138.69 MiB [---------------->______________________________] 35.54% 3.15 MiB p/s ETA 28s50.11 MiB / 138.69 MiB [---------------->______________________________] 36.13% 3.15 MiB p/s ETA 28s50.83 MiB / 138.69 MiB [----------------->_____________________________] 36.65% 3.15 MiB p/s ETA 27s51.36 MiB / 138.69 MiB [----------------->_____________________________] 37.03% 3.17 MiB p/s ETA 27s51.98 MiB / 138.69 MiB [----------------->_____________________________] 37.48% 3.17 MiB p/s ETA 27s53.17 MiB / 138.69 MiB [------------------>____________________________] 38.34% 3.17 MiB p/s ETA 26s53.98 MiB / 138.69 MiB [------------------>____________________________] 38.92% 3.25 MiB p/s ETA 26s54.80 MiB / 138.69 MiB [------------------>____________________________] 39.51% 3.25 MiB p/s ETA 25s55.05 MiB / 138.69 MiB [------------------>____________________________] 39.69% 3.25 MiB p/s ETA 25s55.58 MiB / 138.69 MiB [------------------>____________________________] 40.07% 3.21 MiB p/s ETA 25s56.23 MiB / 138.69 MiB [------------------->___________________________] 40.55% 3.21 MiB p/s ETA 25s56.80 MiB / 138.69 MiB [------------------->___________________________] 40.95% 3.21 MiB p/s ETA 25s57.55 MiB / 138.69 MiB [------------------->___________________________] 41.49% 3.22 MiB p/s ETA 25s58.08 MiB / 138.69 MiB [------------------->___________________________] 41.88% 3.22 MiB p/s ETA 25s58.51 MiB / 138.69 MiB [------------------->___________________________] 42.19% 3.22 MiB p/s ETA 24s59.23 MiB / 138.69 MiB [-------------------->__________________________] 42.71% 3.19 MiB p/s ETA 24s59.83 MiB / 138.69 MiB [-------------------->__________________________] 43.14% 3.19 MiB p/s ETA 24s60.39 MiB / 138.69 MiB [-------------------->__________________________] 43.54% 3.19 MiB p/s ETA 24s60.80 MiB / 138.69 MiB [-------------------->__________________________] 43.84% 3.15 MiB p/s ETA 24s61.23 MiB / 138.69 MiB [-------------------->__________________________] 44.15% 3.15 MiB p/s ETA 24s61.58 MiB / 138.69 MiB [-------------------->__________________________] 44.40% 3.15 MiB p/s ETA 24s61.80 MiB / 138.69 MiB [-------------------->__________________________] 44.56% 3.06 MiB p/s ETA 25s62.05 MiB / 138.69 MiB [--------------------->_________________________] 44.74% 3.06 MiB p/s ETA 25s62.30 MiB / 138.69 MiB [--------------------->_________________________] 44.92% 3.06 MiB p/s ETA 24s62.73 MiB / 138.69 MiB [--------------------->_________________________] 45.23% 2.96 MiB p/s ETA 25s63.14 MiB / 138.69 MiB [--------------------->_________________________] 45.53% 2.96 MiB p/s ETA 25s63.73 MiB / 138.69 MiB [--------------------->_________________________] 45.95% 2.96 MiB p/s ETA 25s64.33 MiB / 138.69 MiB [--------------------->_________________________] 46.38% 2.94 MiB p/s ETA 25s64.64 MiB / 138.69 MiB [--------------------->_________________________] 46.61% 2.94 MiB p/s ETA 25s65.08 MiB / 138.69 MiB [---------------------->________________________] 46.92% 2.94 MiB p/s ETA 25s65.61 MiB / 138.69 MiB [---------------------->________________________] 47.31% 2.89 MiB p/s ETA 25s65.76 MiB / 138.69 MiB [---------------------->________________________] 47.42% 2.89 MiB p/s ETA 25s66.20 MiB / 138.69 MiB [---------------------->________________________] 47.73% 2.89 MiB p/s ETA 25s66.76 MiB / 138.69 MiB [---------------------->________________________] 48.14% 2.83 MiB p/s ETA 25s67.48 MiB / 138.69 MiB [---------------------->________________________] 48.66% 2.83 MiB p/s ETA 25s68.14 MiB / 138.69 MiB [----------------------->_______________________] 49.13% 2.83 MiB p/s ETA 24s68.80 MiB / 138.69 MiB [----------------------->_______________________] 49.60% 2.86 MiB p/s ETA 24s69.45 MiB / 138.69 MiB [----------------------->_______________________] 50.08% 2.86 MiB p/s ETA 24s70.05 MiB / 138.69 MiB [----------------------->_______________________] 50.51% 2.86 MiB p/s ETA 23s70.73 MiB / 138.69 MiB [----------------------->_______________________] 51.00% 2.89 MiB p/s ETA 23s71.58 MiB / 138.69 MiB [------------------------>______________________] 51.61% 2.89 MiB p/s ETA 23s72.33 MiB / 138.69 MiB [------------------------>______________________] 52.15% 2.89 MiB p/s ETA 22s72.92 MiB / 138.69 MiB [------------------------>______________________] 52.58% 2.94 MiB p/s ETA 22s73.70 MiB / 138.69 MiB [------------------------>______________________] 53.14% 2.94 MiB p/s ETA 22s74.11 MiB / 138.69 MiB [------------------------->_____________________] 53.43% 2.94 MiB p/s ETA 22s74.61 MiB / 138.69 MiB [------------------------->_____________________] 53.79% 2.93 MiB p/s ETA 21s75.08 MiB / 138.69 MiB [------------------------->_____________________] 54.13% 2.93 MiB p/s ETA 21s75.92 MiB / 138.69 MiB [------------------------->_____________________] 54.74% 2.93 MiB p/s ETA 21s76.36 MiB / 138.69 MiB [------------------------->_____________________] 55.06% 2.93 MiB p/s ETA 21s76.70 MiB / 138.69 MiB [------------------------->_____________________] 55.30% 2.93 MiB p/s ETA 21s77.67 MiB / 138.69 MiB [-------------------------->____________________] 56.00% 2.93 MiB p/s ETA 20s78.45 MiB / 138.69 MiB [-------------------------->____________________] 56.57% 2.96 MiB p/s ETA 20s79.37 MiB / 138.69 MiB [-------------------------->____________________] 57.23% 2.96 MiB p/s ETA 20s79.95 MiB / 138.69 MiB [--------------------------->___________________] 57.65% 2.96 MiB p/s ETA 19s80.73 MiB / 138.69 MiB [--------------------------->___________________] 58.21% 3.02 MiB p/s ETA 19s81.30 MiB / 138.69 MiB [--------------------------->___________________] 58.62% 3.02 MiB p/s ETA 19s81.70 MiB / 138.69 MiB [--------------------------->___________________] 58.91% 3.02 MiB p/s ETA 18s82.45 MiB / 138.69 MiB [--------------------------->___________________] 59.45% 3.01 MiB p/s ETA 18s83.01 MiB / 138.69 MiB [---------------------------->__________________] 59.86% 3.01 MiB p/s ETA 18s83.23 MiB / 138.69 MiB [---------------------------->__________________] 60.01% 3.01 MiB p/s ETA 18s83.92 MiB / 138.69 MiB [---------------------------->__________________] 60.51% 2.97 MiB p/s ETA 18s84.51 MiB / 138.69 MiB [---------------------------->__________________] 60.94% 2.97 MiB p/s ETA 18s84.86 MiB / 138.69 MiB [---------------------------->__________________] 61.19% 2.97 MiB p/s ETA 18s84.98 MiB / 138.69 MiB [---------------------------->__________________] 61.28% 2.89 MiB p/s ETA 18s85.01 MiB / 138.69 MiB [---------------------------->__________________] 61.30% 2.89 MiB p/s ETA 18s85.11 MiB / 138.69 MiB [---------------------------->__________________] 61.37% 2.89 MiB p/s ETA 18s85.20 MiB / 138.69 MiB [---------------------------->__________________] 61.43% 2.73 MiB p/s ETA 19s85.61 MiB / 138.69 MiB [----------------------------->_________________] 61.73% 2.73 MiB p/s ETA 19s85.95 MiB / 138.69 MiB [----------------------------->_________________] 61.97% 2.73 MiB p/s ETA 19s86.48 MiB / 138.69 MiB [----------------------------->_________________] 62.36% 2.69 MiB p/s ETA 19s86.98 MiB / 138.69 MiB [----------------------------->_________________] 62.72% 2.69 MiB p/s ETA 19s87.51 MiB / 138.69 MiB [----------------------------->_________________] 63.10% 2.69 MiB p/s ETA 19s88.14 MiB / 138.69 MiB [----------------------------->_________________] 63.55% 2.70 MiB p/s ETA 18s88.67 MiB / 138.69 MiB [------------------------------>________________] 63.93% 2.70 MiB p/s ETA 18s88.98 MiB / 138.69 MiB [------------------------------>________________] 64.16% 2.70 MiB p/s ETA 18s89.17 MiB / 138.69 MiB [------------------------------>________________] 64.29% 2.63 MiB p/s ETA 18s89.98 MiB / 138.69 MiB [------------------------------>________________] 64.88% 2.63 MiB p/s ETA 18s90.73 MiB / 138.69 MiB [------------------------------>________________] 65.42% 2.63 MiB p/s ETA 18s91.33 MiB / 138.69 MiB [------------------------------>________________] 65.85% 2.70 MiB p/s ETA 17s91.92 MiB / 138.69 MiB [------------------------------->_______________] 66.28% 2.70 MiB p/s ETA 17s92.67 MiB / 138.69 MiB [------------------------------->_______________] 66.82% 2.70 MiB p/s ETA 17s93.26 MiB / 138.69 MiB [------------------------------->_______________] 67.25% 2.73 MiB p/s ETA 16s93.64 MiB / 138.69 MiB [------------------------------->_______________] 67.52% 2.73 MiB p/s ETA 16s93.67 MiB / 138.69 MiB [------------------------------->_______________] 67.54% 2.73 MiB p/s ETA 16s93.67 MiB / 138.69 MiB [------------------------------->_______________] 67.54% 2.60 MiB p/s ETA 17s93.70 MiB / 138.69 MiB [------------------------------->_______________] 67.56% 2.60 MiB p/s ETA 17s94.64 MiB / 138.69 MiB [-------------------------------->______________] 68.24% 2.60 MiB p/s ETA 16s95.30 MiB / 138.69 MiB [-------------------------------->______________] 68.71% 2.60 MiB p/s ETA 16s95.55 MiB / 138.69 MiB [-------------------------------->______________] 68.89% 2.60 MiB p/s ETA 16s95.55 MiB / 138.69 MiB [-------------------------------->______________] 68.89% 2.60 MiB p/s ETA 16s95.55 MiB / 138.69 MiB [-------------------------------->______________] 68.89% 2.46 MiB p/s ETA 17s95.83 MiB / 138.69 MiB [-------------------------------->______________] 69.09% 2.46 MiB p/s ETA 17s96.11 MiB / 138.69 MiB [-------------------------------->______________] 69.30% 2.46 MiB p/s ETA 17s96.45 MiB / 138.69 MiB [-------------------------------->______________] 69.54% 2.40 MiB p/s ETA 17s96.58 MiB / 138.69 MiB [-------------------------------->______________] 69.64% 2.40 MiB p/s ETA 17s96.86 MiB / 138.69 MiB [-------------------------------->______________] 69.84% 2.40 MiB p/s ETA 17s97.14 MiB / 138.69 MiB [-------------------------------->______________] 70.04% 2.32 MiB p/s ETA 17s97.51 MiB / 138.69 MiB [--------------------------------->_____________] 70.31% 2.32 MiB p/s ETA 17s97.95 MiB / 138.69 MiB [--------------------------------->_____________] 70.63% 2.32 MiB p/s ETA 17s98.05 MiB / 138.69 MiB [--------------------------------->_____________] 70.69% 2.27 MiB p/s ETA 17s98.36 MiB / 138.69 MiB [--------------------------------->_____________] 70.92% 2.27 MiB p/s ETA 17s98.80 MiB / 138.69 MiB [--------------------------------->_____________] 71.23% 2.27 MiB p/s ETA 17s99.20 MiB / 138.69 MiB [--------------------------------->_____________] 71.53% 2.25 MiB p/s ETA 17s99.55 MiB / 138.69 MiB [--------------------------------->_____________] 71.78% 2.25 MiB p/s ETA 17s100.08 MiB / 138.69 MiB [--------------------------------->____________] 72.16% 2.25 MiB p/s ETA 17s100.73 MiB / 138.69 MiB [--------------------------------->____________] 72.63% 2.27 MiB p/s ETA 16s101.61 MiB / 138.69 MiB [--------------------------------->____________] 73.26% 2.27 MiB p/s ETA 16s102.33 MiB / 138.69 MiB [--------------------------------->____________] 73.78% 2.27 MiB p/s ETA 16s103.30 MiB / 138.69 MiB [---------------------------------->___________] 74.48% 2.40 MiB p/s ETA 14s103.83 MiB / 138.69 MiB [---------------------------------->___________] 74.86% 2.40 MiB p/s ETA 14s104.58 MiB / 138.69 MiB [---------------------------------->___________] 75.40% 2.40 MiB p/s ETA 14s105.08 MiB / 138.69 MiB [---------------------------------->___________] 75.76% 2.43 MiB p/s ETA 13s105.39 MiB / 138.69 MiB [---------------------------------->___________] 75.99% 2.43 MiB p/s ETA 13s105.64 MiB / 138.69 MiB [----------------------------------->__________] 76.17% 2.43 MiB p/s ETA 13s105.67 MiB / 138.69 MiB [----------------------------------->__________] 76.19% 2.34 MiB p/s ETA 14s106.20 MiB / 138.69 MiB [----------------------------------->__________] 76.58% 2.34 MiB p/s ETA 13s106.76 MiB / 138.69 MiB [----------------------------------->__________] 76.98% 2.34 MiB p/s ETA 13s106.98 MiB / 138.69 MiB [----------------------------------->__________] 77.14% 2.33 MiB p/s ETA 13s107.11 MiB / 138.69 MiB [----------------------------------->__________] 77.23% 2.33 MiB p/s ETA 13s107.80 MiB / 138.69 MiB [----------------------------------->__________] 77.72% 2.33 MiB p/s ETA 13s108.45 MiB / 138.69 MiB [----------------------------------->__________] 78.20% 2.34 MiB p/s ETA 12s109.30 MiB / 138.69 MiB [------------------------------------>_________] 78.81% 2.34 MiB p/s ETA 12s110.01 MiB / 138.69 MiB [------------------------------------>_________] 79.32% 2.34 MiB p/s ETA 12s110.76 MiB / 138.69 MiB [------------------------------------>_________] 79.86% 2.43 MiB p/s ETA 11s111.42 MiB / 138.69 MiB [------------------------------------>_________] 80.34% 2.43 MiB p/s ETA 11s112.39 MiB / 138.69 MiB [------------------------------------->________] 81.04% 2.43 MiB p/s ETA 10s113.26 MiB / 138.69 MiB [-------------------------------------->________] 81.67% 2.55 MiB p/s ETA 9s113.95 MiB / 138.69 MiB [-------------------------------------->________] 82.16% 2.55 MiB p/s ETA 9s114.58 MiB / 138.69 MiB [-------------------------------------->________] 82.61% 2.55 MiB p/s ETA 9s114.95 MiB / 138.69 MiB [-------------------------------------->________] 82.88% 2.56 MiB p/s ETA 9s115.70 MiB / 138.69 MiB [--------------------------------------->_______] 83.42% 2.56 MiB p/s ETA 8s116.61 MiB / 138.69 MiB [--------------------------------------->_______] 84.08% 2.56 MiB p/s ETA 8s117.20 MiB / 138.69 MiB [--------------------------------------->_______] 84.51% 2.64 MiB p/s ETA 8s118.01 MiB / 138.69 MiB [--------------------------------------->_______] 85.09% 2.64 MiB p/s ETA 7s118.67 MiB / 138.69 MiB [---------------------------------------->______] 85.57% 2.64 MiB p/s ETA 7s119.11 MiB / 138.69 MiB [---------------------------------------->______] 85.88% 2.68 MiB p/s ETA 7s119.39 MiB / 138.69 MiB [---------------------------------------->______] 86.08% 2.68 MiB p/s ETA 7s120.30 MiB / 138.69 MiB [---------------------------------------->______] 86.74% 2.68 MiB p/s ETA 6s121.08 MiB / 138.69 MiB [----------------------------------------->_____] 87.30% 2.71 MiB p/s ETA 6s121.70 MiB / 138.69 MiB [----------------------------------------->_____] 87.75% 2.71 MiB p/s ETA 6s122.58 MiB / 138.69 MiB [----------------------------------------->_____] 88.38% 2.71 MiB p/s ETA 5s123.39 MiB / 138.69 MiB [----------------------------------------->_____] 88.97% 2.79 MiB p/s ETA 5s124.14 MiB / 138.69 MiB [------------------------------------------>____] 89.51% 2.79 MiB p/s ETA 5s124.83 MiB / 138.69 MiB [------------------------------------------>____] 90.00% 2.79 MiB p/s ETA 4s125.51 MiB / 138.69 MiB [------------------------------------------>____] 90.50% 2.84 MiB p/s ETA 4s126.01 MiB / 138.69 MiB [------------------------------------------>____] 90.86% 2.84 MiB p/s ETA 4s126.92 MiB / 138.69 MiB [------------------------------------------->___] 91.51% 2.84 MiB p/s ETA 4s127.61 MiB / 138.69 MiB [------------------------------------------->___] 92.01% 2.88 MiB p/s ETA 3s128.55 MiB / 138.69 MiB [------------------------------------------->___] 92.69% 2.88 MiB p/s ETA 3s129.26 MiB / 138.69 MiB [------------------------------------------->___] 93.20% 2.88 MiB p/s ETA 3s129.86 MiB / 138.69 MiB [-------------------------------------------->__] 93.63% 2.93 MiB p/s ETA 3s130.26 MiB / 138.69 MiB [-------------------------------------------->__] 93.92% 2.93 MiB p/s ETA 2s130.89 MiB / 138.69 MiB [-------------------------------------------->__] 94.38% 2.93 MiB p/s ETA 2s131.33 MiB / 138.69 MiB [-------------------------------------------->__] 94.69% 2.90 MiB p/s ETA 2s132.42 MiB / 138.69 MiB [-------------------------------------------->__] 95.48% 2.90 MiB p/s ETA 2s133.08 MiB / 138.69 MiB [--------------------------------------------->_] 95.95% 2.90 MiB p/s ETA 1s133.51 MiB / 138.69 MiB [--------------------------------------------->_] 96.27% 2.95 MiB p/s ETA 1s133.83 MiB / 138.69 MiB [--------------------------------------------->_] 96.49% 2.95 MiB p/s ETA 1s134.58 MiB / 138.69 MiB [--------------------------------------------->_] 97.03% 2.95 MiB p/s ETA 1s135.08 MiB / 138.69 MiB [--------------------------------------------->_] 97.39% 2.93 MiB p/s ETA 1s135.89 MiB / 138.69 MiB [---------------------------------------------->] 97.98% 2.93 MiB p/s ETA 0s136.51 MiB / 138.69 MiB [---------------------------------------------->] 98.43% 2.93 MiB p/s ETA 0s137.33 MiB / 138.69 MiB [---------------------------------------------->] 99.02% 2.98 MiB p/s ETA 0s137.86 MiB / 138.69 MiB [---------------------------------------------->] 99.40% 2.98 MiB p/s ETA 0s138.23 MiB / 138.69 MiB [---------------------------------------------->] 99.67% 2.98 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.94 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.94 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.94 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.75 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.75 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.75 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.57 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.57 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.57 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.40 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.40 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.40 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.25 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.25 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.25 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.10 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.10 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 2.10 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 1.97 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 1.97 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 1.97 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [--------------------------------------------->] 100.00% 1.84 MiB p/s ETA 0s138.69 MiB / 138.69 MiB [-------------------------------------------------] 100.00% 2.65 MiB p/s 52s2026-11-27T21:34:28Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
-2026-11-27T21:34:28Z	INFO	[vuln] Vulnerability scanning is enabled
-2026-11-27T21:34:28Z	INFO	[secret] Secret scanning is enabled
-2026-11-27T21:34:28Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
-2026-11-27T21:34:28Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
-2026-11-27T21:35:11Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
-2026-11-27T21:35:16Z	INFO	Detected OS	family="debian" version="13.8"
-2026-11-27T21:35:16Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
-2026-11-27T21:35:16Z	INFO	Number of language-specific files	num=1
-2026-11-27T21:35:16Z	INFO	[python-pkg] Detecting vulnerabilities...
-2026-11-27T21:35:16Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.
+2026-11-29T20:41:14Z	INFO	[vulndb] Need to update DB
+2026-11-29T20:41:14Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-11-29T20:41:14Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+111.25 KiB / 138.72 MiB [>___________________________________________________________] 0.08% ? p/s ?575.25 KiB / 138.72 MiB [>___________________________________________________________] 0.40% ? p/s ?1023.25 KiB / 138.72 MiB [>__________________________________________________________] 0.72% ? p/s ?1.30 MiB / 138.72 MiB [>_______________________________________________] 0.93% 1.99 MiB p/s ETA 1m9s1.73 MiB / 138.72 MiB [>_______________________________________________] 1.25% 1.99 MiB p/s ETA 1m9s2.47 MiB / 138.72 MiB [>_______________________________________________] 1.78% 1.99 MiB p/s ETA 1m8s3.02 MiB / 138.72 MiB [->______________________________________________] 2.17% 2.04 MiB p/s ETA 1m6s3.66 MiB / 138.72 MiB [->______________________________________________] 2.64% 2.04 MiB p/s ETA 1m6s4.34 MiB / 138.72 MiB [->______________________________________________] 3.13% 2.04 MiB p/s ETA 1m5s4.98 MiB / 138.72 MiB [->______________________________________________] 3.59% 2.12 MiB p/s ETA 1m3s6.01 MiB / 138.72 MiB [-->_____________________________________________] 4.34% 2.12 MiB p/s ETA 1m2s7.61 MiB / 138.72 MiB [-->_____________________________________________] 5.48% 2.12 MiB p/s ETA 1m1s9.58 MiB / 138.72 MiB [--->_____________________________________________] 6.90% 2.48 MiB p/s ETA 52s11.61 MiB / 138.72 MiB [---->___________________________________________] 8.37% 2.48 MiB p/s ETA 51s13.92 MiB / 138.72 MiB [---->__________________________________________] 10.04% 2.48 MiB p/s ETA 50s16.70 MiB / 138.72 MiB [----->_________________________________________] 12.04% 3.09 MiB p/s ETA 39s19.76 MiB / 138.72 MiB [------>________________________________________] 14.25% 3.09 MiB p/s ETA 38s22.95 MiB / 138.72 MiB [------->_______________________________________] 16.55% 3.09 MiB p/s ETA 37s25.58 MiB / 138.72 MiB [-------->______________________________________] 18.44% 3.84 MiB p/s ETA 29s27.61 MiB / 138.72 MiB [--------->_____________________________________] 19.90% 3.84 MiB p/s ETA 28s29.01 MiB / 138.72 MiB [--------->_____________________________________] 20.92% 3.84 MiB p/s ETA 28s31.08 MiB / 138.72 MiB [---------->____________________________________] 22.40% 4.18 MiB p/s ETA 25s33.67 MiB / 138.72 MiB [----------->___________________________________] 24.27% 4.18 MiB p/s ETA 25s35.83 MiB / 138.72 MiB [------------>__________________________________] 25.83% 4.18 MiB p/s ETA 24s39.26 MiB / 138.72 MiB [------------->_________________________________] 28.31% 4.80 MiB p/s ETA 20s42.48 MiB / 138.72 MiB [-------------->________________________________] 30.63% 4.80 MiB p/s ETA 20s45.36 MiB / 138.72 MiB [--------------->_______________________________] 32.70% 4.80 MiB p/s ETA 19s47.98 MiB / 138.72 MiB [---------------->______________________________] 34.59% 5.42 MiB p/s ETA 16s49.55 MiB / 138.72 MiB [---------------->______________________________] 35.72% 5.42 MiB p/s ETA 16s50.64 MiB / 138.72 MiB [----------------->_____________________________] 36.51% 5.42 MiB p/s ETA 16s52.33 MiB / 138.72 MiB [----------------->_____________________________] 37.72% 5.54 MiB p/s ETA 15s53.95 MiB / 138.72 MiB [------------------>____________________________] 38.89% 5.54 MiB p/s ETA 15s55.05 MiB / 138.72 MiB [------------------>____________________________] 39.68% 5.54 MiB p/s ETA 15s57.80 MiB / 138.72 MiB [------------------->___________________________] 41.66% 5.77 MiB p/s ETA 14s59.33 MiB / 138.72 MiB [-------------------->__________________________] 42.77% 5.77 MiB p/s ETA 13s63.08 MiB / 138.72 MiB [--------------------->_________________________] 45.47% 5.77 MiB p/s ETA 13s67.01 MiB / 138.72 MiB [---------------------->________________________] 48.31% 6.39 MiB p/s ETA 11s70.30 MiB / 138.72 MiB [----------------------->_______________________] 50.68% 6.39 MiB p/s ETA 10s73.05 MiB / 138.72 MiB [------------------------>______________________] 52.66% 6.39 MiB p/s ETA 10s75.01 MiB / 138.72 MiB [------------------------->______________________] 54.08% 6.84 MiB p/s ETA 9s77.08 MiB / 138.72 MiB [-------------------------->_____________________] 55.56% 6.84 MiB p/s ETA 9s80.80 MiB / 138.72 MiB [--------------------------->____________________] 58.25% 6.84 MiB p/s ETA 8s83.05 MiB / 138.72 MiB [---------------------------->___________________] 59.87% 7.26 MiB p/s ETA 7s85.76 MiB / 138.72 MiB [----------------------------->__________________] 61.83% 7.26 MiB p/s ETA 7s88.95 MiB / 138.72 MiB [------------------------------>_________________] 64.12% 7.26 MiB p/s ETA 6s90.08 MiB / 138.72 MiB [------------------------------->________________] 64.94% 7.55 MiB p/s ETA 6s93.39 MiB / 138.72 MiB [-------------------------------->_______________] 67.32% 7.55 MiB p/s ETA 6s96.61 MiB / 138.72 MiB [--------------------------------->______________] 69.64% 7.55 MiB p/s ETA 5s97.73 MiB / 138.72 MiB [--------------------------------->______________] 70.46% 7.88 MiB p/s ETA 5s99.17 MiB / 138.72 MiB [---------------------------------->_____________] 71.49% 7.88 MiB p/s ETA 5s100.23 MiB / 138.72 MiB [--------------------------------->_____________] 72.26% 7.88 MiB p/s ETA 4s101.39 MiB / 138.72 MiB [---------------------------------->____________] 73.09% 7.77 MiB p/s ETA 4s102.80 MiB / 138.72 MiB [---------------------------------->____________] 74.10% 7.77 MiB p/s ETA 4s104.42 MiB / 138.72 MiB [----------------------------------->___________] 75.28% 7.77 MiB p/s ETA 4s107.11 MiB / 138.72 MiB [------------------------------------>__________] 77.21% 7.88 MiB p/s ETA 4s107.89 MiB / 138.72 MiB [------------------------------------>__________] 77.78% 7.88 MiB p/s ETA 3s110.51 MiB / 138.72 MiB [------------------------------------->_________] 79.67% 7.88 MiB p/s ETA 3s112.20 MiB / 138.72 MiB [-------------------------------------->________] 80.89% 7.92 MiB p/s ETA 3s114.36 MiB / 138.72 MiB [-------------------------------------->________] 82.44% 7.92 MiB p/s ETA 3s116.70 MiB / 138.72 MiB [--------------------------------------->_______] 84.13% 7.92 MiB p/s ETA 2s118.58 MiB / 138.72 MiB [---------------------------------------->______] 85.48% 8.10 MiB p/s ETA 2s119.42 MiB / 138.72 MiB [---------------------------------------->______] 86.09% 8.10 MiB p/s ETA 2s122.08 MiB / 138.72 MiB [----------------------------------------->_____] 88.00% 8.10 MiB p/s ETA 2s124.64 MiB / 138.72 MiB [------------------------------------------>____] 89.85% 8.23 MiB p/s ETA 1s128.30 MiB / 138.72 MiB [------------------------------------------->___] 92.49% 8.23 MiB p/s ETA 1s130.92 MiB / 138.72 MiB [-------------------------------------------->__] 94.38% 8.23 MiB p/s ETA 0s133.61 MiB / 138.72 MiB [--------------------------------------------->_] 96.32% 8.66 MiB p/s ETA 0s136.55 MiB / 138.72 MiB [---------------------------------------------->] 98.44% 8.66 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 8.66 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 8.65 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 8.65 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 8.65 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 8.09 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 8.09 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 8.09 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 7.57 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 7.57 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 7.57 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 7.08 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 7.08 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 7.08 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 6.63 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 6.63 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 6.63 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 6.20 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 6.20 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 6.20 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 5.80 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 5.80 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 5.80 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 5.42 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 5.42 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 5.42 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 5.07 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 5.07 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 5.07 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 4.75 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 4.75 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 4.75 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 4.44 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 4.44 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 4.44 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 4.15 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 4.15 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 4.15 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.89 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.89 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.89 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.64 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.64 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.64 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.40 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.40 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.40 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.18 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.18 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 3.18 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.98 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.98 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.98 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.78 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.78 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.78 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.60 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.60 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.60 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.44 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.44 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.44 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.28 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.28 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.28 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.13 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.13 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 2.13 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.99 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.99 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.99 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.87 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.87 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.87 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.75 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.75 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.75 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.63 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.63 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.63 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.53 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.53 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.53 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.43 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.43 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.43 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.34 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.34 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.34 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.25 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [--------------------------------------------->] 100.00% 1.25 MiB p/s ETA 0s138.72 MiB / 138.72 MiB [-------------------------------------------------] 100.00% 4.41 MiB p/s 32s2026-11-29T20:41:48Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-11-29T20:41:48Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-29T20:41:48Z	INFO	[secret] Secret scanning is enabled
+2026-11-29T20:41:48Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-11-29T20:41:48Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-11-29T20:43:12Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+2026-11-29T20:43:27Z	INFO	Detected OS	family="debian" version="13.8"
+2026-11-29T20:43:27Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-11-29T20:43:27Z	INFO	Number of language-specific files	num=1
+2026-11-29T20:43:27Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-11-29T20:43:27Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.
 
 Report Summary
 
@@ -235,8 +339,6 @@ Report Summary
 │                                      Target                                      │    Type    │ Vulnerabilities │ Secrets │
 ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
 │ /scan/api.tar (debian 13.8)                                                      │   debian   │        0        │    -    │
-├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
-│ app/src/opd_pulse.egg-info/PKG-INFO                                              │ python-pkg │        0        │    -    │
 ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
 │ usr/local/lib/python3.12/site-packages/annotated_doc-0.0.7.dist-info/METADATA    │ python-pkg │        0        │    -    │
 ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┼─────────┤
@@ -315,13 +417,13 @@ Legend:
 - '-': Not scanned
 - '0': Clean (no security findings detected)
 
--- exit 0 after 115 s
+-- exit 0 after 148 s
 
 ## trivy SBOM (CycloneDX)
-2026-11-27T21:35:20Z	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
-2026-11-27T21:35:55Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
-2026-11-27T21:36:00Z	INFO	Detected OS	family="debian" version="13.8"
-2026-11-27T21:36:00Z	INFO	Number of language-specific files	num=1
--- exit 0 after 41 s
+2026-11-29T20:43:31Z	INFO	"--format cyclonedx" disables security scanning. Specify "--scanners vuln" explicitly if you want to include vulnerabilities in the "cyclonedx" report.
+2026-11-29T20:45:02Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+2026-11-29T20:45:15Z	INFO	Detected OS	family="debian" version="13.8"
+2026-11-29T20:45:15Z	INFO	Number of language-specific files	num=1
+-- exit 0 after 105 s
 
-# ci_local finished 2026-11-28T03:06:01. Overall exit code: 0
+# ci_local finished 2026-11-30T02:15:15. Overall exit code: 0

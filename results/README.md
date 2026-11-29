@@ -301,10 +301,10 @@ No offset replay or exceedance table exists for synth_v2; the file has none (cro
 
 | Item | Result | Source |
 |---|---|---|
-| Automated tests | 977 run, 0 failed or errored, 0 skipped | `tests/junit.xml` |
-| Code coverage (lines and branches together) | 87.6% | `tests/coverage.xml` |
+| Automated tests | 1368 run, 0 failed or errored, 20 skipped | `tests/junit.xml` |
+| Code coverage (lines and branches together) | 88.9% | `tests/coverage.xml` |
 | Image vulnerability scan | Trivy 0.76.2, fixable HIGH and CRITICAL findings: none (exit code 0) | `security/trivy_api.txt`, `logs/ci_local.txt` |
-| Software bill of materials | 124 components | `security/sbom_api.json` |
+| Software bill of materials | 123 components | `security/sbom_api.json` |
 | Kubernetes failure experiments | see the generated table | `k8s/README.md` |
 
 ### Latency, original v2 code against current v3 code, same machine, interleaved
@@ -335,13 +335,13 @@ Container memory (`docker stats`, the two compose containers): opd_v2-api-1: 155
 |---|---|
 | `evaluation/` | pre-registered protocol outputs: ledger, selection, final tests, v2 reassessment (newest file 2026-11-28) |
 | `eda/` | data profile: audit, imputation footprints, shift, leakage table, 3 charts (newest file 2026-11-28) |
-| `v4/` | V4 evaluation: development and final result files (JSON and markdown), calibration, offset-replay and exceedance checks (newest file 2026-11-28) |
+| `v4/` | V4 evaluation: development and final result files (JSON and markdown), calibration, offset-replay and exceedance checks (newest file 2026-11-29) |
 | `synthetic/` | generator report, datasheet, fidelity checks, chart (all synthetic) (newest file 2026-11-28) |
 | `benchmarks/` | benchmark, latency, training report, predictions (newest file 2026-11-28) |
 | `k8s/` | cluster experiments (generated README + JSON) (newest file 2026-11-27) |
-| `security/` | image scan and SBOM (newest file 2026-11-28) |
-| `tests/` | junit and coverage reports (newest file 2026-11-28) |
-| `logs/` | DVC, CI and test run logs (newest file 2026-11-28) |
+| `security/` | image scan and SBOM (newest file 2026-11-30) |
+| `tests/` | junit and coverage reports (newest file 2026-11-30) |
+| `logs/` | DVC, CI and test run logs (newest file 2026-11-30) |
 | `screenshots/` | UI screenshots (`v2/` holds the earlier ones) (newest file 2026-11-28) |
 | `monitoring/` | drift report and retraining decision (newest file 2026-11-28) |
 | `charts/` | benchmark charts (newest file 2026-11-28) |
