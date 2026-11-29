@@ -77,18 +77,6 @@ A model is a folder (`models/champion/`: model, fallback, calibration set, `mani
 versions it was built with). The folders are copied into the image, so **shipping a new model requires an image rebuild**.
 A model built with another scikit-learn version is refused at load time.
 
-## Layout and ownership
-
-```
-src/opd/data, features, evaluation, monitoring   Mohita   data, evaluation protocol, drift, gates
-src/opd/models, registry, cli/train.py           Harsh    models, packaging, tracking
-src/opd/calibration, explain, serving            Rohan    conformal, online correction, explanations, API logic
-app/api, app/frontend                            Rohan    HTTP API and UI
-Dockerfile, docker-compose.yml, k8s/, .github/, deploy/   Harsh    packaging, delivery, CI
-config/data.yaml | model.yaml | serving.yaml | synth.yaml
-docs/        model card, datasheet, risk register, evaluation protocol, ML Test Score self-assessment
-results/     everything measured, with the generated README
-```
 
 ## Status
 
@@ -96,5 +84,3 @@ Built and tested locally: the test suite with coverage, a real Postgres integrat
 build with a hash-locked install, an image vulnerability scan and SBOM, and failure experiments on a single-node
 Kubernetes cluster (`results/README.md` has the numbers).
 
-**BLOCKED-ON-USER:** cloud deployment, a DagsHub remote and hosted MLflow, repository secrets and the first
-GitHub Actions run, per-person delivery packages, real raw data, and September labels.

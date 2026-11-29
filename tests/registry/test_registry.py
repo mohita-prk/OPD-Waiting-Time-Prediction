@@ -183,5 +183,7 @@ def test_the_package_version_comes_from_pyproject():
     import opd
     from opd.config import project_root
 
+    if opd.__version__ == "0+unknown":
+        pytest.skip("the package is not pip-installed here, so it has no version metadata (CI installs it)")
     declared = tomllib.loads((project_root() / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
     assert opd.__version__ == declared == "3.0.0"
