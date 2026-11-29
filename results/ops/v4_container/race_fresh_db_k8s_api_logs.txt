@@ -1,0 +1,28 @@
+### logs pod/opd-pulse-api-59d8f4cb75-j5dng
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+{"time": "2026-11-28T15:09:40", "level": "info", "logger": "opd-pulse-api", "message": "startup complete: model ready, database ok", "outcome": "ready"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     10.1.0.1:43636 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.1.0.1:43648 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:43664 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:51344 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:51352 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.1.0.1:51368 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:36994 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:36996 - "GET /ready HTTP/1.1" 200 OK
+### logs pod/opd-pulse-api-59d8f4cb75-v4t98
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+{"time": "2026-11-28T15:09:40", "level": "info", "logger": "opd-pulse-api", "message": "startup complete: model ready, database ok", "outcome": "ready"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     10.1.0.1:58314 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.1.0.1:58318 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:58334 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:35548 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:35564 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.1.0.1:35570 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:56272 - "GET /ready HTTP/1.1" 200 OK
+INFO:     10.1.0.1:56274 - "GET /ready HTTP/1.1" 200 OK

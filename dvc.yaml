@@ -1,0 +1,116 @@
+# Owner: Mohita. Reproduce everything from the data with:  dvc repro
+#
+# Deliberately NOT stages: `opd.cli.select` and `opd.cli.final_test`. They append to the evaluation ledger and the
+# final test must never re-run automatically (docs/EVALUATION_PROTOCOL.md). Run them by hand.
+stages:
+  prepare:
+    cmd: python -m opd.cli.prepare
+    deps:
+      - src/opd/cli/prepare.py
+      - src/opd/data
+      - config/data.yaml
+      - data/processed/train_cleaned.csv
+      - data/processed/later_cleaned.csv
+      - data/raw/holdout_features.csv
+    outs:
+      - data/v2/labelled.csv
+      - data/v2/holdout_clean.csv
+      - data/v2/quarantine.csv
+    metrics:
+      - data/v2/prepare_report.json:
+          cache: false
+
+  eda:
+    cmd: python -m opd.cli.eda --out results/eda
+    deps:
+      - src/opd/cli/eda.py
+      - src/opd/data
+      - config/data.yaml
+      - data/processed/train_cleaned.csv
+      - data/processed/later_cleaned.csv
+      - data/v2/labelled.csv
+    outs:
+      - results/eda
+
+  synthesize:
+    cmd: python -m opd.cli.synthesize
+    deps:
+      - src/opd/cli/synthesize.py
+      - src/opd/data
+      - config/synth.yaml
+      - config/data.yaml
+      - data/v2/labelled.csv
+    outs:
+      - data/synth
+      - results/synthetic
+
+  legacy_backtest:
+    cmd: python -m opd.cli.backtest --out results/benchmarks
+    deps:
+      - src/opd/cli/backtest.py
+      - src/opd/evaluation
+      - src/opd/features
+      - config/data.yaml
+      - data/v2/labelled.csv
+    outs:
+      - results/benchmarks/backtest_legacy_windows.csv
+      - results/benchmarks/backtest_legacy_predictions.csv
+    metrics:
+      - results/benchmarks/backtest_legacy.json:
+          cache: false
+
+  train:
+    cmd: python -m opd.cli.train
+    deps:
+      - src/opd/cli/train.py
+      - src/opd/cli/backtest.py
+      - src/opd/cli/prepare.py
+      - src/opd/models
+      - src/opd/registry
+      - src/opd/evaluation
+      - src/opd/features
+      - config/model.yaml
+      - config/data.yaml
+      - config/serving.yaml
+      - data/v2/labelled.csv
+    outs:
+      - models/champion
+      - models/challenger
+    metrics:
+      - results/benchmarks/train_report.json:
+          cache: false
+
+  benchmark:
+    cmd: python -m opd.cli.benchmark
+    deps:
+      - src/opd/cli/benchmark.py
+      - src/opd/cli/backtest.py
+      - src/opd/calibration
+      - src/opd/serving
+      - src/opd/models
+      - src/opd/evaluation
+      - src/opd/features
+      - config/data.yaml
+      - config/model.yaml
+      - config/serving.yaml
+      - models/champion
+      - data/v2/labelled.csv
+    outs:
+      - results/benchmarks/benchmark.md
+      - results/benchmarks/benchmark_windows.csv
+      - results/benchmarks/benchmark_predictions.csv
+    metrics:
+      - results/benchmarks/benchmark.json:
+          cache: false
+
+  drift:
+    cmd: python -m opd.cli.drift --source holdout
+    deps:
+      - src/opd/cli/drift.py
+      - src/opd/monitoring
+      - config/data.yaml
+      - data/v2/labelled.csv
+      - data/v2/holdout_clean.csv
+    metrics:
+      - results/monitoring/drift_report.json:
+          cache: false

@@ -1,0 +1,14 @@
+# V4 overlay of k8s/pdb.yaml, namespace opd-v4.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: opd-pulse-api
+  namespace: opd-v4
+  labels:
+    app: opd-pulse-api
+    profile: v4
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: opd-pulse-api

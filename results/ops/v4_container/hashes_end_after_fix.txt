@@ -1,0 +1,19 @@
+# end of the second round 2026-11-28T21:06:12+05:30
+tree 73ca2e114d22a43b23fd27bbc01740ceda933fd252196670b7312183af034e85
+e4502da0784de07e9966fcc2805f81a28c64e7a90e9754aad449b97f49ec1299 *results/evaluation/ledger.json
+champion 7c8738986ef5d0d4dd6ead661425cea0cb322d4e5184013c454b974a01f2cc80 *-
+champion_v4 7358fe9f5a6f50e0587d537298abca5b7234e238ec06cf0176e3bfdcf990d622 *-
+challenger_v4 71ab9443363df44eaba4ba332302b66ea4660a25002a6530b0c66f1ec6a4a51b *-
+f9d0c5a2583edd22de810ae693214dcc0a0f03697d4be7b42c2679385a414a87 *-
+V3 demo:
+NAME                             READY   STATUS    RESTARTS      AGE
+opd-db-8c76b59dc-mxphg           1/1     Running   4 (18h ago)   40h
+opd-pulse-api-5bd79878b4-695fh   1/1     Running   4 (18h ago)   40h
+opd-pulse-api-5bd79878b4-gwfb2   1/1     Running   4 (18h ago)   40h
+sha256:ceead82a5679480673527bb1766ff0ca1e3117620ad77f81ccf2d959300d21dc 756544383
+V4 image:
+sha256:665ffee906f68f72dd26c59ccf967e8cbf8371a51f0df39a413a7801e1cb4b76 757800848
+NAME                             READY   STATUS    RESTARTS   AGE
+opd-db-6b86bff57b-2qmw4          1/1     Running   0          17m
+opd-pulse-api-8678df6b8d-6xzlq   1/1     Running   0          18m
+opd-pulse-api-8678df6b8d-rqf92   1/1     Running   0          18m

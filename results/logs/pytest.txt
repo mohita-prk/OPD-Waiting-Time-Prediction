@@ -1,0 +1,10 @@
+........................................................................ [ 54%]
+............................................................             [100%]
+---- generated xml file: D:\mohita project\OPD_V2\results\tests\junit.xml -----
+============================= slowest 5 durations =============================
+4.31s call     tests/registry/test_registry.py::test_training_session_logs_one_parent_and_child_runs_and_registers_an_alias
+1.57s call     tests/calibration/test_calibration.py::test_calibrated_pipeline_covers_close_to_the_target_even_after_a_shift
+1.45s call     tests/evaluation/test_backtest.py::test_non_online_candidates_cannot_see_the_target
+1.17s call     tests/serving/test_serving.py::test_live_metrics_report_coverage_and_error_from_feedback
+0.82s call     tests/models/test_models.py::test_candidates_run_inside_the_backtest
+132 passed in 22.95s

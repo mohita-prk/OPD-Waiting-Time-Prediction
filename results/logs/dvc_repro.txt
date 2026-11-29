@@ -1,0 +1,175 @@
+# dvc repro 2026-11-27T21:02:32Z
+Running stage 'prepare':
+> python -m opd.cli.prepare
+{
+  "labelled_rows": 1300,
+  "labelled_by_source": {
+    "train": 1000,
+    "later": 300
+  },
+  "date_range": [
+    "2026-01-01",
+    "2026-08-31"
+  ],
+  "labelled_cleaning": {
+    "rows_before": 1300,
+    "rows_after": 1300,
+    "units": 0,
+    "sentinels": 0,
+    "stuck": 108,
+    "duplicates": 0
+  },
+  "quarantine_rows": 2,
+  "labelled_sha256": "49acea512302c60bc668b22f5e671eb740196e7481795c4fff697e904f3862fe",
+  "holdout_rows": 250,
+  "holdout_cleaning": {
+    "rows_before": 250,
+    "rows_after": 250,
+    "units": 0,
+    "sentinels": 0,
+    "stuck": 0,
+    "duplicates": 0
+  },
+  "holdout_sha256": "b49ca9cbd8fb8869f175f3127c06291e0c40f62cb79a68125ded36ec628c46de",
+  "note": "Raw train/later CSVs are not available; labelled data is the earlier cleaned version (missing values were median-imputed by the old pipeline). Long identical runs left by that imputation are marked missing by the stuck-run rule; isolated imputed values cannot be found."
+}
+Updating lock file 'dvc.lock'
+
+Running stage 'eda':
+> python -m opd.cli.eda --out results/eda
+EDA written to results/eda
+Updating lock file 'dvc.lock'
+
+Running stage 'synthesize':
+> python -m opd.cli.synthesize
+{
+  "rows_clean": 14684,
+  "rows_raw": 14728,
+  "faults_injected": {
+    "stuck_sensor": 140,
+    "unit_slip": 73,
+    "sentinel": 59,
+    "target_typo": 44,
+    "duplicate_row": 44
+  },
+  "cleaning_check": {
+    "unit_slip": {
+      "injected": 73,
+      "handled": 73,
+      "missed": 0
+    },
+    "sentinel": {
+      "injected": 59,
+      "handled": 59,
+      "missed": 0
+    },
+    "stuck_sensor": {
+      "injected": 140,
+      "handled": 140,
+      "missed": 0
+    },
+    "target_typo": {
+      "injected": 44,
+      "handled": 44,
+      "missed": 0
+    },
+    "duplicate_row": {
+      "injected": 44,
+      "handled": 44,
+      "missed": 0
+    },
+    "false_positives": {
+      "good_waits_changed_by_typo_rule": 9,
+      "good_waits_above_200": 9,
+      "good_distances_changed": 0,
+      "good_lab_values_blanked": 0
+    }
+  }
+}
+Updating lock file 'dvc.lock'
+
+Running stage 'legacy_backtest':
+> python -m opd.cli.backtest --out results/benchmarks
+baseline_simple    MAE  86.39  bias +62.90  under-rate 30.8%
+rf                 MAE   9.37  bias  -4.21  under-rate 12.3%
+hgb                MAE   8.52  bias  -4.02  under-rate 10.7%
+ridge_scaled       MAE   6.51  bias  -2.96  under-rate 7.9%
+prev_month_wing_mean MAE  23.78  bias  -7.99  under-rate 37.0%
+train_median       MAE  23.64  bias  -9.15  under-rate 37.3%
+baseline_erlang    MAE  84.58  bias +54.15  under-rate 39.3%
+Updating lock file 'dvc.lock'
+
+Running stage 'train':
+> python -m opd.cli.train
+2026/11/28 02:36:11 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at D:\mohita project\OPD_V2\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+baseline_simple  MAE  86.39  bias +62.90  under 30.8%
+rf               MAE   9.37  bias  -4.21  under 12.3%
+hgb              MAE   8.52  bias  -4.02  under 10.7%
+ridge_scaled     MAE   6.51  bias  -2.96  under 7.9%
+prev_month_wing_mean MAE  23.78  bias  -7.99  under 37.0%
+train_median     MAE  23.64  bias  -9.15  under 37.3%
+hybrid           MAE   6.30  bias  -2.60  under 6.9%  coverage 66.3%
+hybrid_nocal     MAE   6.29  bias  -2.54  under 6.2%  coverage 65.9%
+plain_gbm        MAE   8.88  bias  -4.10  under 11.5%  coverage 65.7%
+glm              MAE   6.75  bias  -0.74  under 5.4%  coverage 74.5%
+gate: PASS | calendar kept: False | champion: 3.0.0
+  - MAE 6.29 vs champion 8.52 (needs <= 8.09): pass
+  - wing_mae: worst change -17.9% (New Wing), limit +5%: pass
+  - department_mae: worst change -24.1% (Paediatrics), limit +5%: pass
+  - underestimation rate change -4.5%: pass
+  - MAE difference -2.23 min, 95% CI [-2.98, -1.54], verdict BETTER: pass
+Updating lock file 'dvc.lock'
+
+Running stage 'benchmark':
+> python -m opd.cli.benchmark
+# Benchmark (decision windows): rolling backtest, April to July 2026
+
+Windows: 2026-04, 2026-05, 2026-06, 2026-07. Each month is predicted from earlier months only. Waits are in minutes. 'Told too short' = predicted 15+ minutes below actual.
+
+| Model | MAE | Bias | Told too short | MAE Apr-Jun | MAE Jul | New Wing MAE Jul | 80% range coverage | Mean range width |
+|---|---|---|---|---|---|---|---|---|
+| Queue formula only | 86.39 | +62.90 | 30.8% | 78.75 | 112.59 | 130.8 | - | - |
+| Old: Random Forest | 9.37 | -4.21 | 12.3% | 6.04 | 20.78 | 43.7 | - | - |
+| Old: HistGradientBoosting | 8.52 | -4.02 | 10.7% | 5.32 | 19.45 | 42.4 | - | - |
+| ridge_scaled | 6.51 | -2.96 | 7.9% | 4.17 | 14.51 | 36.6 | - | - |
+| prev_month_wing_mean | 23.78 | -7.99 | 37.0% | 18.84 | 40.71 | 65.3 | - | - |
+| train_median | 23.64 | -9.15 | 37.3% | 18.53 | 41.17 | 67.5 | - | - |
+| Erlang (M/M/c) formula only | 84.58 | +54.15 | 39.3% | 77.91 | 107.45 | 125.9 | - | - |
+| Quantile GBM (no baseline) | 8.88 | -4.10 | 11.5% | 5.61 | 20.08 | 44.1 | 65.4% | 20 min |
+| Gamma GLM (fallback) | 6.75 | -0.74 | 5.4% | 5.11 | 12.39 | 25.7 | 74.5% | 19 min |
+| Hybrid (raw range) | 6.29 | -2.54 | 6.2% | 4.22 | 13.37 | 35.1 | 65.9% | 12 min |
+| Hybrid + conformal | 6.29 | -0.68 | 5.6% | 4.51 | 12.38 | 33.1 | 78.7% | 16 min |
+| Hybrid + conformal + online correction | 5.38 | +1.90 | 1.4% | 4.64 | 7.92 | 14.4 | 79.2% | 15 min |
+
+## Promotion gate: Hybrid + conformal + online correction vs Old: HistGradientBoosting
+
+**PASS**
+
+- MAE 5.38 vs champion 8.52 (needs <= 8.09): pass
+- wing_mae: worst change -22.8% (Annexe), limit +5%: pass
+- department_mae: worst change -35.5% (Orthopaedics), limit +5%: pass
+- underestimation rate change -9.3%: pass
+- coverage 79.2% in [70%, 90%]: pass
+- MAE difference -3.14 min, 95% CI [-4.78, -1.71], verdict BETTER: pass
+
+These are the windows decisions may read. August is reserved for the final test (`docs/EVALUATION_PROTOCOL.md`). The earlier project's published numbers (Random Forest 9.32, HGB 6.50 on its own protocol) were reproduced in `results/stage1_baseline.md`.
+
+Updating lock file 'dvc.lock'
+
+Running stage 'drift':
+> python -m opd.cli.drift --source holdout
+{
+  "reference_months": [
+    7,
+    8
+  ],
+  "status": "stable",
+  "alert_features": [],
+  "retrain": {
+    "retrain": false,
+    "reasons": []
+  }
+}
+Updating lock file 'dvc.lock'
+Use `dvc push` to send your updates to remote storage.
+# exit code: 0

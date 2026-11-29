@@ -1,0 +1,77 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.88kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#2 DONE 3.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 289B done
+#4 DONE 0.0s
+
+#5 [ 1/13] FROM docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#5 resolve docker.io/library/python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 89.92kB 0.0s done
+#6 DONE 0.1s
+
+#7 [ 2/13] WORKDIR /app
+#7 CACHED
+
+#8 [ 3/13] RUN apt-get update     && apt-get install -y --no-install-recommends --only-upgrade libzstd1=1.5.7+dfsg-1+deb13u1     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [ 4/13] COPY requirements/serving.lock requirements/serving.lock
+#9 CACHED
+
+#10 [ 5/13] RUN python -m pip install pip==25.0.1     && python -m pip install --require-hashes -r requirements/serving.lock
+#10 CACHED
+
+#11 [ 6/13] COPY src ./src
+#11 DONE 0.1s
+
+#12 [ 7/13] COPY app/__init__.py ./app/__init__.py
+#12 DONE 0.1s
+
+#13 [ 8/13] COPY app/api ./app/api
+#13 DONE 0.1s
+
+#14 [ 9/13] COPY config ./config
+#14 DONE 0.1s
+
+#15 [10/13] COPY results/v4/shrinkage_r.json ./results/v4/shrinkage_r.json
+#15 DONE 0.1s
+
+#16 [11/13] COPY models/champion_v4 ./models/champion_v4
+#16 DONE 0.1s
+
+#17 [12/13] COPY models/challenger_v4 ./models/challenger_v4
+#17 DONE 0.1s
+
+#18 [13/13] RUN useradd --create-home --uid 10001 opd     && mkdir -p /app/data /app/state /app/results/ops     && chown -R opd:opd /app/data /app/state /app/results/ops
+#18 DONE 1.0s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 0.6s done
+#19 exporting manifest sha256:6c65652501731db721ea79b803741a3d53fe314f1e8f2c203874f0ebb2562e16 0.0s done
+#19 exporting config sha256:3e0bd1e2253d65a8abe85055b2ff917daf985ebccc686520ea16c8a5492c8c72 0.0s done
+#19 exporting attestation manifest sha256:2fecd78fdfc3fba878ab1d39e649dbfc0dc5a6c8a525cf6b696b6dda5fe5c888 0.0s done
+#19 exporting manifest list sha256:665ffee906f68f72dd26c59ccf967e8cbf8371a51f0df39a413a7801e1cb4b76 0.0s done
+#19 naming to docker.io/library/opd-pulse-api:4.0 done
+#19 unpacking to docker.io/library/opd-pulse-api:4.0
+#19 unpacking to docker.io/library/opd-pulse-api:4.0 0.2s done
+#19 DONE 0.9s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/achw20tcabfgldljqu8trezni
+build exit 0

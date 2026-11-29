@@ -1,0 +1,114 @@
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 22%]
+........................................................................ [ 29%]
+........................................................................ [ 36%]
+........................................................................ [ 44%]
+........................................................................ [ 51%]
+........................................................................ [ 58%]
+........................................................................ [ 66%]
+........................................................................ [ 73%]
+........................................................................ [ 81%]
+........................................................................ [ 88%]
+........................................................................ [ 95%]
+.........................................                                [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\mohita project\OPD_V2\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/evaluation/test_v4_final.py: 10 warnings
+  D:\mohita project\OPD_V2\.venv\Lib\site-packages\sklearn\model_selection\_split.py:812: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=5.
+    warnings.warn(
+
+tests/registry/test_registry.py::test_training_session_logs_one_parent_and_child_runs_and_registers_an_alias
+  D:\mohita project\OPD_V2\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---- generated xml file: D:\mohita project\OPD_V2\results\tests\junit.xml -----
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.13-final-0 _______________
+
+Name                                   Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------------------
+app\api\__init__.py                        3      0      0      0   100%
+app\api\logging_config.py                 24      0      8      1    97%
+app\api\main.py                          248     24     60      6    90%
+app\api\schemas.py                       132      0     12      0   100%
+src\opd\__init__.py                        5      2      0      0    60%
+src\opd\calibration\combine.py            11      0      0      0   100%
+src\opd\calibration\conformal.py          45      0      8      0   100%
+src\opd\calibration\mondrian.py          118      0     22      0   100%
+src\opd\calibration\online_bias.py        18      0      0      0   100%
+src\opd\calibration\shrinkage.py          59      0      8      0   100%
+src\opd\cli\backtest.py                   32     20      4      1    36%
+src\opd\cli\benchmark.py                  64     37      4      1    41%
+src\opd\cli\drift.py                      56      9      8      3    81%
+src\opd\cli\eda.py                       168      7     30      1    96%
+src\opd\cli\final_test.py                129     18     22      1    87%
+src\opd\cli\loadtest.py                   85     85     14      0     0%
+src\opd\cli\nhamcs_in_schema.py          374     75     86     10    74%
+src\opd\cli\nhamcs_native.py             402     41     88     10    88%
+src\opd\cli\prepare.py                    96      2     14      1    97%
+src\opd\cli\reassess_v2.py                57     19      6      1    65%
+src\opd\cli\register_v4.py                94     16     32      4    79%
+src\opd\cli\report.py                    162    134     26      1    15%
+src\opd\cli\rollback.py                   27      1      2      1    93%
+src\opd\cli\seal_external.py             171     17     62      9    87%
+src\opd\cli\select.py                     86     31     12      1    65%
+src\opd\cli\simulate.py                  129     92     18      1    26%
+src\opd\cli\synthesize.py                117    117     24      0     0%
+src\opd\cli\synthesize_v2.py             225     24     28      4    88%
+src\opd\cli\train.py                     135     65     20      3    52%
+src\opd\cli\v4_calibration_check.py      526     23    120      8    95%
+src\opd\cli\v4_dev.py                    623     44    148      7    92%
+src\opd\cli\v4_exceedance_check.py       244     24     62      9    87%
+src\opd\cli\v4_final.py                  480     20    130      8    95%
+src\opd\cli\v4_offset_replay.py          228      6     36      3    97%
+src\opd\config.py                         49      0     14      0   100%
+src\opd\data\cleaning.py                 188      1     36      4    98%
+src\opd\data\nhamcs.py                   106      2     36      2    97%
+src\opd\data\nhamcs_schema.py            149      0     28      0   100%
+src\opd\data\schema.py                    14      0      0      0   100%
+src\opd\data\synthetic.py                109      1     10      1    98%
+src\opd\data\synthetic_v2.py             222      1     18      0    99%
+src\opd\data\validation.py                67      2     34      3    95%
+src\opd\evaluation\backtest.py           130      2     34      2    98%
+src\opd\evaluation\candidates.py          85      0      0      0   100%
+src\opd\evaluation\datasets.py            57      5     20      1    90%
+src\opd\evaluation\gates.py               50      1     18      1    97%
+src\opd\evaluation\ledger.py              78      1     36      1    98%
+src\opd\evaluation\metrics.py             31      0      6      0   100%
+src\opd\evaluation\significance.py        56      1      8      1    97%
+src\opd\explain\drivers.py                42      0     18      0   100%
+src\opd\features\baseline.py              14      0      4      0   100%
+src\opd\features\calendar.py               7      0      0      0   100%
+src\opd\features\engineering.py           36      1      4      0    98%
+src\opd\interfaces.py                     48      0      0      0   100%
+src\opd\models\candidates.py              54     13      2      0    73%
+src\opd\models\exceedance.py             112      1     20      1    98%
+src\opd\models\glm_fallback.py            46      3      2      0    94%
+src\opd\models\hybrid.py                  61      0      6      0   100%
+src\opd\models\linear_baseline.py         41      0     10      1    98%
+src\opd\models\log_hybrid.py             119      2     22      3    96%
+src\opd\models\plain_gbm.py               24      0      2      0   100%
+src\opd\monitoring\drift.py              107      3     34      1    97%
+src\opd\monitoring\retrain_policy.py      20      0      8      0   100%
+src\opd\registry\manifest.py              90      1     24      1    98%
+src\opd\registry\rollback.py             158      4     26      1    97%
+src\opd\registry\tracking.py              59      3     14      3    92%
+src\opd\serving\candidates.py            107      0     22      1    99%
+src\opd\serving\live_monitor.py          155      0     44      0   100%
+src\opd\serving\outbox.py                 44      6      6      1    86%
+src\opd\serving\pipeline.py              639     25    178     10    95%
+src\opd\serving\shadow_report.py          52      0     10      0   100%
+src\opd\serving\store.py                 221      3     28      2    98%
+src\opd\standins.py                       14      0      0      0   100%
+------------------------------------------------------------------------
+TOTAL                                   9034   1035   1896    136    88%
+
+11 empty files skipped.
+Coverage XML written to file results/tests/coverage.xml
+Required test coverage of 76% reached. Total coverage: 87.64%
+977 passed, 12 warnings in 1018.25s (0:16:58)

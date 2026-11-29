@@ -1,0 +1,5 @@
+rolling_restart: manifest_diff_empty=True 0 failed -> D:\mohita project\OPD_V2\results\ops\v4_container\k8s_after_fix\rolling_restart.json
+bad_image_rollback: manifest_diff_empty=True 0 failed -> D:\mohita project\OPD_V2\results\ops\v4_container\k8s_after_fix\bad_image_rollback.json
+database_outage: manifest_diff_empty=True 0 failed -> D:\mohita project\OPD_V2\results\ops\v4_container\k8s_after_fix\database_outage.json
+cold_start_without_database: manifest_diff_empty=True - failed -> D:\mohita project\OPD_V2\results\ops\v4_container\k8s_after_fix\cold_start_without_database.json
+db_restart_persistence: manifest_diff_empty=True - failed -> D:\mohita project\OPD_V2\results\ops\v4_container\k8s_after_fix\db_restart_persistence.json

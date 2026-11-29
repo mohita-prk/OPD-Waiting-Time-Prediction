@@ -1,4 +1,4 @@
 [core]
-    remote = local_storage
-['remote "local_storage"']
-    url = ../dvc-storage
+    # The remote is configured per deployment (Stage 7: DagsHub). The old local remote
+    # (../dvc-storage) never existed in the repository, so it has been removed.
+    autostage = false

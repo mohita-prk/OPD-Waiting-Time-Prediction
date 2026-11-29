@@ -1,0 +1,16 @@
+{
+  "experiment": "db_restart_persistence",
+  "started_utc": "2026-11-26T22:53:10+00:00",
+  "ended_utc": "2026-11-26T22:53:12+00:00",
+  "manifest_diff_empty": true,
+  "manifest_diff_exit_code": 0,
+  "manifest_diff_output": "",
+  "facts": {
+    "rows_before": 8427,
+    "rows_after": 8427,
+    "deleted_pod": "opd-db-8c76b59dc-qch8j",
+    "new_pod": "opd-db-8c76b59dc-mxphg",
+    "rows_preserved": true,
+    "errors": []
+  }
+}

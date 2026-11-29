@@ -1,0 +1,2 @@
+trivy exit code: 0
+sbom exit code: 0

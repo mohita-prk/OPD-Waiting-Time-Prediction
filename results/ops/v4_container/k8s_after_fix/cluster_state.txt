@@ -1,0 +1,28 @@
+# kubectl -n opd-v4 after the experiments (2026-11-28T20:48:33+05:30)
+NAME                                 READY   STATUS    RESTARTS   AGE   IP           NODE             NOMINATED NODE   READINESS GATES
+pod/opd-db-6b86bff57b-2qmw4          1/1     Running   0          15s   10.1.0.117   docker-desktop   <none>           <none>
+pod/opd-pulse-api-8678df6b8d-6xzlq   1/1     Running   0          48s   10.1.0.114   docker-desktop   <none>           <none>
+pod/opd-pulse-api-8678df6b8d-rqf92   1/1     Running   0          38s   10.1.0.115   docker-desktop   <none>           <none>
+
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/opd-db          ClusterIP   10.110.134.237   <none>        5432/TCP   67m   app=opd-db
+service/opd-pulse-api   ClusterIP   10.103.184.140   <none>        80/TCP     67m   app=opd-pulse-api
+
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES               SELECTOR
+deployment.apps/opd-db          1/1     1            1           9m27s   postgres     postgres:16-alpine   app=opd-db
+deployment.apps/opd-pulse-api   2/2     2            2           67m     api          opd-pulse-api:4.0    app=opd-pulse-api
+
+NAME                                       DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                         SELECTOR
+replicaset.apps/opd-db-6b86bff57b          1         1         1       9m27s   postgres     postgres:16-alpine             app=opd-db,pod-template-hash=6b86bff57b
+replicaset.apps/opd-pulse-api-59d8f4cb75   0         0         0       11m     api          opd-pulse-api:4.0              app=opd-pulse-api,pod-template-hash=59d8f4cb75
+replicaset.apps/opd-pulse-api-665947bc87   0         0         0       58m     api          opd-pulse-api:4.0              app=opd-pulse-api,pod-template-hash=665947bc87
+replicaset.apps/opd-pulse-api-665bbb8cb    0         0         0       6m18s   api          opd-pulse-api:4.0              app=opd-pulse-api,pod-template-hash=665bbb8cb
+replicaset.apps/opd-pulse-api-697cf6c666   0         0         0       64m     api          opd-pulse-api:4.0              app=opd-pulse-api,pod-template-hash=697cf6c666
+replicaset.apps/opd-pulse-api-79f9454cbf   0         0         0       4m43s   api          opd-pulse-api:does-not-exist   app=opd-pulse-api,pod-template-hash=79f9454cbf
+replicaset.apps/opd-pulse-api-8678df6b8d   2         2         2       48s     api          opd-pulse-api:4.0              app=opd-pulse-api,pod-template-hash=8678df6b8d
+
+NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/opd-db-data   Bound    pvc-6c2b40b2-6e18-4182-807f-3facc6c0e0c4   1Gi        RWO            hostpath       <unset>                 9m27s   Filesystem
+
+NAME                                       MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/opd-pulse-api   1               N/A               1                     67m

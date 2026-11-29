@@ -1,0 +1,98 @@
+## image
+id=sha256:e70ec555fd0a95c199a79631da219b9507ec32c5ee388dc8b186dc4bc5ec1dee size_bytes=757816105 user=opd env_profile=PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+OPD_PROFILE=v4
+## id / whoami
+uid=10001(opd) gid=10001(opd) groups=10001(opd)
+/app:
+total 40
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 .
+drwxr-xr-x 1 root root 4096 Nov 28 13:54 ..
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 app
+drwxr-xr-x 3 root root 4096 Nov 28 13:52 config
+drwxr-xr-x 2 opd  opd  4096 Nov 28 13:52 data
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 models
+drwxr-xr-x 2 root root 4096 Nov 26 22:42 requirements
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 results
+drwxr-xr-x 4 root root 4096 Nov 26 14:38 src
+drwxr-xr-x 2 opd  opd  4096 Nov 28 13:52 state
+
+/app/config:
+total 44
+drwxr-xr-x 3 root root 4096 Nov 28 13:52 .
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 ..
+-rwxr-xr-x 1 root root 3902 Nov 26 22:38 data.yaml
+-rwxr-xr-x 1 root root  741 Nov 26 14:20 model.yaml
+-rwxr-xr-x 1 root root 2197 Nov 27 23:11 nhamcs_in_schema.yaml
+-rwxr-xr-x 1 root root 2265 Nov 27 23:08 nhamcs_native.yaml
+-rwxr-xr-x 1 root root  772 Nov 27 12:35 serving.yaml
+-rwxr-xr-x 1 root root 3613 Nov 26 20:31 synth.yaml
+-rwxr-xr-x 1 root root 4723 Nov 27 23:20 synth_v2.yaml
+drwxr-xr-x 2 root root 4096 Nov 28 08:07 v4
+
+/app/config/v4:
+total 36
+drwxr-xr-x 2 root root 4096 Nov 28 08:07 .
+drwxr-xr-x 3 root root 4096 Nov 28 13:52 ..
+-rwxr-xr-x 1 root root 1470 Nov 28 00:31 calibration.yaml
+-rwxr-xr-x 1 root root 5561 Nov 28 07:49 candidates.yaml
+-rwxr-xr-x 1 root root 1827 Nov 28 00:31 data.yaml
+-rwxr-xr-x 1 root root 3546 Nov 28 01:03 evaluation.yaml
+-rwxr-xr-x 1 root root 3775 Nov 28 00:14 nhamcs_years.yaml
+-rwxr-xr-x 1 root root 2822 Nov 28 08:07 serving.yaml
+
+/app/models:
+total 16
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 .
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 ..
+drwxr-xr-x 2 root root 4096 Nov 28 13:05 challenger_v4
+drwxr-xr-x 2 root root 4096 Nov 28 13:05 champion_v4
+
+/app/results:
+total 16
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 .
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 ..
+drwxr-xr-x 2 opd  opd  4096 Nov 28 13:52 ops
+drwxr-xr-x 2 root root 4096 Nov 28 13:52 v4
+
+/app/results/ops:
+total 8
+drwxr-xr-x 2 opd  opd  4096 Nov 28 13:52 .
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 ..
+
+/app/results/v4:
+total 12
+drwxr-xr-x 2 root root 4096 Nov 28 13:52 .
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 ..
+-rwxr-xr-x 1 root root 1856 Nov 28 08:04 shrinkage_r.json
+
+/app/state:
+total 8
+drwxr-xr-x 2 opd  opd  4096 Nov 28 13:52 .
+drwxr-xr-x 1 root root 4096 Nov 28 13:52 ..
+## find forbidden
+/app/config/v4/nhamcs_years.yaml
+/app/config/nhamcs_in_schema.yaml
+/app/config/nhamcs_native.yaml
+/app/src/opd/data/nhamcs.py
+/app/src/opd/data/nhamcs_schema.py
+/app/src/opd/cli/nhamcs_native.py
+/app/src/opd/cli/nhamcs_in_schema.py
+--- all files under /app/results and /app/data:
+/app/results/v4/shrinkage_r.json
+--- models:
+/app/models/challenger_v4/calibration_set.csv
+/app/models/challenger_v4/manifest.json
+/app/models/challenger_v4/model.joblib
+/app/models/champion_v4/calibration_fallback.csv
+/app/models/champion_v4/calibration_set.csv
+/app/models/champion_v4/exceedance.joblib
+/app/models/champion_v4/fallback.joblib
+/app/models/champion_v4/manifest.json
+/app/models/champion_v4/model.joblib
+--- docs/tests/k8s present?
+ls: cannot access '/app/docs': No such file or directory
+ls: cannot access '/app/tests': No such file or directory
+ls: cannot access '/app/k8s': No such file or directory
+ls: cannot access '/app/deploy': No such file or directory
+ls: cannot access '/app/artifacts': No such file or directory
+ls: cannot access '/app/predictions': No such file or directory

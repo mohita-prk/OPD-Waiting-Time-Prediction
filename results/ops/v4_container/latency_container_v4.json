@@ -1,0 +1,114 @@
+{
+  "database_up": {
+    "runs": 3,
+    "errors": 0,
+    "sequential_p50_ms": {
+      "median": 53.48950000188779,
+      "min": 50.35340000176802,
+      "max": 79.05210000171792,
+      "values": [
+        50.35340000176802,
+        53.48950000188779,
+        79.05210000171792
+      ]
+    },
+    "sequential_p95_ms": {
+      "median": 80.36433500019484,
+      "min": 79.90032000961946,
+      "max": 179.56844999935123,
+      "values": [
+        79.90032000961946,
+        80.36433500019484,
+        179.56844999935123
+      ]
+    },
+    "concurrent_p50_ms": {
+      "median": 715.5779500026256,
+      "min": 708.8703499975963,
+      "max": 741.8367499994929,
+      "values": [
+        715.5779500026256,
+        708.8703499975963,
+        741.8367499994929
+      ]
+    },
+    "concurrent_p95_ms": {
+      "median": 1025.8593300073699,
+      "min": 984.3860299894003,
+      "max": 1153.1605749965815,
+      "values": [
+        1025.8593300073699,
+        984.3860299894003,
+        1153.1605749965815
+      ]
+    },
+    "throughput_rps": {
+      "median": 10.935590838067297,
+      "min": 10.38172777291877,
+      "max": 11.259956697637746,
+      "values": [
+        10.935590838067297,
+        11.259956697637746,
+        10.38172777291877
+      ]
+    }
+  },
+  "memory_db_up": "opdv4-api-1: 152.4MiB / 7.581GiB; opdv4-db-1: 45.73MiB / 7.581GiB; k8s_postgres_opd-db-6b86bff57b-kh8pf_opd-v4_4ec0ce63-8fd7-4a15-9c2e-e85e8c1d2e61_0: 23.14MiB / 256MiB; k8s_api_opd-pulse-api-665947bc87-fbsl8_opd-v4_3805a706-5da9-4710-bedf-839c8edbbd76_0: 147.2MiB / 512MiB; k8s_api_opd-pulse-api-665947bc87-nxg5w_opd-v4_448eeaaa-b9ce-4435-aa53-eae2625849d1_0: 147.2MiB / 512MiB; k8s_postgres_opd-db-8c76b59dc-mxphg_opd_724ed939-aedf-4b92-ad5e-8565859bdd26_3: 44.89MiB / 256MiB; k8s_api_opd-pulse-api-5bd79878b4-695fh_opd_a97df98b-d975-4225-a98d-293a8513ebda_3: 195.3MiB / 512MiB; k8s_api_opd-pulse-api-5bd79878b4-gwfb2_opd_36becfc7-e9df-49b6-8613-f63db27f7c8a_3: 220.3MiB / 512MiB",
+  "database_down": {
+    "runs": 3,
+    "errors": 0,
+    "sequential_p50_ms": {
+      "median": 44.310849996691104,
+      "min": 38.25035000045318,
+      "max": 48.581600000034086,
+      "values": [
+        44.310849996691104,
+        48.581600000034086,
+        38.25035000045318
+      ]
+    },
+    "sequential_p95_ms": {
+      "median": 84.11832499186852,
+      "min": 69.72667999798432,
+      "max": 114.24762500610072,
+      "values": [
+        84.11832499186852,
+        114.24762500610072,
+        69.72667999798432
+      ]
+    },
+    "concurrent_p50_ms": {
+      "median": 649.3831499974476,
+      "min": 637.5476000030176,
+      "max": 807.9560499973013,
+      "values": [
+        807.9560499973013,
+        649.3831499974476,
+        637.5476000030176
+      ]
+    },
+    "concurrent_p95_ms": {
+      "median": 1093.8516599962893,
+      "min": 1003.6431400047147,
+      "max": 1312.79085998758,
+      "values": [
+        1312.79085998758,
+        1003.6431400047147,
+        1093.8516599962893
+      ]
+    },
+    "throughput_rps": {
+      "median": 11.736218455739486,
+      "min": 9.566435167304284,
+      "max": 11.851473728385528,
+      "values": [
+        9.566435167304284,
+        11.851473728385528,
+        11.736218455739486
+      ]
+    }
+  },
+  "memory_db_down": "opdv4-api-1: 154.9MiB / 7.581GiB; k8s_postgres_opd-db-6b86bff57b-kh8pf_opd-v4_4ec0ce63-8fd7-4a15-9c2e-e85e8c1d2e61_0: 23.16MiB / 256MiB; k8s_api_opd-pulse-api-665947bc87-fbsl8_opd-v4_3805a706-5da9-4710-bedf-839c8edbbd76_0: 147.2MiB / 512MiB; k8s_api_opd-pulse-api-665947bc87-nxg5w_opd-v4_448eeaaa-b9ce-4435-aa53-eae2625849d1_0: 147.2MiB / 512MiB; k8s_postgres_opd-db-8c76b59dc-mxphg_opd_724ed939-aedf-4b92-ad5e-8565859bdd26_3: 44.9MiB / 256MiB; k8s_api_opd-pulse-api-5bd79878b4-695fh_opd_a97df98b-d975-4225-a98d-293a8513ebda_3: 195.3MiB / 512MiB; k8s_api_opd-pulse-api-5bd79878b4-gwfb2_opd_36becfc7-e9df-49b6-8613-f63db27f7c8a_3: 220.3MiB / 512MiB",
+  "note": "docker-compose.v4.yml (read-only rootfs, tmpfs, cap_drop ALL). Same loadtest as deploy/measure_container.py: 400 sequential, 400 from 8 clients, 3 runs per state.",
+  "log_permission_or_readonly_errors": 0
+}

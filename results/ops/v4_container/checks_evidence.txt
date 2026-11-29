@@ -1,0 +1,96 @@
+# Evidence for the V4 compose and cluster checks (excerpts of the command output exactly as it was printed during the run,
+# 2026-11-28 13:55-14:20 UTC). Credentials are not shown. Throwaway model dir: copy of models/champion_v4 outside the repo whose
+# manifest was rewritten with dataclasses.replace(read_manifest(dir), version="3.0.1-throwaway").to_json() and re-loaded with
+# load_model_dir (hashes of the model files unchanged, so it passes the integrity checks).
+
+## COMPOSE (docker compose -p opdv4 -f docker-compose.yml -f docker-compose.v4.yml, services db + api; fresh volume opdv4_opd-db-v4)
+
+-- standalone file does not work:
+$ docker compose -f docker-compose.v4.yml config
+service "db" has neither an image nor a build context specified: invalid compose project
+
+-- /ready, /health, /model, auth
+ready: {"status":"ready","model_version":"3.0.0","database":"ok"}
+health: {"status":"ok"}
+/model with key: {"status":"ready","version":"3.0.0","kind":"hybrid","created_at":"2026-11-28T13:05:29Z", ... "shadow":null,"conformal_margin_minutes":1.9335141555426247,"database":"ok"}
+no key /monitor: 401   no key /model: 401   no key /feedback: 401
+
+-- POST /predict (V4 profile)
+{"request_id":"af01c82e...","estimate":66.1,"range":{"low":56.8,"high":70.8,"confidence":0.8},"median":64.5,"baseline_minutes":80.9,
+ "model_version":"3.0.0","model_kind":"hybrid","status":"ready","warnings":["calibration_path:pooled","cold_start_unit"],
+ "exceedance":{"gt_60":1.0,"gt_120":0.0},"disclaimer":"Estimate, not a guarantee. Urgent cases are seen first, so your wait can be longer."}
+(no 'offsets_disabled', no 'exceedance_unavailable', no 'unvalidated_model')
+
+-- /monitor with staff key, before any feedback
+{"profile":"v4", ... "versions":[{"n":0,"status":"insufficient evidence","coverage":null, ... "model_version":"3.0.0","arm":"champion","path":"primary","n_served":1,"n_with_outcome":0,"feedback_rate":0.0, ...}],"alerts":[]}
+
+-- feedback rules
+feedback 0                       -> 200 {"request_id":"af01c82e...","recorded":true,"error_minutes":-64.53,"wing_correction_minutes":-60.0}
+duplicate                        -> 409 {"detail":"Feedback for this request was already recorded"}
+30 min, seconds after prediction -> 422 {"detail":"The reported wait is longer than the time since the prediction was made"}
+unknown request id               -> 404 {"detail":"Unknown request_id"}
+-- state in Postgres after the one valid feedback
+conformal_scores_v4: 1|af01c82e...|3.0.0|General|Old Wing|4.077229561240894|2026-11-28T13:59:58Z
+online_state: bias:Old Wing|-60 ; bias:v4:3.0.0:default|Old Wing|General|-4.18... ; aci:3.0.0:__pooled__|0.16
+-- side effect found: the next /predict for Old Wing, same inputs: estimate 66.1 -> 0.3, range 0.0-1.0, driver recent_correction = -60.0 minutes
+   (first outcome of a wing has weight 1 in next_bias; capped at -60). New Wing unaffected (estimate 68.7).
+
+-- DEFECT 1 (found here): tmpfs folders were root-owned, user 10001 could not write
+$ docker stop db; POST /predict   -> {"detail":"Prediction failed"} [500]
+log: PermissionError: [Errno 13] Permission denied: '/app/data/outbox.jsonl'   (outbox.append in pipeline._log_prediction)
+$ docker exec api ls -ld /app/data /app/state /app/results/ops  -> drwxr-xr-x root root (all three)
+-- after the fix (tmpfs ...:uid=10001,gid=10001,mode=0755): drwxr-xr-x opd opd; touch /app/state/x -> writable
+
+-- degraded mode and replay (after the fix)
+rows before: 5
+ready while db down: {"status":"ready","model_version":"3.0.0","database":"unavailable"}
+5 x predict: ready 68.5 ['correction data unavailable; range may be less accurate', 'calibration_path:pooled', 'cold_start_unit']
+outbox lines in container: 5
+feedback while db down: 503 {"detail":"Database unavailable"}
+ready after restart: {"status":"ready","model_version":"3.0.0","database":"ok"}
+rows after replay: 10   outbox after: empty-or-no-file
+log grep PermissionError|read-only file|Errno 30|Errno 13 (container after the fix): 0
+
+-- rollback CLI inside the compose container (OPD_MODEL_DIR=/app/models/champion_v4, OPD_ACTIVE_POINTER=/app/state/active.json, no pointer file at start)
+$ python -m opd.cli.rollback --to /alt/champion_v4_alt --reason "compose drill promote"
+  {"action":"promote","from":"/app/models/champion_v4","to":"/alt/champion_v4_alt","target_version":"3.0.1-throwaway", ...} exit 0
+  GET /model version: 3.0.0, 3.0.0, 3.0.1-throwaway (after 3 s)      predict -> model_version 3.0.1-throwaway
+$ python -m opd.cli.rollback --to previous --reason "compose drill rollback"
+  {"action":"rollback","from":"/alt/champion_v4_alt","to":"/app/models/champion_v4","target_version":"3.0.0"} exit 0
+  GET /model version: 3.0.1-throwaway, 3.0.0 (after 2 s)
+pointer: {"active":"/app/models/champion_v4","canary_enabled":false,"previous":"/alt/champion_v4_alt", ...}
+audit log (/app/results/ops/rollback_log.jsonl): 2 lines, outcome "swapped" for the promote and the rollback
+$ python -m opd.cli.rollback --to /app/models/champion_v4   -> refused: the target is already the active model, exit 2
+
+-- canary (OPD_CHALLENGER_DIR=/alt/champion_v4_alt, MODE=canary, PERCENT=50), 40 predictions, 12 feedbacks of 0
+served by version: {'3.0.0': 25, '3.0.1-throwaway': 15}      feedback (version,status): {('3.0.0',200): 7, ('3.0.1-throwaway',200): 5}
+monitor versions: [('3.0.0','champion',35,8), ('3.0.1-throwaway','challenger',15,5), ('3.0.1-throwaway','champion',1,0)]
+prediction_log by version: 3.0.1-throwaway 16, 3.0.0 35 ; online_state keys per version: aci:3.0.0..., aci:3.0.1-throwaway..., bias:v4:3.0.1-throwaway:default|New Wing|General ...
+challenger_log_v4 rows in canary mode: 0   (that table is the shadow-mode pair log)
+
+-- shadow (MODE=shadow), 30 predictions, 10 feedbacks of 0
+served by version: {'3.0.0': 30}   challenger_log_v4 rows: 30
+/shadow: {"status":"no_shadow_data", ..., "paired":{"n_shadow":30,"n_paired":10,"min_paired":100,"champion_version":"3.0.0","challenger_version":"3.0.1-throwaway","champion_mae":0.1614...,"challenger_mae":0.2564...,"status":"insufficient_evidence","verdict":null,"message":"insufficient evidence: 10 paired outcomes, at least 100 are needed for a verdict"}}
+
+## KUBERNETES (namespace opd-v4, image opd-pulse-api:4.0 = sha256:ff52b1771a15356eb157acdc3a2ccc32a9133dc1d417e208ef65a0d1ad0036d0)
+
+-- apply: namespace created (restricted PSS enforce/warn/audit), secrets created by deploy/make_k8s_secret.ps1 -Namespace opd-v4, kubectl apply -k k8s/v4:
+   service/opd-db, service/opd-pulse-api, persistentvolumeclaim/opd-db-data, deployment.apps/opd-db, deployment.apps/opd-pulse-api, poddisruptionbudget created; no Pod Security warning printed
+-- both API pods: uid 10001, /app/state /app/data /app/results/ops drwxrwxrwx (emptyDir), PermissionError/read-only grep: 0 and 0
+-- startup race on the fresh database (DEFECT 2, not fixed: src/opd/serving/store.py is outside the editable list):
+   pod ...q8j6b: "database not reachable: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "pg_type_typname_nsp_index""
+   then "database connected after start" 5 s later; both pods /ready database ok
+
+-- (i) tables and state: before feedback: conformal_scores_v4 0 rows, online_state 0 rows
+   predict on pod1 and pod2: model_version 3.0.0, warnings ['calibration_path:pooled','cold_start_unit'], exceedance {'gt_60':1.0,'gt_120':0.0}, disclaimer present
+   feedback 0 for pod1's prediction, sent to pod2 -> 200 recorded
+   after: conformal_scores_v4 1 row (3.0.0|Orthopaedics|New Wing), online_state 3 keys: aci:3.0.0:__pooled__, bias:New Wing, bias:v4:3.0.0:default|New Wing|Orthopaedics
+-- (iii) pointer in pod opd-pulse-api-7d9c58649d-ct7lz: throwaway dir copied with kubectl cp into /app/state/alt_dir (the writable emptyDir)
+   rollback --to /app/state/alt_dir  -> exit 0, /model version 3.0.0 -> 3.0.1-throwaway after 2 s
+   rollback --to previous            -> exit 0, from /app/state/alt_dir to /app/models/champion_v4, version back to 3.0.0 after 2 s
+   /app/state/active.json written; /app/results/ops/rollback_log.jsonl 2 lines "swapped"; the other pod had no pointer file and no audit log (per-pod state)
+-- (ii) kubectl delete pod ct7lz: new pod z4mp5 ready; its /app/state and /app/results/ops empty (pointer and audit log gone, as documented);
+   online_state still 3 rows; predict on both pods: 3.0.0, exceedance present, driver recent_correction -60.0 (read from the database)
+-- (iv) port-forward svc/opd-pulse-api 8001:80: GET /monitor with key -> profile v4, version 3.0.0 champion n_served 3, n_with_outcome 1, group "Orthopaedics|New Wing", aci alpha_t 0.16; without key -> 401
+-- (v) 40 predictions from inside the cluster through the Service DNS name: 40 of 40 V4-shaped (exceedance + disclaimer, model_version 3.0.0);
+   pod q8j6b served 20, pod z4mp5 served 20 (counted from each pod's request log)

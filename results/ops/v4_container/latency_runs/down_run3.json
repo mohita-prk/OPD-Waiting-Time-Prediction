@@ -1,0 +1,22 @@
+{
+  "target": "v4 container, database stopped, run 3",
+  "requests_sequential": 400,
+  "sequential_ms": {
+    "mean": 42.35271900011867,
+    "p50": 38.25035000045318,
+    "p95": 69.72667999798432,
+    "p99": 100.84599999056076,
+    "max": 167.48270000971388
+  },
+  "sequential_errors": 0,
+  "concurrency": 8,
+  "concurrent_ms": {
+    "mean": 668.0235265001465,
+    "p50": 637.5476000030176,
+    "p95": 1093.8516599962893,
+    "p99": 1297.5663820024054,
+    "max": 1359.8560000100406
+  },
+  "concurrent_errors": 0,
+  "throughput_rps": 11.736218455739486
+}

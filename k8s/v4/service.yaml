@@ -1,0 +1,18 @@
+# V4 overlay of k8s/service.yaml, namespace opd-v4. ClusterIP only.
+# Demo access:  kubectl -n opd-v4 port-forward svc/opd-pulse-api 8001:80
+apiVersion: v1
+kind: Service
+metadata:
+  name: opd-pulse-api
+  namespace: opd-v4
+  labels:
+    app: opd-pulse-api
+    profile: v4
+spec:
+  type: ClusterIP
+  selector:
+    app: opd-pulse-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

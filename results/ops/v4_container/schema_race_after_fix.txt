@@ -1,0 +1,10 @@
+# AFTER the fix (pg_advisory_xact_lock around create_all); same tests
+# 2026-11-28T20:30:51+05:30
+..                                                                       [100%]
+2 passed in 7.98s
+..                                                                       [100%]
+2 passed in 7.85s
+..                                                                       [100%]
+2 passed in 7.44s
+...........                                                              [100%]
+11 passed in 11.29s

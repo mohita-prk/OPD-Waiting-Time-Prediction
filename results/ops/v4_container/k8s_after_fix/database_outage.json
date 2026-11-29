@@ -1,0 +1,38 @@
+{
+  "experiment": "database_outage",
+  "started_utc": "2026-11-28T15:15:46+00:00",
+  "ended_utc": "2026-11-28T15:17:42+00:00",
+  "manifest_diff_empty": true,
+  "manifest_diff_exit_code": 0,
+  "manifest_diff_output": "",
+  "facts": {
+    "outage_seconds": 60,
+    "pods_db_down": [
+      "opd-pulse-api-665bbb8cb-8tvzn   1/1   Running   0     4m42s",
+      "opd-pulse-api-665bbb8cb-z64b2   1/1   Running   0     4m36s"
+    ],
+    "db_pods_during_outage": [],
+    "seconds_from_db_start_until_db_ready": 4.0,
+    "seconds_from_db_start_until_all_api_pods_ready": 0.4,
+    "pods_after_db_back": [
+      "opd-pulse-api-665bbb8cb-8tvzn   1/1   Running   0     4m47s",
+      "opd-pulse-api-665bbb8cb-z64b2   1/1   Running   0     4m41s"
+    ]
+  },
+  "load": {
+    "ok": 1730,
+    "failed": 0,
+    "errors_by_type": {},
+    "started_utc": "2026-11-28T15:15:48+00:00",
+    "ended_utc": "2026-11-28T15:17:38+00:00",
+    "p50_ms": 250,
+    "max_ms": 761
+  },
+  "summary": {
+    "requests": 1730,
+    "failed": 0,
+    "failed_pct": 0.0,
+    "errors_by_type": {},
+    "error_types_sum_matches_failed": true
+  }
+}

@@ -1,0 +1,17 @@
+## second dvc repro
+Stage 'prepare' didn't change, skipping
+Stage 'eda' didn't change, skipping
+Stage 'synthesize' didn't change, skipping
+Stage 'legacy_backtest' didn't change, skipping
+Stage 'train' didn't change, skipping
+Stage 'benchmark' didn't change, skipping
+Stage 'drift' didn't change, skipping
+Data and pipelines are up to date.
+## dvc push
+WARNING: Some of the cache files do not exist neither locally nor on remote. Missing cache files:
+md5: a25c7e950835bb6eb32a59747d4e0643
+md5: 00e439b94c628d8fc6571e68c095ae83
+8 files pushed
+## dvc status -c
+	missing:            data\raw\train.csv
+	missing:            data\raw\later.csv

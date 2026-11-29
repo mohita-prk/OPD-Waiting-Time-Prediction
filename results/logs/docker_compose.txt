@@ -1,0 +1,17 @@
+$ docker compose ps
+NAME           IMAGE                STATUS                   PORTS
+opd_v2-api-1   opd-pulse-api:2.0    Up 4 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+opd_v2-db-1    postgres:16-alpine   Up 9 minutes (healthy)   5432/tcp
+opd_v2-web-1   opd-pulse-web:2.0    Up 9 minutes             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+
+$ docker stats --no-stream
+NAME           CPU %     MEM USAGE / LIMIT
+opd_v2-api-1   0.18%     152.8MiB / 7.581GiB
+opd_v2-web-1   0.00%     11.28MiB / 7.581GiB
+opd_v2-db-1    4.19%     48.11MiB / 7.581GiB
+
+$ docker images (project)
+REPOSITORY:TAG                                    SIZE
+opd-pulse-api:2.0                                 773MB
+opd-pulse-web:2.0                                 74MB
+postgres:16-alpine                                420MB

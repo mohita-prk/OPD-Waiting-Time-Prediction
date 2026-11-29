@@ -1,0 +1,33 @@
+# BEFORE the fix (old Store.__init__ = metadata.create_all(engine)); 8 concurrent Store() x 20 fresh databases
+# 2026-11-28T20:30:24+05:30
+F.                                                                       [100%]
+================================== FAILURES ===================================
+_ test_concurrent_store_initialisation_on_a_fresh_database_is_safe_on_20_fresh_databases _
+
+admin = Engine(postgresql+psycopg://postgres:***@127.0.0.1:55433/postgres)
+
+    def test_concurrent_store_initialisation_on_a_fresh_database_is_safe_on_20_fresh_databases(admin):
+        failures: list[str] = []
+        for round_number in range(FRESH_DATABASES):
+            name, url = fresh_database(admin)
+            try:
+                stores, errors = start_stores_at_once(url, CONCURRENT_STORES)
+                failures += [f"db {round_number}: {type(e).__name__}: {str(e).splitlines()[0]}" for e in errors]
+                assert len(stores) + len(errors) == CONCURRENT_STORES
+                expected = sorted(table.name for table in metadata.sorted_tables)
+                assert tables_in_database(url) == expected, f"db {round_number}: tables missing or duplicated"
+                for store in stores:
+                    store.engine.dispose()
+            finally:
+                drop_database(admin, name)
+>       assert failures == [], "\n".join(failures)
+E       AssertionError: db 0: IntegrityError: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+E       assert ['db 0: Integ..._index"', ...] == []
+E         
+E         Left contains 140 more items, first extra item: 'db 0: IntegrityError: (psycopg.errors.UniqueViolation) duplicate key value violates unique constraint "pg_type_typname_nsp_index"'
+E         Use -v to get more diff
+
+tests\integration\test_postgres_schema_race.py:95: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_postgres_schema_race.py::test_concurrent_store_initialisation_on_a_fresh_database_is_safe_on_20_fresh_databases
+1 failed, 1 passed in 8.53s

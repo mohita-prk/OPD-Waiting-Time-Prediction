@@ -1,0 +1,8 @@
+> frontend@0.0.0 lint
+> oxlint
+
+dist/index.html                   0.62 kB │ gzip:  0.37 kB
+dist/assets/index-C9EQCg8v.css    7.71 kB │ gzip:  2.33 kB
+dist/assets/index-Bk4xeb98.js   234.59 kB │ gzip: 73.56 kB
+
+[32m✓ built in 408ms[39m
