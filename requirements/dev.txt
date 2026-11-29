@@ -1,5 +1,5 @@
 # Owner: Harsh (tooling)
-pytest==8.4.2
+pytest==9.2.0
 psutil==7.2.2
 httpx==0.28.1
 ruff==0.17.6
