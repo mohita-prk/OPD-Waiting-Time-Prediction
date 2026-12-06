@@ -1,7 +1,7 @@
 # Owner: Harsh (tooling)
 pytest==8.4.2
 psutil==7.2.2
-httpx==0.28.1
+httpx==0.29.0
 ruff==0.17.6
 uv==0.11.17
 pytest-cov==7.1.0
