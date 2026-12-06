@@ -1,5 +1,5 @@
 # Owner: Mohita (data, features, evaluation, monitoring)
-pandas==2.3.3
+pandas==3.1.2
 numpy==2.5.5
 scikit-learn==1.9.1
 joblib==1.6.0
